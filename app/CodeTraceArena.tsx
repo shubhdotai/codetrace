@@ -49,7 +49,7 @@ const emptyStats: Stats = {
   skipped: 0,
 };
 
-export function PyTraceArena() {
+export function CodeTraceArena() {
   const [ready, setReady] = useState(false);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [screen, setScreen] = useState<Screen>("home");
@@ -71,6 +71,7 @@ export function PyTraceArena() {
   const [live, setLive] = useState({ live: 0, waiting: 0 });
 
   const socket = useRef<WebSocket | null>(null);
+  const presenceSocket = useRef<WebSocket | null>(null);
   const token = useRef("");
   const reconnects = useRef(0);
   const intentionalClose = useRef(false);
@@ -90,15 +91,15 @@ export function PyTraceArena() {
   }, [reviews]);
 
   useEffect(() => {
-    const stored = localStorage.getItem("pytrace-profile");
+    const stored = localStorage.getItem("codetrace-profile");
     if (stored) {
       try {
         const saved = JSON.parse(stored) as Partial<Profile>;
         if (typeof saved.name === "string" && isLanguage(saved.language))
           setProfile({ name: saved.name, language: saved.language });
-        else localStorage.removeItem("pytrace-profile");
+        else localStorage.removeItem("codetrace-profile");
       } catch {
-        localStorage.removeItem("pytrace-profile");
+        localStorage.removeItem("codetrace-profile");
       }
     }
     setReady(true);
@@ -106,14 +107,49 @@ export function PyTraceArena() {
 
   useEffect(() => {
     if (!profile || screen !== "home") return;
-    const load = () =>
-      fetch(`/api/presence?language=${profile.language}`)
-        .then((response) => response.json())
-        .then(setLive)
-        .catch(() => {});
-    load();
-    const id = setInterval(load, 5_000);
-    return () => clearInterval(id);
+    let stopped = false;
+    let retry: ReturnType<typeof setTimeout> | undefined;
+    let heartbeat: ReturnType<typeof setInterval> | undefined;
+
+    const connect = () => {
+      const protocol = location.protocol === "https:" ? "wss:" : "ws:";
+      const ws = new WebSocket(`${protocol}//${location.host}/ws`);
+      presenceSocket.current = ws;
+      ws.onopen = () => {
+        ws.send(JSON.stringify({ type: "presence", ...profile }));
+        heartbeat = setInterval(() => {
+          if (ws.readyState === WebSocket.OPEN)
+            ws.send(JSON.stringify({ type: "ping" }));
+        }, 15_000);
+      };
+      ws.onmessage = (event) => {
+        try {
+          const message = JSON.parse(String(event.data)) as Record<
+            string,
+            unknown
+          >;
+          if (message.type === "presence") {
+            setLive({
+              live: Number(message.live ?? 0),
+              waiting: Number(message.waiting ?? 0),
+            });
+          }
+        } catch {}
+      };
+      ws.onclose = () => {
+        if (heartbeat) clearInterval(heartbeat);
+        if (!stopped) retry = setTimeout(connect, 2_000);
+      };
+    };
+
+    connect();
+    return () => {
+      stopped = true;
+      if (retry) clearTimeout(retry);
+      if (heartbeat) clearInterval(heartbeat);
+      presenceSocket.current?.close(1000);
+      presenceSocket.current = null;
+    };
   }, [profile, screen]);
 
   useEffect(() => {
@@ -140,6 +176,7 @@ export function PyTraceArena() {
     () => () => {
       intentionalClose.current = true;
       socket.current?.close();
+      presenceSocket.current?.close();
       if (timer.current) clearTimeout(timer.current);
     },
     [],
@@ -161,7 +198,7 @@ export function PyTraceArena() {
   };
 
   const saveProfile = (next: Profile) => {
-    localStorage.setItem("pytrace-profile", JSON.stringify(next));
+    localStorage.setItem("codetrace-profile", JSON.stringify(next));
     setProfile(next);
   };
 
@@ -191,6 +228,8 @@ export function PyTraceArena() {
 
   const startBattle = () => {
     if (!profile) return;
+    presenceSocket.current?.close(1000);
+    presenceSocket.current = null;
     reset();
     setMode("battle");
     setScreen("waiting");
@@ -438,7 +477,7 @@ export function PyTraceArena() {
         profile={profile}
         live={live}
         onChange={() => {
-          localStorage.removeItem("pytrace-profile");
+          localStorage.removeItem("codetrace-profile");
           setProfile(null);
         }}
         onBattle={startBattle}
@@ -489,7 +528,7 @@ function Onboarding({
     <main className="welcome">
       <section>
         <div className="brand">
-          <i>&gt;_</i> PyTrace
+          <i>&gt;_</i> CodeTrace
         </div>
         <p className="eyebrow">READ · TRACE · ANSWER</p>
         <h1>
@@ -560,7 +599,7 @@ function Home({
     <main className="home">
       <header>
         <div className="brand">
-          <i>&gt;_</i> PyTrace
+          <i>&gt;_</i> CodeTrace
         </div>
         <button onClick={onChange}>
           {profile.name} · {languageNames[profile.language]} ⌄

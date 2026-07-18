@@ -15,14 +15,21 @@ const geistMono = Geist_Mono({
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
-  const forwardedHost = requestHeaders.get("x-forwarded-host")?.split(",")[0]?.trim();
-  const host = forwardedHost || requestHeaders.get("host") || "pytrace.local";
-  const forwardedProtocol = requestHeaders.get("x-forwarded-proto")?.split(",")[0]?.trim();
+  const forwardedHost = requestHeaders
+    .get("x-forwarded-host")
+    ?.split(",")[0]
+    ?.trim();
+  const host = forwardedHost || requestHeaders.get("host") || "codetrace.local";
+  const forwardedProtocol = requestHeaders
+    .get("x-forwarded-proto")
+    ?.split(",")[0]
+    ?.trim();
   const protocol = forwardedProtocol === "http" ? "http" : "https";
   const base = new URL(`${protocol}://${host}`);
-  const title = "PyTrace — Run code in your head";
-  const description = "Race through 600 Python, JavaScript and C++ output challenges in live battles or focused solo runs.";
-  const socialImage = new URL("/og-v2.png", base).toString();
+  const title = "CodeTrace — Run code in your head";
+  const description =
+    "Race through 600 Python, JavaScript and C++ output challenges in live battles or focused solo runs.";
+  const socialImage = new URL("/og-codetrace.png", base).toString();
 
   return {
     metadataBase: base,
@@ -35,9 +42,16 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      siteName: "PyTrace",
+      siteName: "CodeTrace",
       type: "website",
-      images: [{ url: socialImage, width: 1200, height: 630, alt: "PyTrace — Run code in your head" }],
+      images: [
+        {
+          url: socialImage,
+          width: 1200,
+          height: 630,
+          alt: "CodeTrace — Run code in your head",
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",

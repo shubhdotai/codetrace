@@ -1,7 +1,18 @@
-/** Cloudflare Worker entry point plus the realtime PyTrace battle service. */
-import { DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES, handleImageOptimization } from "vinext/server/image-optimization";
+/** Cloudflare Worker entry point plus the realtime CodeTrace battle service. */
+import {
+  DEFAULT_DEVICE_SIZES,
+  DEFAULT_IMAGE_SIZES,
+  handleImageOptimization,
+} from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
-import { createProblemOrder, getProblem, isCorrectAnswer, isLanguage, publicProblem, type Language } from "../lib/problems";
+import {
+  createProblemOrder,
+  getProblem,
+  isCorrectAnswer,
+  isLanguage,
+  publicProblem,
+  type Language,
+} from "../lib/problems";
 
 interface Env {
   ASSETS: Fetcher;
@@ -9,7 +20,10 @@ interface Env {
   IMAGES: {
     input(stream: ReadableStream): {
       transform(options: Record<string, unknown>): {
-        output(options: { format: string; quality: number }): Promise<{ response(): Response }>;
+        output(options: {
+          format: string;
+          quality: number;
+        }): Promise<{ response(): Response }>;
       };
     };
   };
@@ -41,7 +55,14 @@ type Player = {
   reviews: Review[];
 };
 
-type Review = { id: string; title: string; code: string; tags: string[]; given: string; answer: string };
+type Review = {
+  id: string;
+  title: string;
+  code: string;
+  tags: string[];
+  given: string;
+  answer: string;
+};
 
 type Room = {
   id: string;
@@ -60,6 +81,7 @@ const waitingPlayers: Player[] = [];
 const playersByToken = new Map<string, Player>();
 const rooms = new Map<string, Room>();
 const socketPlayers = new WeakMap<ServerSocket, Player>();
+const presenceSockets = new Map<ServerSocket, Language>();
 
 interface ExecutionContext {
   waitUntil(promise: Promise<unknown>): void;
@@ -73,23 +95,34 @@ interface ExecutionContext {
 // const imageConfig: ImageConfig = { dangerouslyAllowSVG: true };
 
 const worker = {
-  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  async fetch(
+    request: Request,
+    env: Env,
+    ctx: ExecutionContext,
+  ): Promise<Response> {
     const url = new URL(request.url);
 
     if (url.pathname === "/ws" || url.pathname === "/api/presence") {
-      const arenaId = env.ARENA.idFromName("pytrace-global-arena");
+      const arenaId = env.ARENA.idFromName("codetrace-global-arena");
       return env.ARENA.get(arenaId).fetch(request);
     }
 
     if (url.pathname === "/_vinext/image") {
       const allowedWidths = [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES];
-      return handleImageOptimization(request, {
-        fetchAsset: (path) => env.ASSETS.fetch(new Request(new URL(path, request.url))),
-        transformImage: async (body, { width, format, quality }) => {
-          const result = await env.IMAGES.input(body).transform(width > 0 ? { width } : {}).output({ format, quality });
-          return result.response();
+      return handleImageOptimization(
+        request,
+        {
+          fetchAsset: (path) =>
+            env.ASSETS.fetch(new Request(new URL(path, request.url))),
+          transformImage: async (body, { width, format, quality }) => {
+            const result = await env.IMAGES.input(body)
+              .transform(width > 0 ? { width } : {})
+              .output({ format, quality });
+            return result.response();
+          },
         },
-      }, allowedWidths);
+        allowedWidths,
+      );
     }
 
     return handler.fetch(request, env, ctx);
@@ -103,14 +136,20 @@ export class ArenaCoordinator {
     const url = new URL(request.url);
     if (url.pathname === "/api/presence") {
       const language = url.searchParams.get("language");
-      return Response.json(presence(isLanguage(language) ? language : undefined), { headers: { "Cache-Control": "no-store" } });
+      return Response.json(
+        presence(isLanguage(language) ? language : undefined),
+        { headers: { "Cache-Control": "no-store" } },
+      );
     }
     return handleWebSocket(request);
   }
 }
 
 function handleWebSocket(request: Request): Response {
-  if (request.method !== "GET" || request.headers.get("Upgrade")?.toLowerCase() !== "websocket") {
+  if (
+    request.method !== "GET" ||
+    request.headers.get("Upgrade")?.toLowerCase() !== "websocket"
+  ) {
     return new Response("WebSocket upgrade required.", { status: 426 });
   }
 
@@ -130,7 +169,9 @@ function handleWebSocket(request: Request): Response {
   const server = pair[1];
   server.accept();
 
-  server.addEventListener("message", (event) => handleSocketMessage(server, event));
+  server.addEventListener("message", (event) =>
+    handleSocketMessage(server, event),
+  );
   server.addEventListener("close", () => handleSocketClose(server));
   server.addEventListener("error", () => handleSocketClose(server));
 
@@ -144,7 +185,11 @@ function handleWebSocket(request: Request): Response {
 
 function handleSocketMessage(socket: ServerSocket, event: MessageEvent) {
   if (typeof event.data !== "string" || event.data.length > 8_000) {
-    safeSend(socket, { type: "error", code: "invalid_message", message: "Message must be short JSON text." });
+    safeSend(socket, {
+      type: "error",
+      code: "invalid_message",
+      message: "Message must be short JSON text.",
+    });
     return;
   }
 
@@ -152,7 +197,11 @@ function handleSocketMessage(socket: ServerSocket, event: MessageEvent) {
   try {
     message = JSON.parse(event.data) as Record<string, unknown>;
   } catch {
-    safeSend(socket, { type: "error", code: "invalid_json", message: "Could not read that message." });
+    safeSend(socket, {
+      type: "error",
+      code: "invalid_json",
+      message: "Could not read that message.",
+    });
     return;
   }
 
@@ -161,14 +210,35 @@ function handleSocketMessage(socket: ServerSocket, event: MessageEvent) {
     return;
   }
 
+  if (message.type === "presence") {
+    handlePresence(socket, message);
+    return;
+  }
+
+  if (presenceSockets.has(socket) && message.type === "ping") {
+    safeSend(socket, {
+      type: "presence",
+      ...presence(presenceSockets.get(socket)),
+    });
+    return;
+  }
+
   const player = socketPlayers.get(socket);
   if (!player || player.socket !== socket) {
-    safeSend(socket, { type: "error", code: "join_required", message: "Join a match first." });
+    safeSend(socket, {
+      type: "error",
+      code: "join_required",
+      message: "Join a match first.",
+    });
     return;
   }
 
   if (!withinRateLimit(player)) {
-    safeSend(socket, { type: "error", code: "rate_limited", message: "Too many messages. Slow down." });
+    safeSend(socket, {
+      type: "error",
+      code: "rate_limited",
+      message: "Too many messages. Slow down.",
+    });
     socket.close(1008, "Rate limit exceeded");
     return;
   }
@@ -199,22 +269,35 @@ function handleSocketMessage(socket: ServerSocket, event: MessageEvent) {
     return;
   }
 
-  safeSend(socket, { type: "error", code: "unknown_message", message: "Unknown message type." });
+  safeSend(socket, {
+    type: "error",
+    code: "unknown_message",
+    message: "Unknown message type.",
+  });
 }
 
 function handleJoin(socket: ServerSocket, message: Record<string, unknown>) {
   if (socketPlayers.has(socket)) {
-    safeSend(socket, { type: "error", code: "already_joined", message: "This connection already joined." });
+    safeSend(socket, {
+      type: "error",
+      code: "already_joined",
+      message: "This connection already joined.",
+    });
     return;
   }
 
-  const reconnectToken = typeof message.reconnectToken === "string" ? message.reconnectToken : "";
+  const reconnectToken =
+    typeof message.reconnectToken === "string" ? message.reconnectToken : "";
+  presenceSockets.delete(socket);
   if (reconnectToken) {
     const existing = playersByToken.get(reconnectToken);
     const room = existing?.roomId ? rooms.get(existing.roomId) : undefined;
     const queued = existing && waitingPlayers.includes(existing);
     if (!existing || (!queued && (!room || room.finished))) {
-      safeSend(socket, { type: "session_lost", message: "That match can no longer be restored." });
+      safeSend(socket, {
+        type: "session_lost",
+        message: "That match can no longer be restored.",
+      });
       return;
     }
 
@@ -231,17 +314,27 @@ function handleJoin(socket: ServerSocket, message: Record<string, unknown>) {
     existing.connected = true;
     socketPlayers.set(socket, existing);
     if (queued) {
-      safeSend(socket, { type: "queued", playerId: existing.id, reconnectToken: existing.token, ...presence(existing.language) });
+      safeSend(socket, {
+        type: "queued",
+        playerId: existing.id,
+        reconnectToken: existing.token,
+        ...presence(existing.language),
+      });
     } else if (room) {
       sendMatchState(existing, room, true);
       notifyOpponent(existing, room);
     }
+    broadcastPresence();
     return;
   }
 
   const language = isLanguage(message.language) ? message.language : null;
   if (!language) {
-    safeSend(socket, { type: "error", code: "invalid_language", message: "Choose a supported language." });
+    safeSend(socket, {
+      type: "error",
+      code: "invalid_language",
+      message: "Choose a supported language.",
+    });
     return;
   }
 
@@ -275,8 +368,14 @@ function handleJoin(socket: ServerSocket, message: Record<string, unknown>) {
     }
   }
 
-  const opponentIndex = waitingPlayers.findIndex((waiting) => waiting.language === player.language && waiting.connected && waiting.socket);
-  const opponent = opponentIndex >= 0 ? waitingPlayers.splice(opponentIndex, 1)[0] : undefined;
+  const opponentIndex = waitingPlayers.findIndex(
+    (waiting) =>
+      waiting.language === player.language &&
+      waiting.connected &&
+      waiting.socket,
+  );
+  const opponent =
+    opponentIndex >= 0 ? waitingPlayers.splice(opponentIndex, 1)[0] : undefined;
   if (opponent && opponent.socket) {
     createRoom(opponent, player);
   } else {
@@ -289,6 +388,25 @@ function handleJoin(socket: ServerSocket, message: Record<string, unknown>) {
       ...presence(player.language),
     });
   }
+  broadcastPresence();
+}
+
+function handlePresence(
+  socket: ServerSocket,
+  message: Record<string, unknown>,
+) {
+  if (socketPlayers.has(socket)) return;
+  const language = isLanguage(message.language) ? message.language : null;
+  if (!language) {
+    safeSend(socket, {
+      type: "error",
+      code: "invalid_language",
+      message: "Choose a supported language.",
+    });
+    return;
+  }
+  presenceSockets.set(socket, language);
+  broadcastPresence();
 }
 
 function createRoom(first: Player, second: Player) {
@@ -296,7 +414,10 @@ function createRoom(first: Player, second: Player) {
   const room: Room = {
     id: crypto.randomUUID(),
     players: [first, second],
-    order: createProblemOrder(first.language, now ^ Math.floor(Math.random() * 1_000_000)),
+    order: createProblemOrder(
+      first.language,
+      now ^ Math.floor(Math.random() * 1_000_000),
+    ),
     startedAt: now + 1_500,
     endsAt: now + 1_500 + MATCH_DURATION_MS,
     finished: false,
@@ -330,12 +451,20 @@ function sendMatchState(player: Player, room: Room, resumed: boolean) {
 function handleAnswer(player: Player, message: Record<string, unknown>) {
   const room = player.roomId ? rooms.get(player.roomId) : undefined;
   if (!room || room.finished) {
-    safeSend(player.socket, { type: "error", code: "match_inactive", message: "This match is no longer active." });
+    safeSend(player.socket, {
+      type: "error",
+      code: "match_inactive",
+      message: "This match is no longer active.",
+    });
     return;
   }
 
   if (Date.now() < room.startedAt) {
-    safeSend(player.socket, { type: "error", code: "not_started", message: "The match has not started yet." });
+    safeSend(player.socket, {
+      type: "error",
+      code: "not_started",
+      message: "The match has not started yet.",
+    });
     return;
   }
 
@@ -344,11 +473,17 @@ function handleAnswer(player: Player, message: Record<string, unknown>) {
     return;
   }
 
-  const answerId = typeof message.answerId === "string" ? message.answerId.slice(0, 80) : "";
-  const problemId = typeof message.problemId === "string" ? message.problemId : "";
+  const answerId =
+    typeof message.answerId === "string" ? message.answerId.slice(0, 80) : "";
+  const problemId =
+    typeof message.problemId === "string" ? message.problemId : "";
   const answer = typeof message.answer === "string" ? message.answer : "";
   if (!answerId || answer.length > 2_000) {
-    safeSend(player.socket, { type: "error", code: "invalid_answer", message: "Answer payload is invalid." });
+    safeSend(player.socket, {
+      type: "error",
+      code: "invalid_answer",
+      message: "Answer payload is invalid.",
+    });
     return;
   }
 
@@ -378,7 +513,14 @@ function handleAnswer(player: Player, message: Record<string, unknown>) {
   } else {
     player.mistakes += 1;
     player.streak = 0;
-    player.reviews.push({ id: problem.id, title: problem.title, code: problem.code, tags: problem.tags, given: answer, answer: problem.answer });
+    player.reviews.push({
+      id: problem.id,
+      title: problem.title,
+      code: problem.code,
+      tags: problem.tags,
+      given: answer,
+      answer: problem.answer,
+    });
   }
   player.problemIndex += 1;
 
@@ -409,7 +551,8 @@ function handleSkip(player: Player, message: Record<string, unknown>) {
     return;
   }
 
-  const problemId = typeof message.problemId === "string" ? message.problemId : "";
+  const problemId =
+    typeof message.problemId === "string" ? message.problemId : "";
   if (room.order[player.problemIndex] !== problemId) {
     safeSend(player.socket, {
       type: "sync",
@@ -437,11 +580,13 @@ function handleSkip(player: Player, message: Record<string, unknown>) {
 }
 
 function handleSocketClose(socket: ServerSocket) {
+  if (presenceSockets.delete(socket)) broadcastPresence();
   const player = socketPlayers.get(socket);
   if (!player || player.socket !== socket) return;
 
   player.connected = false;
   player.socket = null;
+  broadcastPresence();
 
   const queueIndex = waitingPlayers.indexOf(player);
   if (queueIndex >= 0) {
@@ -497,7 +642,8 @@ function finishRoom(room: Room, reason: string, forcedWinnerId?: string) {
     safeSend(player.socket, {
       type: "game_over",
       reason,
-      result: winnerId === null ? "draw" : winnerId === player.id ? "win" : "loss",
+      result:
+        winnerId === null ? "draw" : winnerId === player.id ? "win" : "loss",
       winnerId,
       player: playerState(player, room),
       opponent: playerState(opponent, room),
@@ -508,6 +654,7 @@ function finishRoom(room: Room, reason: string, forcedWinnerId?: string) {
     playersByToken.delete(player.token);
   }
   rooms.delete(room.id);
+  broadcastPresence();
 }
 
 function notifyOpponent(player: Player, room: Room) {
@@ -555,21 +702,40 @@ function safeSend(socket: ServerSocket | null, payload: unknown) {
 
 function sanitizeName(value: unknown) {
   if (typeof value !== "string") return "Coder";
-  const clean = value.replace(/[<>\u0000-\u001f]/g, "").trim().slice(0, 24);
+  const clean = value
+    .replace(/[<>\u0000-\u001f]/g, "")
+    .trim()
+    .slice(0, 24);
   return clean || "Coder";
 }
 
 function presence(language?: Language) {
-  const connected = [...playersByToken.values()].filter((player) => player.connected);
+  const connected = [...playersByToken.values()].filter(
+    (player) => player.connected && (!language || player.language === language),
+  );
+  const browsing = [...presenceSockets.values()].filter(
+    (value) => !language || value === language,
+  ).length;
   return {
-    live: connected.length,
-    waiting: waitingPlayers.filter((player) => player.connected && (!language || player.language === language)).length,
+    live: connected.length + browsing,
+    waiting: waitingPlayers.filter(
+      (player) =>
+        player.connected && (!language || player.language === language),
+    ).length,
   };
+}
+
+function broadcastPresence() {
+  for (const [socket, language] of presenceSockets) {
+    safeSend(socket, { type: "presence", ...presence(language) });
+  }
 }
 
 function withinRateLimit(player: Player) {
   const now = Date.now();
-  player.messageTimes = player.messageTimes.filter((time) => now - time < MESSAGE_WINDOW_MS);
+  player.messageTimes = player.messageTimes.filter(
+    (time) => now - time < MESSAGE_WINDOW_MS,
+  );
   player.messageTimes.push(now);
   return player.messageTimes.length <= MAX_MESSAGES_PER_WINDOW;
 }

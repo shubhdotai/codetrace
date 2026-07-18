@@ -1,5 +1,5 @@
-import { PyTraceArena } from "./PyTraceArena";
+import { CodeTraceArena } from "./CodeTraceArena";
 
 export default function Home() {
-  return <PyTraceArena />;
+  return <CodeTraceArena />;
 }

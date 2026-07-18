@@ -1,6 +1,6 @@
-# PyTrace
+# CodeTrace
 
-PyTrace is a focused output-prediction game for Python, JavaScript and C++.
+CodeTrace is a focused output-prediction game for Python, JavaScript and C++.
 
 ## Game modes
 
