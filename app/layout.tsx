@@ -20,9 +20,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const forwardedProtocol = requestHeaders.get("x-forwarded-proto")?.split(",")[0]?.trim();
   const protocol = forwardedProtocol === "http" ? "http" : "https";
   const base = new URL(`${protocol}://${host}`);
-  const title = "PyTrace — Run Python in your head";
-  const description = "A fast, focused Python output challenge. Race a rival or sharpen your reasoning solo.";
-  const socialImage = new URL("/og.png", base).toString();
+  const title = "PyTrace — Run code in your head";
+  const description = "Race through 600 Python, JavaScript and C++ output challenges in live battles or focused solo runs.";
+  const socialImage = new URL("/og-v2.png", base).toString();
 
   return {
     metadataBase: base,
@@ -37,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       siteName: "PyTrace",
       type: "website",
-      images: [{ url: socialImage, width: 1200, height: 630, alt: "PyTrace — Run Python in your head" }],
+      images: [{ url: socialImage, width: 1200, height: 630, alt: "PyTrace — Run code in your head" }],
     },
     twitter: {
       card: "summary_large_image",

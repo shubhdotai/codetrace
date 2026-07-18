@@ -1,364 +1,366 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { PublicProblem } from "@/lib/problems";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { isLanguage, type Language, type PublicProblem } from "@/lib/problems";
 
 type Mode = "battle" | "rush" | "survival";
-type Screen = "home" | "loading" | "matching" | "game" | "result";
-
-type PlayerState = {
-  id: string;
-  name: string;
+type Screen = "home" | "waiting" | "game" | "result";
+type Profile = { name: string; language: Language };
+type Stats = {
   score: number;
   mistakes: number;
   streak: number;
+  bestStreak: number;
   skipped: number;
+};
+type Player = Stats & {
+  id: string;
+  name: string;
   problemIndex: number;
-  division: number;
+  level: number;
   connected: boolean;
 };
-
-type Feedback = {
-  correct: boolean;
+type Feedback = { correct: boolean; answer: string; explanation: string };
+type Review = {
+  id: string;
+  title: string;
+  code: string;
+  tags: string[];
+  given: string;
   answer: string;
-  explanation: string;
 };
-
-type ResultState = {
-  outcome?: "win" | "loss" | "draw";
+type Result = Stats & {
   reason: string;
-  score: number;
-  mistakes: number;
-  skipped: number;
-  bestStreak: number;
-  opponent?: PlayerState;
+  outcome?: "win" | "loss" | "draw";
+  opponent?: Player;
+  reviews: Review[];
 };
 
-type BattleMessage = {
-  type: string;
-  [key: string]: unknown;
+const languageNames: Record<Language, string> = {
+  python: "Python",
+  javascript: "JavaScript",
+  cpp: "C++",
 };
-
-const KEYWORDS = new Set([
-  "and", "as", "break", "class", "continue", "def", "elif", "else", "False",
-  "finally", "for", "from", "if", "in", "is", "lambda", "None", "nonlocal",
-  "not", "or", "pass", "raise", "return", "True", "try", "while", "with", "yield",
-]);
-
-const MODE_COPY: Record<Mode, { label: string; duration: string }> = {
-  battle: { label: "Battle", duration: "3 min" },
-  rush: { label: "5-Minute Rush", duration: "5 min" },
-  survival: { label: "Survival", duration: "No clock" },
+const emptyStats: Stats = {
+  score: 0,
+  mistakes: 0,
+  streak: 0,
+  bestStreak: 0,
+  skipped: 0,
 };
 
 export function PyTraceArena() {
+  const [ready, setReady] = useState(false);
+  const [profile, setProfile] = useState<Profile | null>(null);
   const [screen, setScreen] = useState<Screen>("home");
   const [mode, setMode] = useState<Mode>("rush");
-  const [playerName, setPlayerName] = useState("Pythonista");
-  const [problems, setProblems] = useState<PublicProblem[]>([]);
-  const [problemIndex, setProblemIndex] = useState(0);
   const [problem, setProblem] = useState<PublicProblem | null>(null);
-  const [player, setPlayer] = useState<PlayerState | null>(null);
-  const [opponent, setOpponent] = useState<PlayerState | null>(null);
-  const [score, setScore] = useState(0);
-  const [mistakes, setMistakes] = useState(0);
-  const [streak, setStreak] = useState(0);
-  const [bestStreak, setBestStreak] = useState(0);
-  const [skipped, setSkipped] = useState(0);
+  const [problems, setProblems] = useState<PublicProblem[]>([]);
+  const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState("");
   const [feedback, setFeedback] = useState<Feedback | null>(null);
-  const [locked, setLocked] = useState(false);
-  const [startedAt, setStartedAt] = useState<number | null>(null);
+  const [stats, setStats] = useState<Stats>(emptyStats);
+  const [player, setPlayer] = useState<Player | null>(null);
+  const [opponent, setOpponent] = useState<Player | null>(null);
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [result, setResult] = useState<Result | null>(null);
   const [endsAt, setEndsAt] = useState<number | null>(null);
   const [now, setNow] = useState(Date.now());
-  const [matchingStatus, setMatchingStatus] = useState("Finding a worthy rival…");
-  const [connectionStatus, setConnectionStatus] = useState<"online" | "reconnecting" | "offline">("online");
-  const [result, setResult] = useState<ResultState | null>(null);
+  const [locked, setLocked] = useState(false);
+  const [status, setStatus] = useState("Finding someone at your level…");
+  const [live, setLive] = useState({ live: 0, waiting: 0 });
 
-  const socketRef = useRef<WebSocket | null>(null);
-  const reconnectTokenRef = useRef("");
-  const reconnectAttemptsRef = useRef(0);
-  const intentionalCloseRef = useRef(false);
-  const screenRef = useRef<Screen>(screen);
-  const advanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const socket = useRef<WebSocket | null>(null);
+  const token = useRef("");
+  const reconnects = useRef(0);
+  const intentionalClose = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const screenRef = useRef(screen);
+  const statsRef = useRef(stats);
+  const reviewsRef = useRef(reviews);
 
   useEffect(() => {
     screenRef.current = screen;
   }, [screen]);
+  useEffect(() => {
+    statsRef.current = stats;
+  }, [stats]);
+  useEffect(() => {
+    reviewsRef.current = reviews;
+  }, [reviews]);
 
   useEffect(() => {
-    const stored = window.localStorage.getItem("pytrace-player-name");
-    if (stored) setPlayerName(stored.slice(0, 24));
+    const stored = localStorage.getItem("pytrace-profile");
+    if (stored) {
+      try {
+        const saved = JSON.parse(stored) as Partial<Profile>;
+        if (typeof saved.name === "string" && isLanguage(saved.language))
+          setProfile({ name: saved.name, language: saved.language });
+        else localStorage.removeItem("pytrace-profile");
+      } catch {
+        localStorage.removeItem("pytrace-profile");
+      }
+    }
+    setReady(true);
   }, []);
 
   useEffect(() => {
-    window.localStorage.setItem("pytrace-player-name", playerName);
-  }, [playerName]);
+    if (!profile || screen !== "home") return;
+    const load = () =>
+      fetch(`/api/presence?language=${profile.language}`)
+        .then((response) => response.json())
+        .then(setLive)
+        .catch(() => {});
+    load();
+    const id = setInterval(load, 5_000);
+    return () => clearInterval(id);
+  }, [profile, screen]);
 
   useEffect(() => {
     if (screen !== "game") return;
-    const timer = window.setInterval(() => setNow(Date.now()), 200);
-    return () => window.clearInterval(timer);
+    const id = setInterval(() => setNow(Date.now()), 250);
+    return () => clearInterval(id);
   }, [screen]);
 
-  const currentScore = mode === "battle" ? player?.score ?? 0 : score;
-  const currentMistakes = mode === "battle" ? player?.mistakes ?? 0 : mistakes;
-  const currentStreak = mode === "battle" ? player?.streak ?? 0 : streak;
-  const currentSkipped = mode === "battle" ? player?.skipped ?? 0 : skipped;
-  const currentDivision = problem?.division ?? 1;
-  const hasStarted = startedAt === null || now >= startedAt;
-  const remainingMs = endsAt === null ? null : Math.max(0, endsAt - now);
-
-  const finishSolo = useCallback((reason: string, finalMistakes = mistakes) => {
-    if (screenRef.current !== "game") return;
-    setResult({ reason, score, mistakes: finalMistakes, skipped, bestStreak });
-    setScreen("result");
-  }, [bestStreak, mistakes, score, skipped]);
-
   useEffect(() => {
-    if (screen === "game" && mode === "rush" && endsAt !== null && now >= endsAt) {
+    if (screen === "game" && mode === "rush" && endsAt && now >= endsAt)
       finishSolo("time");
-    }
-  }, [endsAt, finishSolo, mode, now, screen]);
+  }, [endsAt, mode, now, screen]);
 
   useEffect(() => {
     if (screen !== "game" || mode !== "battle") return;
-    const heartbeat = window.setInterval(() => {
-      if (socketRef.current?.readyState === WebSocket.OPEN) {
-        socketRef.current.send(JSON.stringify({ type: "ping", sentAt: Date.now() }));
-      }
-    }, 8_000);
-    return () => window.clearInterval(heartbeat);
+    const id = setInterval(() => {
+      if (socket.current?.readyState === WebSocket.OPEN)
+        socket.current.send(JSON.stringify({ type: "ping" }));
+    }, 5_000);
+    return () => clearInterval(id);
   }, [mode, screen]);
 
-  useEffect(() => () => {
-    intentionalCloseRef.current = true;
-    socketRef.current?.close(1000, "Page closed");
-    if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
-  }, []);
+  useEffect(
+    () => () => {
+      intentionalClose.current = true;
+      socket.current?.close();
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
 
-  const resetRound = useCallback(() => {
-    setProblemIndex(0);
+  const reset = () => {
     setProblem(null);
+    setProblems([]);
+    setIndex(0);
+    setAnswer("");
+    setFeedback(null);
+    setStats(emptyStats);
     setPlayer(null);
     setOpponent(null);
-    setScore(0);
-    setMistakes(0);
-    setStreak(0);
-    setBestStreak(0);
-    setSkipped(0);
-    setAnswer("");
-    setFeedback(null);
-    setLocked(false);
-    setStartedAt(null);
-    setEndsAt(null);
+    setReviews([]);
     setResult(null);
-    setConnectionStatus("online");
-  }, []);
+    setEndsAt(null);
+    setLocked(false);
+  };
 
-  const startSolo = useCallback(async (selectedMode: "rush" | "survival") => {
-    resetRound();
-    setMode(selectedMode);
-    setScreen("loading");
+  const saveProfile = (next: Profile) => {
+    localStorage.setItem("pytrace-profile", JSON.stringify(next));
+    setProfile(next);
+  };
+
+  const startSolo = async (selected: "rush" | "survival") => {
+    if (!profile) return;
+    reset();
+    setMode(selected);
+    setScreen("waiting");
+    setStatus("Preparing your question run…");
     try {
-      const response = await fetch("/api/problems", { cache: "no-store" });
-      if (!response.ok) throw new Error("Could not load problems");
-      const payload = (await response.json()) as { problems: PublicProblem[] };
-      setProblems(payload.problems);
-      setProblem(payload.problems[0] ?? null);
-      setStartedAt(Date.now() + 850);
-      setEndsAt(selectedMode === "rush" ? Date.now() + 850 + 5 * 60_000 : null);
+      const response = await fetch(
+        `/api/problems?language=${profile.language}`,
+        { cache: "no-store" },
+      );
+      const data = (await response.json()) as { problems: PublicProblem[] };
+      if (!response.ok || !data.problems?.length) throw new Error();
+      setProblems(data.problems);
+      setProblem(data.problems[0]);
       setNow(Date.now());
+      setEndsAt(selected === "rush" ? Date.now() + 5 * 60_000 : null);
       setScreen("game");
     } catch {
-      setResult({ reason: "load_error", score: 0, mistakes: 0, skipped: 0, bestStreak: 0 });
+      setResult({ ...emptyStats, reason: "load", reviews: [] });
       setScreen("result");
     }
-  }, [resetRound]);
+  };
 
-  const handleBattleMessage = useCallback((message: BattleMessage) => {
-    if (message.type === "queued") {
-      reconnectTokenRef.current = String(message.reconnectToken ?? "");
-      setMatchingStatus("Waiting for another Pythonista…");
-      return;
-    }
-
-    if (message.type === "matched") {
-      reconnectTokenRef.current = String(message.reconnectToken ?? reconnectTokenRef.current);
-      reconnectAttemptsRef.current = 0;
-      setConnectionStatus("online");
-      setPlayer(message.player as PlayerState);
-      setOpponent(message.opponent as PlayerState);
-      setProblem((message.problem as PublicProblem | null) ?? null);
-      setStartedAt(Number(message.startedAt));
-      setEndsAt(Number(message.endsAt));
-      setNow(Date.now());
-      setLocked(false);
-      setFeedback(null);
-      setScreen("game");
-      return;
-    }
-
-    if (message.type === "opponent_update") {
-      setOpponent(message.opponent as PlayerState);
-      return;
-    }
-
-    if (message.type === "answer_result") {
-      const nextPlayer = message.player as PlayerState;
-      setPlayer(nextPlayer);
-      setBestStreak((value) => Math.max(value, nextPlayer.streak));
-      setFeedback({
-        correct: Boolean(message.correct),
-        answer: String(message.answer ?? ""),
-        explanation: String(message.explanation ?? ""),
-      });
-      advanceTimerRef.current = setTimeout(() => {
-        setProblem((message.nextProblem as PublicProblem | null) ?? null);
-        setAnswer("");
-        setFeedback(null);
-        setLocked(false);
-      }, message.correct ? 430 : 900);
-      return;
-    }
-
-    if (message.type === "skipped") {
-      const nextPlayer = message.player as PlayerState;
-      setPlayer(nextPlayer);
-      setProblem((message.nextProblem as PublicProblem | null) ?? null);
-      setAnswer("");
-      setFeedback(null);
-      setLocked(false);
-      return;
-    }
-
-    if (message.type === "sync") {
-      setPlayer(message.player as PlayerState);
-      setProblem((message.problem as PublicProblem | null) ?? null);
-      setAnswer("");
-      setFeedback(null);
-      setLocked(false);
-      return;
-    }
-
-    if (message.type === "game_over") {
-      if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
-      const finalPlayer = message.player as PlayerState;
-      const finalOpponent = message.opponent as PlayerState;
-      setPlayer(finalPlayer);
-      setOpponent(finalOpponent);
-      setResult({
-        outcome: message.result as "win" | "loss" | "draw",
-        reason: String(message.reason ?? "finished"),
-        score: finalPlayer.score,
-        mistakes: finalPlayer.mistakes,
-        skipped: finalPlayer.skipped,
-        bestStreak: Math.max(bestStreak, finalPlayer.streak),
-        opponent: finalOpponent,
-      });
-      setScreen("result");
-      return;
-    }
-
-    if (message.type === "session_lost") {
-      reconnectTokenRef.current = "";
-      setResult({ reason: "session_lost", score: player?.score ?? 0, mistakes: player?.mistakes ?? 0, skipped: player?.skipped ?? 0, bestStreak });
-      setScreen("result");
-      return;
-    }
-
-    if (message.type === "error") {
-      setMatchingStatus(String(message.message ?? "The arena rejected that action."));
-      setLocked(false);
-    }
-  }, [bestStreak, player]);
-
-  const openBattleSocket = useCallback(function connectBattle(reconnectToken = "") {
-    const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-    const socket = new WebSocket(`${protocol}//${window.location.host}/ws`);
-    socketRef.current = socket;
-
-    socket.addEventListener("open", () => {
-      setConnectionStatus("online");
-      socket.send(JSON.stringify({
-        type: "join",
-        name: playerName.trim() || "Pythonista",
-        reconnectToken: reconnectToken || undefined,
-      }));
-    });
-
-    socket.addEventListener("message", (event) => {
-      try {
-        handleBattleMessage(JSON.parse(String(event.data)) as BattleMessage);
-      } catch {
-        setMatchingStatus("Received an unreadable arena update.");
-      }
-    });
-
-    socket.addEventListener("close", (event) => {
-      if (intentionalCloseRef.current || event.code === 1000 || screenRef.current === "home" || screenRef.current === "result") return;
-      const token = reconnectTokenRef.current;
-      if (!token || reconnectAttemptsRef.current >= 5) {
-        setConnectionStatus("offline");
-        setResult({ reason: "connection_lost", score: player?.score ?? 0, mistakes: player?.mistakes ?? 0, skipped: player?.skipped ?? 0, bestStreak });
-        setScreen("result");
-        return;
-      }
-
-      reconnectAttemptsRef.current += 1;
-      setConnectionStatus("reconnecting");
-      const delay = Math.min(500 * 2 ** (reconnectAttemptsRef.current - 1), 4_000);
-      window.setTimeout(() => connectBattle(token), delay);
-    });
-
-    socket.addEventListener("error", () => {
-      setConnectionStatus("reconnecting");
-    });
-  }, [bestStreak, handleBattleMessage, player, playerName]);
-
-  const startBattle = useCallback(() => {
-    resetRound();
+  const startBattle = () => {
+    if (!profile) return;
+    reset();
     setMode("battle");
-    setScreen("matching");
-    setMatchingStatus("Finding a worthy rival…");
-    reconnectTokenRef.current = "";
-    reconnectAttemptsRef.current = 0;
-    intentionalCloseRef.current = false;
-    openBattleSocket();
-  }, [openBattleSocket, resetRound]);
+    setScreen("waiting");
+    setStatus("Finding someone at your level…");
+    token.current = "";
+    reconnects.current = 0;
+    intentionalClose.current = false;
+    openBattle(profile);
+  };
 
-  const advanceSolo = useCallback((nextIndex: number) => {
-    const nextProblem = problems[nextIndex] ?? null;
-    if (!nextProblem) {
-      finishSolo("completed");
+  const openBattle = useCallback(
+    (activeProfile: Profile, reconnectToken = "") => {
+      const protocol = location.protocol === "https:" ? "wss:" : "ws:";
+      const ws = new WebSocket(`${protocol}//${location.host}/ws`);
+      socket.current = ws;
+      ws.onopen = () =>
+        ws.send(
+          JSON.stringify({
+            type: "join",
+            ...activeProfile,
+            reconnectToken: reconnectToken || undefined,
+          }),
+        );
+      ws.onmessage = (event) => {
+        let message: Record<string, unknown>;
+        try {
+          message = JSON.parse(String(event.data)) as Record<string, unknown>;
+        } catch {
+          return;
+        }
+
+        if (message.type === "queued") {
+          token.current = String(message.reconnectToken ?? "");
+          setLive({
+            live: Number(message.live ?? 0),
+            waiting: Number(message.waiting ?? 0),
+          });
+          setStatus(
+            `${Number(message.waiting ?? 1)} ${languageNames[activeProfile.language]} player${Number(message.waiting ?? 1) === 1 ? "" : "s"} waiting…`,
+          );
+        }
+        if (message.type === "matched") {
+          token.current = String(message.reconnectToken ?? token.current);
+          reconnects.current = 0;
+          setPlayer(message.player as Player);
+          setOpponent(message.opponent as Player);
+          setProblem(message.problem as PublicProblem);
+          setEndsAt(Number(message.endsAt));
+          setNow(Date.now());
+          setFeedback(null);
+          setLocked(false);
+          setScreen("game");
+        }
+        if (message.type === "opponent_update")
+          setOpponent(message.opponent as Player);
+        if (message.type === "answer_result") {
+          const next = message.player as Player;
+          setPlayer(next);
+          setFeedback({
+            correct: Boolean(message.correct),
+            answer: String(message.answer),
+            explanation: String(message.explanation),
+          });
+          timer.current = setTimeout(
+            () => {
+              setProblem(message.nextProblem as PublicProblem);
+              setAnswer("");
+              setFeedback(null);
+              setLocked(false);
+            },
+            message.correct ? 350 : 800,
+          );
+        }
+        if (message.type === "skipped" || message.type === "sync") {
+          setPlayer(message.player as Player);
+          setProblem((message.nextProblem ?? message.problem) as PublicProblem);
+          setAnswer("");
+          setFeedback(null);
+          setLocked(false);
+        }
+        if (message.type === "game_over") {
+          if (timer.current) clearTimeout(timer.current);
+          const finalPlayer = message.player as Player;
+          setResult({
+            ...finalPlayer,
+            reason: String(message.reason),
+            outcome: message.result as Result["outcome"],
+            opponent: message.opponent as Player,
+            reviews: (message.reviews as Review[]) ?? [],
+          });
+          setScreen("result");
+        }
+        if (message.type === "session_lost") {
+          setResult({ ...emptyStats, reason: "connection", reviews: [] });
+          setScreen("result");
+        }
+        if (message.type === "error") {
+          setStatus(String(message.message ?? "Could not join the arena."));
+          setLocked(false);
+        }
+      };
+      ws.onclose = (event) => {
+        if (
+          intentionalClose.current ||
+          event.code === 1000 ||
+          screenRef.current === "home" ||
+          screenRef.current === "result"
+        )
+          return;
+        if (reconnects.current >= 5) {
+          setResult({
+            ...statsRef.current,
+            reason: "connection",
+            reviews: reviewsRef.current,
+          });
+          setScreen("result");
+          return;
+        }
+        reconnects.current += 1;
+        setStatus("Restoring your place…");
+        setTimeout(
+          () => openBattle(activeProfile, token.current),
+          Math.min(500 * 2 ** reconnects.current, 4_000),
+        );
+      };
+    },
+    [],
+  );
+
+  const finishSolo = (
+    reason: string,
+    finalStats = statsRef.current,
+    finalReviews = reviewsRef.current,
+  ) => {
+    if (screenRef.current !== "game") return;
+    setResult({ ...finalStats, reason, reviews: finalReviews });
+    setScreen("result");
+  };
+
+  const advance = (nextIndex: number) => {
+    const next = problems[nextIndex];
+    if (!next) {
+      finishSolo("complete");
       return;
     }
-    setProblemIndex(nextIndex);
-    setProblem(nextProblem);
+    setIndex(nextIndex);
+    setProblem(next);
     setAnswer("");
     setFeedback(null);
     setLocked(false);
-  }, [finishSolo, problems]);
+  };
 
-  const submitAnswer = useCallback(async (chosenAnswer?: string) => {
-    if (!problem || locked || !hasStarted) return;
-    const submitted = chosenAnswer ?? answer;
-    if (!submitted.trim()) return;
+  const submit = async (choice?: string) => {
+    const given = choice ?? answer;
+    if (!problem || locked || !given.trim()) return;
     setLocked(true);
-
     if (mode === "battle") {
-      const socket = socketRef.current;
-      if (!socket || socket.readyState !== WebSocket.OPEN) {
+      if (socket.current?.readyState !== WebSocket.OPEN) {
         setLocked(false);
-        setConnectionStatus("reconnecting");
+        setStatus("Restoring your match…");
         return;
       }
-      socket.send(JSON.stringify({
-        type: "answer",
-        answerId: crypto.randomUUID(),
-        problemId: problem.id,
-        answer: submitted,
-      }));
+      socket.current.send(
+        JSON.stringify({
+          type: "answer",
+          answerId: crypto.randomUUID(),
+          problemId: problem.id,
+          answer: given,
+        }),
+      );
       return;
     }
 
@@ -366,426 +368,518 @@ export function PyTraceArena() {
       const response = await fetch("/api/check", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ problemId: problem.id, answer: submitted }),
+        body: JSON.stringify({ problemId: problem.id, answer: given }),
       });
-      if (!response.ok) throw new Error("Answer check failed");
       const checked = (await response.json()) as Feedback;
+      if (!response.ok) throw new Error();
       setFeedback(checked);
-
-      const nextScore = checked.correct ? score + 1 : score;
-      const nextMistakes = checked.correct ? mistakes : mistakes + 1;
-      const nextStreak = checked.correct ? streak + 1 : 0;
-      setScore(nextScore);
-      setMistakes(nextMistakes);
-      setStreak(nextStreak);
-      setBestStreak((value) => Math.max(value, nextStreak));
-
-      advanceTimerRef.current = setTimeout(() => {
-        if (nextMistakes >= 3) {
-          setResult({ reason: "mistakes", score: nextScore, mistakes: nextMistakes, skipped, bestStreak: Math.max(bestStreak, nextStreak) });
-          setScreen("result");
-        } else {
-          advanceSolo(problemIndex + 1);
-        }
-      }, checked.correct ? 430 : 900);
+      const nextStats = checked.correct
+        ? {
+            ...stats,
+            score: stats.score + 1,
+            streak: stats.streak + 1,
+            bestStreak: Math.max(stats.bestStreak, stats.streak + 1),
+          }
+        : { ...stats, mistakes: stats.mistakes + 1, streak: 0 };
+      const nextReviews = checked.correct
+        ? reviews
+        : [
+            ...reviews,
+            {
+              id: problem.id,
+              title: problem.title,
+              code: problem.code,
+              tags: problem.tags,
+              given,
+              answer: checked.answer,
+            },
+          ];
+      setStats(nextStats);
+      setReviews(nextReviews);
+      timer.current = setTimeout(
+        () =>
+          nextStats.mistakes >= 3
+            ? finishSolo("mistakes", nextStats, nextReviews)
+            : advance(index + 1),
+        checked.correct ? 350 : 800,
+      );
     } catch {
       setLocked(false);
-      setConnectionStatus("offline");
     }
-  }, [advanceSolo, answer, bestStreak, hasStarted, locked, mistakes, mode, problem, problemIndex, score, skipped, streak]);
+  };
 
-  const skipProblem = useCallback(() => {
-    if (!problem || locked || !hasStarted) return;
-    setLocked(true);
-    if (mode === "battle") {
-      socketRef.current?.send(JSON.stringify({ type: "skip", problemId: problem.id }));
-      return;
+  const skip = () => {
+    if (!problem || locked) return;
+    if (mode === "battle")
+      socket.current?.send(
+        JSON.stringify({ type: "skip", problemId: problem.id }),
+      );
+    else {
+      setStats({ ...stats, skipped: stats.skipped + 1, streak: 0 });
+      advance(index + 1);
     }
-    setSkipped((value) => value + 1);
-    setStreak(0);
-    advanceSolo(problemIndex + 1);
-  }, [advanceSolo, hasStarted, locked, mode, problem, problemIndex]);
+  };
 
-  const goHome = useCallback(() => {
-    intentionalCloseRef.current = true;
-    if (socketRef.current?.readyState === WebSocket.OPEN) {
-      socketRef.current.send(JSON.stringify({ type: "leave" }));
-    }
-    socketRef.current?.close(1000, "Left arena");
-    socketRef.current = null;
-    if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
-    resetRound();
+  const goHome = () => {
+    intentionalClose.current = true;
+    if (socket.current?.readyState === WebSocket.OPEN)
+      socket.current.send(JSON.stringify({ type: "leave" }));
+    socket.current?.close(1000);
+    socket.current = null;
+    reset();
     setScreen("home");
-  }, [resetRound]);
+  };
 
-  const playAgain = useCallback(() => {
-    if (mode === "battle") startBattle();
-    else startSolo(mode);
-  }, [mode, startBattle, startSolo]);
-
-  if (screen === "home") {
+  if (!ready) return null;
+  if (!profile) return <Onboarding onContinue={saveProfile} />;
+  if (screen === "home")
     return (
-      <HomeScreen
-        name={playerName}
-        onNameChange={setPlayerName}
+      <Home
+        profile={profile}
+        live={live}
+        onChange={() => {
+          localStorage.removeItem("pytrace-profile");
+          setProfile(null);
+        }}
         onBattle={startBattle}
         onRush={() => startSolo("rush")}
         onSurvival={() => startSolo("survival")}
       />
     );
-  }
-
-  if (screen === "loading") {
-    return <WaitingScreen label="Shuffling your Python run…" onCancel={goHome} />;
-  }
-
-  if (screen === "matching") {
-    return <WaitingScreen label={matchingStatus} detail="Matches last 3 minutes. Highest score wins." onCancel={goHome} pulse />;
-  }
-
-  if (screen === "result" && result) {
-    return <ResultScreen mode={mode} result={result} onAgain={playAgain} onHome={goHome} />;
-  }
-
-  return (
-    <main className="arena-shell">
-      <ArenaHeader
+  if (screen === "waiting")
+    return <Waiting status={status} live={live} onCancel={goHome} />;
+  if (screen === "result" && result)
+    return (
+      <Results
         mode={mode}
-        time={remainingMs}
-        division={currentDivision}
-        score={currentScore}
-        mistakes={currentMistakes}
-        player={player}
-        opponent={opponent}
-        connectionStatus={connectionStatus}
-        onExit={goHome}
+        result={result}
+        onAgain={() => (mode === "battle" ? startBattle() : startSolo(mode))}
+        onHome={goHome}
       />
+    );
 
-      <section className="arena-grid" aria-live="polite">
-        <CodePanel problem={problem} />
-        <AnswerPanel
-          problem={problem}
-          answer={answer}
-          onAnswerChange={setAnswer}
-          onSubmit={submitAnswer}
-          onSkip={skipProblem}
-          feedback={feedback}
-          locked={locked || !hasStarted}
-          score={currentScore}
-          streak={currentStreak}
-          skipped={currentSkipped}
-        />
+  const current = mode === "battle" ? (player ?? emptyStats) : stats;
+  return (
+    <Game
+      mode={mode}
+      problem={problem}
+      player={player}
+      opponent={opponent}
+      stats={current}
+      answer={answer}
+      feedback={feedback}
+      locked={locked}
+      remaining={endsAt ? Math.max(0, endsAt - now) : null}
+      onAnswer={setAnswer}
+      onSubmit={submit}
+      onSkip={skip}
+      onExit={goHome}
+    />
+  );
+}
+
+function Onboarding({
+  onContinue,
+}: {
+  onContinue: (profile: Profile) => void;
+}) {
+  const [name, setName] = useState("");
+  const [language, setLanguage] = useState<Language>("python");
+  return (
+    <main className="welcome">
+      <section>
+        <div className="brand">
+          <i>&gt;_</i> PyTrace
+        </div>
+        <p className="eyebrow">READ · TRACE · ANSWER</p>
+        <h1>
+          Understand code.
+          <br />
+          Under pressure.
+        </h1>
+        <p>
+          Choose your language and build real programming intuition, one output
+          at a time.
+        </p>
+        <label>
+          Your name
+          <input
+            autoFocus
+            maxLength={24}
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            placeholder="Ada"
+          />
+        </label>
+        <div className="language-grid">
+          {(["python", "javascript", "cpp"] as Language[]).map((item) => (
+            <button
+              key={item}
+              className={language === item ? "selected" : ""}
+              onClick={() => setLanguage(item)}
+            >
+              <b>
+                {item === "python"
+                  ? "Py"
+                  : item === "javascript"
+                    ? "JS"
+                    : "C++"}
+              </b>
+              <span>{languageNames[item]}</span>
+            </button>
+          ))}
+        </div>
+        <button
+          className="primary"
+          disabled={!name.trim()}
+          onClick={() => onContinue({ name: name.trim(), language })}
+        >
+          Enter arena →
+        </button>
       </section>
-
-      {!hasStarted && <Countdown startedAt={startedAt ?? now} now={now} />}
-      {connectionStatus === "reconnecting" && (
-        <div className="connection-banner" role="status">Connection paused — restoring your match…</div>
-      )}
     </main>
   );
 }
 
-function HomeScreen({
-  name,
-  onNameChange,
+function Home({
+  profile,
+  live,
+  onChange,
   onBattle,
   onRush,
   onSurvival,
 }: {
-  name: string;
-  onNameChange: (name: string) => void;
+  profile: Profile;
+  live: { live: number; waiting: number };
+  onChange: () => void;
   onBattle: () => void;
   onRush: () => void;
   onSurvival: () => void;
 }) {
   return (
-    <main className="home-shell">
-      <header className="home-header">
-        <a className="brand" href="#" onClick={(event) => event.preventDefault()} aria-label="PyTrace home">
-          <span className="brand-mark">&gt;_</span>
-          <span>PyTrace</span>
-        </a>
-        <div className="bank-note"><span className="status-dot" /> 100 verified challenges · 5 divisions</div>
+    <main className="home">
+      <header>
+        <div className="brand">
+          <i>&gt;_</i> PyTrace
+        </div>
+        <button onClick={onChange}>
+          {profile.name} · {languageNames[profile.language]} ⌄
+        </button>
       </header>
-
-      <section className="hero-copy">
-        <p className="eyebrow">Python, under pressure</p>
-        <h1>Run the code<br /><em>in your head.</em></h1>
-        <p>Read the snippet. Predict its exact output. Build the instinct that separates typing code from understanding it.</p>
+      <section className="intro">
+        <p className="eyebrow">600 QUESTIONS · 3 LANGUAGES</p>
+        <h1>
+          Run the code
+          <br />
+          <em>in your head.</em>
+        </h1>
+        <p>Three lives. Difficulty rises every five questions.</p>
       </section>
-
-      <section className="mode-grid" aria-label="Choose a game mode">
-        <button className="mode-card mode-card-featured" onClick={onBattle}>
-          <span className="mode-topline"><span className="mode-icon">⚡</span><span className="live-pill"><i /> LIVE</span></span>
-          <span className="mode-title">Battle</span>
-          <span className="mode-description">Race another player through the same climb.</span>
-          <span className="mode-meta"><b>3:00</b><span>3 mistakes</span><span>Quick match</span></span>
-          <span className="mode-action">Find a rival <b>→</b></span>
-        </button>
-
-        <button className="mode-card" onClick={onRush}>
-          <span className="mode-topline"><span className="mode-icon">05</span></span>
-          <span className="mode-title">5-Minute Rush</span>
-          <span className="mode-description">Solve as many as possible before the clock wins.</span>
-          <span className="mode-meta"><b>5:00</b><span>3 mistakes</span><span>Solo</span></span>
-          <span className="mode-action">Start the clock <b>→</b></span>
-        </button>
-
-        <button className="mode-card" onClick={onSurvival}>
-          <span className="mode-topline"><span className="mode-icon">∞</span></span>
-          <span className="mode-title">Survival</span>
-          <span className="mode-description">No clock. Go as deep as your Python knowledge takes you.</span>
-          <span className="mode-meta"><b>∞</b><span>3 mistakes</span><span>Solo</span></span>
-          <span className="mode-action">Begin the climb <b>→</b></span>
-        </button>
+      <section className="modes">
+        <ModeCard
+          title="Live Battle"
+          meta="3 MIN · 3 LIVES"
+          detail="Race a live opponent in your language."
+          live={`${live.live} online · ${live.waiting} waiting`}
+          onClick={onBattle}
+        />
+        <ModeCard
+          title="5-Minute Rush"
+          meta="5 MIN · 3 LIVES"
+          detail="Solve as many as you can before time runs out."
+          onClick={onRush}
+        />
+        <ModeCard
+          title="Survival"
+          meta="NO CLOCK · 3 LIVES"
+          detail="Keep tracing until your third mistake."
+          onClick={onSurvival}
+        />
       </section>
-
-      <footer className="home-footer">
-        <label>
-          <span>PLAYING AS</span>
-          <input value={name} maxLength={24} onChange={(event) => onNameChange(event.target.value)} aria-label="Player name" />
-        </label>
-        <p>Exact output counts · Skips are free · Difficulty rises every 20 problems</p>
-      </footer>
     </main>
   );
 }
 
-function WaitingScreen({ label, detail, onCancel, pulse = false }: { label: string; detail?: string; onCancel: () => void; pulse?: boolean }) {
+function ModeCard({
+  title,
+  meta,
+  detail,
+  live,
+  onClick,
+}: {
+  title: string;
+  meta: string;
+  detail: string;
+  live?: string;
+  onClick: () => void;
+}) {
   return (
-    <main className="waiting-shell">
-      <div className={`waiting-orbit ${pulse ? "is-pulsing" : ""}`}><span>&gt;_</span></div>
-      <p className="eyebrow">PyTrace arena</p>
-      <h1>{label}</h1>
-      {detail && <p>{detail}</p>}
-      <button className="text-button" onClick={onCancel}>Cancel</button>
+    <button className="mode-card" onClick={onClick}>
+      {live && (
+        <span className="live">
+          <i />
+          {live}
+        </span>
+      )}
+      <small>{meta}</small>
+      <h2>{title}</h2>
+      <p>{detail}</p>
+      <b>Start →</b>
+    </button>
+  );
+}
+
+function Waiting({
+  status,
+  live,
+  onCancel,
+}: {
+  status: string;
+  live: { live: number; waiting: number };
+  onCancel: () => void;
+}) {
+  return (
+    <main className="waiting">
+      <div className="loader">&gt;_</div>
+      <p className="eyebrow">LIVE MATCHMAKING</p>
+      <h1>{status}</h1>
+      <p>{live.live} players connected right now</p>
+      <button onClick={onCancel}>Cancel</button>
     </main>
   );
 }
 
-function ArenaHeader({ mode, time, division, score, mistakes, player, opponent, connectionStatus, onExit }: {
+function Game({
+  mode,
+  problem,
+  player,
+  opponent,
+  stats,
+  answer,
+  feedback,
+  locked,
+  remaining,
+  onAnswer,
+  onSubmit,
+  onSkip,
+  onExit,
+}: {
   mode: Mode;
-  time: number | null;
-  division: number;
-  score: number;
-  mistakes: number;
-  player: PlayerState | null;
-  opponent: PlayerState | null;
-  connectionStatus: string;
+  problem: PublicProblem | null;
+  player: Player | null;
+  opponent: Player | null;
+  stats: Stats;
+  answer: string;
+  feedback: Feedback | null;
+  locked: boolean;
+  remaining: number | null;
+  onAnswer: (value: string) => void;
+  onSubmit: (value?: string) => void;
+  onSkip: () => void;
   onExit: () => void;
 }) {
   return (
-    <header className="arena-header">
-      <button className="exit-button" onClick={onExit} aria-label="Exit game">×</button>
-      <div className="arena-mode">
-        <span>{MODE_COPY[mode].label}</span>
-        <small>Division {division}</small>
-      </div>
-
-      {mode === "battle" ? (
-        <div className="versus-score">
-          <PlayerBadge player={player} fallback="You" side="self" />
-          <div className="score-cluster"><strong>{player?.score ?? 0}</strong><span>—</span><strong>{opponent?.score ?? 0}</strong></div>
-          <PlayerBadge player={opponent} fallback="Rival" side="rival" />
+    <main className="game">
+      <header>
+        <button onClick={onExit}>×</button>
+        <div>
+          <b>
+            {mode === "battle"
+              ? `${player?.name ?? "You"} ${player?.score ?? 0} : ${opponent?.score ?? 0} ${opponent?.name ?? "Rival"}`
+              : `${stats.score} solved`}
+          </b>
+          <small>
+            Level {problem?.level ?? 1} · Division {problem?.division ?? 1}
+          </small>
         </div>
-      ) : (
-        <div className="solo-score"><small>SOLVED</small><strong>{score}</strong></div>
-      )}
-
-      <div className="arena-vitals">
-        <Lives mistakes={mistakes} />
-        <span className={`connection-light ${connectionStatus}`} title={connectionStatus} />
-        <time>{time === null ? "∞" : formatTime(time)}</time>
-      </div>
-    </header>
-  );
-}
-
-function PlayerBadge({ player, fallback, side }: { player: PlayerState | null; fallback: string; side: string }) {
-  return (
-    <div className={`player-badge ${side}`}>
-      <span className="avatar">{(player?.name ?? fallback).slice(0, 1).toUpperCase()}</span>
-      <span><b>{player?.name ?? fallback}</b><small>{player?.connected === false ? "reconnecting" : `${3 - (player?.mistakes ?? 0)} lives`}</small></span>
-    </div>
-  );
-}
-
-function Lives({ mistakes }: { mistakes: number }) {
-  return (
-    <div className="lives" aria-label={`${Math.max(0, 3 - mistakes)} lives remaining`}>
-      {[0, 1, 2].map((index) => <span key={index} className={index < mistakes ? "lost" : ""}>♥</span>)}
-    </div>
-  );
-}
-
-function CodePanel({ problem }: { problem: PublicProblem | null }) {
-  const lines = useMemo(() => problem?.code.split("\n") ?? [], [problem]);
-  return (
-    <article className="code-panel">
-      <header className="panel-heading">
-        <div><span className="window-dot red" /><span className="window-dot amber" /><span className="window-dot green" /></div>
-        <span>{problem?.id ?? "loading"}.py</span>
-        <small>Python 3</small>
-      </header>
-      <pre className="code-view" aria-label="Python code">
-        {lines.map((line, index) => (
-          <span className="code-line" key={`${index}-${line}`}>
-            <span className="line-number">{index + 1}</span>
-            <code>{highlightLine(line)}</code>
+        <div className="vitals">
+          <span>
+            {[0, 1, 2].map((life) => (
+              <i key={life} className={life < stats.mistakes ? "lost" : ""}>
+                ♥
+              </i>
+            ))}
           </span>
-        ))}
-      </pre>
-      <footer className="code-footer"><span>Read only</span><span>Run mentally</span></footer>
-    </article>
-  );
-}
-
-function AnswerPanel({ problem, answer, onAnswerChange, onSubmit, onSkip, feedback, locked, score, streak, skipped }: {
-  problem: PublicProblem | null;
-  answer: string;
-  onAnswerChange: (value: string) => void;
-  onSubmit: (answer?: string) => void;
-  onSkip: () => void;
-  feedback: Feedback | null;
-  locked: boolean;
-  score: number;
-  streak: number;
-  skipped: number;
-}) {
-  return (
-    <article className="answer-panel">
-      <div className="question-meta">
-        <span>DIV {problem?.division ?? 1}</span>
-        <span>{problem?.topic ?? "Loading"}</span>
-        <button onClick={onSkip} disabled={locked}>Skip <b>→</b></button>
-      </div>
-      <div className="question-copy">
-        <p>Predict the exact output</p>
-        <h2>{problem?.title ?? "Preparing challenge…"}</h2>
-        <span>What does this program print?</span>
-      </div>
-
-      <div className="answer-zone">
-        {problem?.answerType === "choice" ? (
-          <div className="choice-grid">
-            {problem.options.map((option, index) => {
-              const isCorrect = feedback && option === feedback.answer;
-              return (
+          <time>{remaining === null ? "∞" : formatTime(remaining)}</time>
+        </div>
+      </header>
+      <section className="play">
+        <article className="code">
+          <div>
+            <span>{problem?.id}</span>
+            <small>{problem && languageNames[problem.language]}</small>
+          </div>
+          <pre>{problem?.code}</pre>
+          <footer>
+            {problem?.tags.map((tag) => (
+              <span key={tag}>{tag}</span>
+            ))}
+          </footer>
+        </article>
+        <article className="answer">
+          <div className="question">
+            <small>PREDICT THE OUTPUT</small>
+            <h1>{problem?.title}</h1>
+            <p>{problem?.prompt}</p>
+          </div>
+          {problem?.answerType === "choice" ? (
+            <div className="choices">
+              {problem.options.map((option, number) => (
                 <button
                   key={option}
-                  className={isCorrect ? "revealed-correct" : ""}
-                  onClick={() => onSubmit(option)}
                   disabled={locked}
+                  className={feedback?.answer === option ? "correct" : ""}
+                  onClick={() => onSubmit(option)}
                 >
-                  <span>{String.fromCharCode(65 + index)}</span>
+                  <span>{String.fromCharCode(65 + number)}</span>
                   <code>{option}</code>
                 </button>
-              );
-            })}
+              ))}
+            </div>
+          ) : (
+            <div className="fill">
+              <textarea
+                autoFocus
+                spellCheck={false}
+                disabled={locked}
+                value={answer}
+                onChange={(event) => onAnswer(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" && !event.shiftKey) {
+                    event.preventDefault();
+                    onSubmit();
+                  }
+                }}
+                placeholder="Exact output…"
+              />
+              <button
+                disabled={locked || !answer.trim()}
+                onClick={() => onSubmit()}
+              >
+                Submit ↵
+              </button>
+            </div>
+          )}
+          <div
+            className={`feedback ${feedback ? (feedback.correct ? "good" : "bad") : ""}`}
+          >
+            {feedback ? (
+              <>
+                <b>
+                  {feedback.correct ? "Correct" : `Answer: ${feedback.answer}`}
+                </b>
+                <span>{feedback.explanation}</span>
+              </>
+            ) : (
+              <>
+                <b>
+                  {stats.streak > 1
+                    ? `${stats.streak} answer streak`
+                    : "Trace carefully"}
+                </b>
+                <span>Exact output only. Outer whitespace is ignored.</span>
+              </>
+            )}
           </div>
-        ) : (
-          <div className="text-answer">
-            <label htmlFor="answer-input">OUTPUT</label>
-            <textarea
-              id="answer-input"
-              value={answer}
-              onChange={(event) => onAnswerChange(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" && !event.shiftKey) {
-                  event.preventDefault();
-                  onSubmit();
-                }
-              }}
-              placeholder="Type the exact output…"
-              autoFocus
-              spellCheck={false}
-              disabled={locked}
-            />
-            <button onClick={() => onSubmit()} disabled={locked || !answer.trim()}>Submit <span>↵</span></button>
-            <small>Shift + Enter for a new line</small>
-          </div>
-        )}
-      </div>
-
-      <div className={`feedback-strip ${feedback ? (feedback.correct ? "correct" : "wrong") : ""}`}>
-        {feedback ? (
-          <><strong>{feedback.correct ? "Correct" : `Answer: ${feedback.answer}`}</strong><span>{feedback.explanation}</span></>
-        ) : (
-          <><strong>{streak > 1 ? `${streak} streak` : "Stay precise"}</strong><span>Whitespace around your answer is ignored.</span></>
-        )}
-      </div>
-
-      <footer className="answer-stats">
-        <span><small>SOLVED</small><b>{score}</b></span>
-        <span><small>STREAK</small><b>{streak}</b></span>
-        <span><small>SKIPPED</small><b>{skipped}</b></span>
-      </footer>
-    </article>
+          <footer>
+            <span>{stats.score} correct</span>
+            <span>{stats.skipped} skipped</span>
+            <button onClick={onSkip} disabled={locked}>
+              Skip →
+            </button>
+          </footer>
+        </article>
+      </section>
+    </main>
   );
 }
 
-function Countdown({ startedAt, now }: { startedAt: number; now: number }) {
-  const count = Math.max(1, Math.ceil((startedAt - now) / 1_000));
-  return <div className="countdown" aria-live="assertive"><span>{count}</span><small>Trace first. Answer fast.</small></div>;
-}
-
-function ResultScreen({ mode, result, onAgain, onHome }: { mode: Mode; result: ResultState; onAgain: () => void; onHome: () => void }) {
-  const headline = result.outcome === "win" ? "You won the trace." : result.outcome === "loss" ? "The rival got there first." : result.outcome === "draw" ? "Dead even." : result.reason === "mistakes" ? "Three strikes." : result.reason === "time" ? "Time." : result.reason === "completed" ? "Bank cleared." : result.reason === "load_error" ? "The problems hid." : result.reason.includes("connection") || result.reason === "session_lost" ? "Connection lost." : "Run complete.";
-  const detail = result.reason === "mistakes" ? "Accuracy ended this run. Slow down just enough to see the trap." : result.reason === "time" ? "The clock stopped, but the pattern recognition stays." : result.reason === "load_error" ? "The challenge bank could not load. Try once more." : result.reason.includes("connection") || result.reason === "session_lost" ? "Your live room could not be restored. Solo modes are still ready." : "Every trace makes the next one faster.";
+function Results({
+  mode,
+  result,
+  onAgain,
+  onHome,
+}: {
+  mode: Mode;
+  result: Result;
+  onAgain: () => void;
+  onHome: () => void;
+}) {
+  const title =
+    result.outcome === "win"
+      ? "You won."
+      : result.outcome === "loss"
+        ? "Good fight."
+        : result.outcome === "draw"
+          ? "Perfect tie."
+          : result.reason === "mistakes"
+            ? "Three mistakes."
+            : result.reason === "time"
+              ? "Time is up."
+              : result.reason === "load"
+                ? "Could not load."
+                : result.reason === "connection"
+                  ? "Connection lost."
+                  : "Run complete.";
   return (
-    <main className="result-shell">
-      <a className="brand" href="#" onClick={(event) => event.preventDefault()}><span className="brand-mark">&gt;_</span><span>PyTrace</span></a>
-      <section className="result-card">
-        <p className="eyebrow">{MODE_COPY[mode].label} complete</p>
-        <h1>{headline}</h1>
-        <p>{detail}</p>
-        {mode === "battle" && result.opponent && (
-          <div className="final-score"><strong>{result.score}</strong><span>—</span><strong>{result.opponent.score}</strong></div>
-        )}
-        <div className="result-stats">
-          <span><small>CORRECT</small><b>{result.score}</b></span>
-          <span><small>ACCURACY</small><b>{accuracy(result.score, result.mistakes)}%</b></span>
-          <span><small>BEST STREAK</small><b>{result.bestStreak}</b></span>
-          <span><small>SKIPPED</small><b>{result.skipped}</b></span>
+    <main className="results">
+      <section>
+        <p className="eyebrow">{mode.toUpperCase()} COMPLETE</p>
+        <h1>{title}</h1>
+        <div className="score-row">
+          <span>
+            <b>{result.score}</b>
+            <small>CORRECT</small>
+          </span>
+          <span>
+            <b>{accuracy(result.score, result.mistakes)}%</b>
+            <small>ACCURACY</small>
+          </span>
+          <span>
+            <b>{result.bestStreak}</b>
+            <small>BEST STREAK</small>
+          </span>
         </div>
         <div className="result-actions">
-          <button onClick={onAgain}>Play again <b>→</b></button>
-          <button className="secondary" onClick={onHome}>Choose mode</button>
+          <button className="primary" onClick={onAgain}>
+            Play again →
+          </button>
+          <button onClick={onHome}>Choose mode</button>
         </div>
+        {result.reviews.length > 0 && (
+          <div className="review">
+            <h2>Review your mistakes</h2>
+            {result.reviews.map((item, index) => (
+              <details key={`${item.id}-${index}`}>
+                <summary>
+                  <span>
+                    {index + 1}. {item.title}
+                  </span>
+                  <b>{item.tags.join(" · ")}</b>
+                </summary>
+                <pre>{item.code}</pre>
+                <p>
+                  Your answer <code>{item.given || "(blank)"}</code>
+                </p>
+                <p>
+                  Correct answer <code>{item.answer}</code>
+                </p>
+              </details>
+            ))}
+          </div>
+        )}
       </section>
     </main>
   );
 }
 
 function formatTime(milliseconds: number) {
-  const totalSeconds = Math.ceil(milliseconds / 1_000);
-  const minutes = Math.floor(totalSeconds / 60);
-  const seconds = totalSeconds % 60;
-  return `${minutes}:${String(seconds).padStart(2, "0")}`;
+  const seconds = Math.ceil(milliseconds / 1_000);
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
 function accuracy(correct: number, mistakes: number) {
-  const attempts = correct + mistakes;
-  return attempts ? Math.round((correct / attempts) * 100) : 0;
-}
-
-function highlightLine(line: string) {
-  const tokenPattern = /("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|#[^\n]*|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g;
-  const result: React.ReactNode[] = [];
-  let cursor = 0;
-  let match: RegExpExecArray | null;
-
-  while ((match = tokenPattern.exec(line)) !== null) {
-    if (match.index > cursor) result.push(line.slice(cursor, match.index));
-    const token = match[0];
-    let className = "token-name";
-    if (token.startsWith("\"") || token.startsWith("'")) className = "token-string";
-    else if (token.startsWith("#")) className = "token-comment";
-    else if (/^\d/.test(token)) className = "token-number";
-    else if (KEYWORDS.has(token)) className = "token-keyword";
-    result.push(<span className={className} key={`${match.index}-${token}`}>{token}</span>);
-    cursor = match.index + token.length;
-  }
-  if (cursor < line.length) result.push(line.slice(cursor));
-  return result;
+  return correct + mistakes
+    ? Math.round((correct / (correct + mistakes)) * 100)
+    : 0;
 }

@@ -1,7 +1,7 @@
 /** Cloudflare Worker entry point plus the realtime PyTrace battle service. */
 import { DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES, handleImageOptimization } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
-import { createProblemOrder, getProblem, isCorrectAnswer, publicProblem } from "../lib/problems";
+import { createProblemOrder, getProblem, isCorrectAnswer, isLanguage, publicProblem, type Language } from "../lib/problems";
 
 interface Env {
   ASSETS: Fetcher;
@@ -25,18 +25,23 @@ type Player = {
   id: string;
   token: string;
   name: string;
+  language: Language;
   socket: ServerSocket | null;
   connected: boolean;
   roomId: string | null;
   score: number;
   mistakes: number;
   streak: number;
+  bestStreak: number;
   skipped: number;
   problemIndex: number;
   recentMessageIds: Set<string>;
   messageTimes: number[];
   reconnectTimer: ReturnType<typeof setTimeout> | null;
+  reviews: Review[];
 };
+
+type Review = { id: string; title: string; code: string; tags: string[]; given: string; answer: string };
 
 type Room = {
   id: string;
@@ -71,7 +76,7 @@ const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
-    if (url.pathname === "/ws") {
+    if (url.pathname === "/ws" || url.pathname === "/api/presence") {
       const arenaId = env.ARENA.idFromName("pytrace-global-arena");
       return env.ARENA.get(arenaId).fetch(request);
     }
@@ -95,6 +100,11 @@ export default worker;
 
 export class ArenaCoordinator {
   fetch(request: Request): Response {
+    const url = new URL(request.url);
+    if (url.pathname === "/api/presence") {
+      const language = url.searchParams.get("language");
+      return Response.json(presence(isLanguage(language) ? language : undefined), { headers: { "Cache-Control": "no-store" } });
+    }
     return handleWebSocket(request);
   }
 }
@@ -202,7 +212,8 @@ function handleJoin(socket: ServerSocket, message: Record<string, unknown>) {
   if (reconnectToken) {
     const existing = playersByToken.get(reconnectToken);
     const room = existing?.roomId ? rooms.get(existing.roomId) : undefined;
-    if (!existing || !room || room.finished) {
+    const queued = existing && waitingPlayers.includes(existing);
+    if (!existing || (!queued && (!room || room.finished))) {
       safeSend(socket, { type: "session_lost", message: "That match can no longer be restored." });
       return;
     }
@@ -219,8 +230,18 @@ function handleJoin(socket: ServerSocket, message: Record<string, unknown>) {
     existing.socket = socket;
     existing.connected = true;
     socketPlayers.set(socket, existing);
-    sendMatchState(existing, room, true);
-    notifyOpponent(existing, room);
+    if (queued) {
+      safeSend(socket, { type: "queued", playerId: existing.id, reconnectToken: existing.token, ...presence(existing.language) });
+    } else if (room) {
+      sendMatchState(existing, room, true);
+      notifyOpponent(existing, room);
+    }
+    return;
+  }
+
+  const language = isLanguage(message.language) ? message.language : null;
+  if (!language) {
+    safeSend(socket, { type: "error", code: "invalid_language", message: "Choose a supported language." });
     return;
   }
 
@@ -228,17 +249,20 @@ function handleJoin(socket: ServerSocket, message: Record<string, unknown>) {
     id: crypto.randomUUID(),
     token: `${crypto.randomUUID()}-${crypto.randomUUID()}`,
     name: sanitizeName(message.name),
+    language,
     socket,
     connected: true,
     roomId: null,
     score: 0,
     mistakes: 0,
     streak: 0,
+    bestStreak: 0,
     skipped: 0,
     problemIndex: 0,
     recentMessageIds: new Set(),
     messageTimes: [],
     reconnectTimer: null,
+    reviews: [],
   };
 
   playersByToken.set(player.token, player);
@@ -251,7 +275,8 @@ function handleJoin(socket: ServerSocket, message: Record<string, unknown>) {
     }
   }
 
-  const opponent = waitingPlayers.shift();
+  const opponentIndex = waitingPlayers.findIndex((waiting) => waiting.language === player.language && waiting.connected && waiting.socket);
+  const opponent = opponentIndex >= 0 ? waitingPlayers.splice(opponentIndex, 1)[0] : undefined;
   if (opponent && opponent.socket) {
     createRoom(opponent, player);
   } else {
@@ -261,6 +286,7 @@ function handleJoin(socket: ServerSocket, message: Record<string, unknown>) {
       playerId: player.id,
       reconnectToken: player.token,
       position: waitingPlayers.length,
+      ...presence(player.language),
     });
   }
 }
@@ -270,7 +296,7 @@ function createRoom(first: Player, second: Player) {
   const room: Room = {
     id: crypto.randomUUID(),
     players: [first, second],
-    order: createProblemOrder(now ^ Math.floor(Math.random() * 1_000_000)),
+    order: createProblemOrder(first.language, now ^ Math.floor(Math.random() * 1_000_000)),
     startedAt: now + 1_500,
     endsAt: now + 1_500 + MATCH_DURATION_MS,
     finished: false,
@@ -348,9 +374,11 @@ function handleAnswer(player: Player, message: Record<string, unknown>) {
   if (correct) {
     player.score += 1;
     player.streak += 1;
+    player.bestStreak = Math.max(player.bestStreak, player.streak);
   } else {
     player.mistakes += 1;
     player.streak = 0;
+    player.reviews.push({ id: problem.id, title: problem.title, code: problem.code, tags: problem.tags, given: answer, answer: problem.answer });
   }
   player.problemIndex += 1;
 
@@ -367,7 +395,7 @@ function handleAnswer(player: Player, message: Record<string, unknown>) {
   notifyOpponent(player, room);
 
   if (player.mistakes >= 3) {
-    finishRoom(room, "mistakes", player.id);
+    finishRoom(room, "mistakes", otherPlayer(player, room).id);
   } else if (player.problemIndex >= room.order.length) {
     finishRoom(room, "completed");
   }
@@ -417,8 +445,13 @@ function handleSocketClose(socket: ServerSocket) {
 
   const queueIndex = waitingPlayers.indexOf(player);
   if (queueIndex >= 0) {
-    waitingPlayers.splice(queueIndex, 1);
-    playersByToken.delete(player.token);
+    if (player.reconnectTimer) clearTimeout(player.reconnectTimer);
+    player.reconnectTimer = setTimeout(() => {
+      if (player.connected) return;
+      const currentIndex = waitingPlayers.indexOf(player);
+      if (currentIndex >= 0) waitingPlayers.splice(currentIndex, 1);
+      playersByToken.delete(player.token);
+    }, RECONNECT_GRACE_MS);
     return;
   }
 
@@ -468,14 +501,13 @@ function finishRoom(room: Room, reason: string, forcedWinnerId?: string) {
       winnerId,
       player: playerState(player, room),
       opponent: playerState(opponent, room),
+      reviews: player.reviews,
       serverTime: Date.now(),
     });
+    player.socket?.close(1000, "Match complete");
+    playersByToken.delete(player.token);
   }
-
-  setTimeout(() => {
-    rooms.delete(room.id);
-    for (const player of room.players) playersByToken.delete(player.token);
-  }, 60_000);
+  rooms.delete(room.id);
 }
 
 function notifyOpponent(player: Player, room: Room) {
@@ -495,9 +527,10 @@ function playerState(player: Player, room: Room) {
     score: player.score,
     mistakes: player.mistakes,
     streak: player.streak,
+    bestStreak: player.bestStreak,
     skipped: player.skipped,
     problemIndex: player.problemIndex,
-    division: problem?.division ?? 5,
+    level: problem?.level ?? 40,
     connected: player.connected,
   };
 }
@@ -521,9 +554,17 @@ function safeSend(socket: ServerSocket | null, payload: unknown) {
 }
 
 function sanitizeName(value: unknown) {
-  if (typeof value !== "string") return "Pythonista";
+  if (typeof value !== "string") return "Coder";
   const clean = value.replace(/[<>\u0000-\u001f]/g, "").trim().slice(0, 24);
-  return clean || "Pythonista";
+  return clean || "Coder";
+}
+
+function presence(language?: Language) {
+  const connected = [...playersByToken.values()].filter((player) => player.connected);
+  return {
+    live: connected.length,
+    waiting: waitingPlayers.filter((player) => player.connected && (!language || player.language === language)).length,
+  };
 }
 
 function withinRateLimit(player: Player) {

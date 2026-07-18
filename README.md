@@ -1,16 +1,18 @@
 # PyTrace
 
-PyTrace is a focused Python output-prediction game inspired by chess puzzle rush and puzzle battle.
+PyTrace is a focused output-prediction game for Python, JavaScript and C++.
 
-## Modes
+## Game modes
 
-- **Battle:** two players, one shared progression, three minutes, three mistakes.
-- **5-Minute Rush:** solve as many as possible before time expires.
+- **Live Battle:** match with a player using the same language. Highest score wins after three minutes or three mistakes.
+- **5-Minute Rush:** solve as many questions as possible before time expires.
 - **Survival:** no clock; the run ends after three mistakes.
 
-Problems are read from `data/problems.json`. The bank contains 100 verified Python 3 snippets across five divisions. Answers stay server-side and are validated by the API or realtime match service.
+The 600 questions live in `data/problems.json`: 200 per language, five questions at each of 40 difficulty levels. Questions cover language fundamentals, data structures and algorithms. Wrong answers appear in the end-of-run review.
 
-## Run
+No account is needed. A name and preferred language are stored only in the browser.
+
+## Run locally
 
 Node.js 22.13 or newer is required.
 
@@ -19,21 +21,7 @@ npm install
 npm run dev
 ```
 
-Then open `http://localhost:3000`.
-
-## Validate
-
-```bash
-npm test
-```
-
-With the development server running, the realtime room flow can also be checked with:
-
-```bash
-npm run test:realtime
-```
-
-To regenerate the JSON bank after editing the source definitions:
+To rebuild the question bank after changing its recipes:
 
 ```bash
 node scripts/generate-problems.mjs
