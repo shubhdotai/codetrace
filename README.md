@@ -20,9 +20,3 @@ Node.js 22.13 or newer is required.
 npm install
 npm run dev
 ```
-
-To rebuild the question bank after changing its recipes:
-
-```bash
-node scripts/generate-problems.mjs
-```
