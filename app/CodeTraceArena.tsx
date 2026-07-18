@@ -17,7 +17,6 @@ type Player = Stats & {
   id: string;
   name: string;
   problemIndex: number;
-  level: number;
   connected: boolean;
 };
 type Feedback = { correct: boolean; answer: string; explanation: string };
@@ -67,7 +66,7 @@ export function CodeTraceArena() {
   const [endsAt, setEndsAt] = useState<number | null>(null);
   const [now, setNow] = useState(Date.now());
   const [locked, setLocked] = useState(false);
-  const [status, setStatus] = useState("Finding someone at your level…");
+  const [status, setStatus] = useState("Finding another player…");
   const [live, setLive] = useState({ live: 0, waiting: 0 });
 
   const socket = useRef<WebSocket | null>(null);
@@ -233,7 +232,7 @@ export function CodeTraceArena() {
     reset();
     setMode("battle");
     setScreen("waiting");
-    setStatus("Finding someone at your level…");
+    setStatus("Finding another player…");
     token.current = "";
     reconnects.current = 0;
     intentionalClose.current = false;
@@ -606,13 +605,11 @@ function Home({
         </button>
       </header>
       <section className="intro">
-        <p className="eyebrow">600 QUESTIONS · 3 LANGUAGES</p>
         <h1>
           Run the code
           <br />
           <em>in your head.</em>
         </h1>
-        <p>Three lives. Difficulty rises every five questions.</p>
       </section>
       <section className="modes">
         <ModeCard
@@ -727,9 +724,6 @@ function Game({
               ? `${player?.name ?? "You"} ${player?.score ?? 0} : ${opponent?.score ?? 0} ${opponent?.name ?? "Rival"}`
               : `${stats.score} solved`}
           </b>
-          <small>
-            Level {problem?.level ?? 1} · Division {problem?.division ?? 1}
-          </small>
         </div>
         <div className="vitals">
           <span>

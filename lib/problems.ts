@@ -7,7 +7,6 @@ export type AnswerType = "choice" | "text";
 export type Problem = {
   id: string;
   language: Language;
-  division: number;
   level: number;
   title: string;
   tags: string[];
@@ -44,14 +43,15 @@ export function isCorrectAnswer(problem: Problem, answer: string) {
 export function createProblemOrder(language: Language, seed = Date.now()) {
   const random = mulberry32(seed >>> 0);
   const order: string[] = [];
+  const questionCounts = [5, 6, 7, 8, Infinity];
 
-  for (let level = 1; level <= 40; level += 1) {
+  for (let level = 1; level <= 5; level += 1) {
     const ids = problems.filter((problem) => problem.language === language && problem.level === level).map((problem) => problem.id);
     for (let index = ids.length - 1; index > 0; index -= 1) {
       const target = Math.floor(random() * (index + 1));
       [ids[index], ids[target]] = [ids[target], ids[index]];
     }
-    order.push(...ids);
+    order.push(...ids.slice(0, questionCounts[level - 1]));
   }
   return order;
 }

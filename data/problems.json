@@ -2,7 +2,6 @@
   {
     "id": "py-001",
     "language": "python",
-    "division": 1,
     "level": 1,
     "title": "Operator precedence",
     "tags": [
@@ -24,7 +23,6 @@
   {
     "id": "py-002",
     "language": "python",
-    "division": 1,
     "level": 1,
     "title": "Choose a branch",
     "tags": [
@@ -46,7 +44,6 @@
   {
     "id": "py-003",
     "language": "python",
-    "division": 1,
     "level": 1,
     "title": "Filtered loop sum",
     "tags": [
@@ -68,7 +65,6 @@
   {
     "id": "py-004",
     "language": "python",
-    "division": 1,
     "level": 1,
     "title": "Character position",
     "tags": [
@@ -85,7 +81,6 @@
   {
     "id": "py-005",
     "language": "python",
-    "division": 1,
     "level": 1,
     "title": "Count nested pairs",
     "tags": [
@@ -107,8 +102,7 @@
   {
     "id": "py-006",
     "language": "python",
-    "division": 1,
-    "level": 2,
+    "level": 1,
     "title": "Operator precedence",
     "tags": [
       "syntax",
@@ -129,8 +123,7 @@
   {
     "id": "py-007",
     "language": "python",
-    "division": 1,
-    "level": 2,
+    "level": 1,
     "title": "Choose a branch",
     "tags": [
       "syntax",
@@ -151,8 +144,7 @@
   {
     "id": "py-008",
     "language": "python",
-    "division": 1,
-    "level": 2,
+    "level": 1,
     "title": "Filtered loop sum",
     "tags": [
       "loop",
@@ -168,8 +160,7 @@
   {
     "id": "py-009",
     "language": "python",
-    "division": 1,
-    "level": 2,
+    "level": 1,
     "title": "Character position",
     "tags": [
       "string",
@@ -190,8 +181,7 @@
   {
     "id": "py-010",
     "language": "python",
-    "division": 1,
-    "level": 2,
+    "level": 1,
     "title": "Count nested pairs",
     "tags": [
       "loop",
@@ -212,8 +202,7 @@
   {
     "id": "py-011",
     "language": "python",
-    "division": 1,
-    "level": 3,
+    "level": 1,
     "title": "Operator precedence",
     "tags": [
       "syntax",
@@ -234,8 +223,7 @@
   {
     "id": "py-012",
     "language": "python",
-    "division": 1,
-    "level": 3,
+    "level": 1,
     "title": "Choose a branch",
     "tags": [
       "syntax",
@@ -251,8 +239,7 @@
   {
     "id": "py-013",
     "language": "python",
-    "division": 1,
-    "level": 3,
+    "level": 1,
     "title": "Filtered loop sum",
     "tags": [
       "loop",
@@ -273,8 +260,7 @@
   {
     "id": "py-014",
     "language": "python",
-    "division": 1,
-    "level": 3,
+    "level": 1,
     "title": "Character position",
     "tags": [
       "string",
@@ -295,8 +281,7 @@
   {
     "id": "py-015",
     "language": "python",
-    "division": 1,
-    "level": 3,
+    "level": 1,
     "title": "Count nested pairs",
     "tags": [
       "loop",
@@ -317,8 +302,7 @@
   {
     "id": "py-016",
     "language": "python",
-    "division": 1,
-    "level": 4,
+    "level": 1,
     "title": "Operator precedence",
     "tags": [
       "syntax",
@@ -334,8 +318,7 @@
   {
     "id": "py-017",
     "language": "python",
-    "division": 1,
-    "level": 4,
+    "level": 1,
     "title": "Choose a branch",
     "tags": [
       "syntax",
@@ -356,8 +339,7 @@
   {
     "id": "py-018",
     "language": "python",
-    "division": 1,
-    "level": 4,
+    "level": 1,
     "title": "Filtered loop sum",
     "tags": [
       "loop",
@@ -378,8 +360,7 @@
   {
     "id": "py-019",
     "language": "python",
-    "division": 1,
-    "level": 4,
+    "level": 1,
     "title": "Character position",
     "tags": [
       "string",
@@ -400,8 +381,7 @@
   {
     "id": "py-020",
     "language": "python",
-    "division": 1,
-    "level": 4,
+    "level": 1,
     "title": "Count nested pairs",
     "tags": [
       "loop",
@@ -417,8 +397,7 @@
   {
     "id": "py-021",
     "language": "python",
-    "division": 1,
-    "level": 5,
+    "level": 1,
     "title": "Operator precedence",
     "tags": [
       "syntax",
@@ -439,8 +418,7 @@
   {
     "id": "py-022",
     "language": "python",
-    "division": 1,
-    "level": 5,
+    "level": 1,
     "title": "Choose a branch",
     "tags": [
       "syntax",
@@ -461,8 +439,7 @@
   {
     "id": "py-023",
     "language": "python",
-    "division": 1,
-    "level": 5,
+    "level": 1,
     "title": "Filtered loop sum",
     "tags": [
       "loop",
@@ -483,8 +460,7 @@
   {
     "id": "py-024",
     "language": "python",
-    "division": 1,
-    "level": 5,
+    "level": 1,
     "title": "Character position",
     "tags": [
       "string",
@@ -500,8 +476,7 @@
   {
     "id": "py-025",
     "language": "python",
-    "division": 1,
-    "level": 5,
+    "level": 1,
     "title": "Count nested pairs",
     "tags": [
       "loop",
@@ -522,8 +497,7 @@
   {
     "id": "py-026",
     "language": "python",
-    "division": 1,
-    "level": 6,
+    "level": 1,
     "title": "Operator precedence",
     "tags": [
       "syntax",
@@ -544,8 +518,7 @@
   {
     "id": "py-027",
     "language": "python",
-    "division": 1,
-    "level": 6,
+    "level": 1,
     "title": "Choose a branch",
     "tags": [
       "syntax",
@@ -566,8 +539,7 @@
   {
     "id": "py-028",
     "language": "python",
-    "division": 1,
-    "level": 6,
+    "level": 1,
     "title": "Filtered loop sum",
     "tags": [
       "loop",
@@ -583,8 +555,7 @@
   {
     "id": "py-029",
     "language": "python",
-    "division": 1,
-    "level": 6,
+    "level": 1,
     "title": "Character position",
     "tags": [
       "string",
@@ -605,8 +576,7 @@
   {
     "id": "py-030",
     "language": "python",
-    "division": 1,
-    "level": 6,
+    "level": 1,
     "title": "Count nested pairs",
     "tags": [
       "loop",
@@ -627,8 +597,7 @@
   {
     "id": "py-031",
     "language": "python",
-    "division": 1,
-    "level": 7,
+    "level": 1,
     "title": "Operator precedence",
     "tags": [
       "syntax",
@@ -649,8 +618,7 @@
   {
     "id": "py-032",
     "language": "python",
-    "division": 1,
-    "level": 7,
+    "level": 1,
     "title": "Choose a branch",
     "tags": [
       "syntax",
@@ -666,8 +634,7 @@
   {
     "id": "py-033",
     "language": "python",
-    "division": 1,
-    "level": 7,
+    "level": 1,
     "title": "Filtered loop sum",
     "tags": [
       "loop",
@@ -688,8 +655,7 @@
   {
     "id": "py-034",
     "language": "python",
-    "division": 1,
-    "level": 7,
+    "level": 1,
     "title": "Character position",
     "tags": [
       "string",
@@ -710,8 +676,7 @@
   {
     "id": "py-035",
     "language": "python",
-    "division": 1,
-    "level": 7,
+    "level": 1,
     "title": "Count nested pairs",
     "tags": [
       "loop",
@@ -732,8 +697,7 @@
   {
     "id": "py-036",
     "language": "python",
-    "division": 1,
-    "level": 8,
+    "level": 1,
     "title": "Operator precedence",
     "tags": [
       "syntax",
@@ -749,8 +713,7 @@
   {
     "id": "py-037",
     "language": "python",
-    "division": 1,
-    "level": 8,
+    "level": 1,
     "title": "Choose a branch",
     "tags": [
       "syntax",
@@ -771,8 +734,7 @@
   {
     "id": "py-038",
     "language": "python",
-    "division": 1,
-    "level": 8,
+    "level": 1,
     "title": "Filtered loop sum",
     "tags": [
       "loop",
@@ -793,8 +755,7 @@
   {
     "id": "py-039",
     "language": "python",
-    "division": 1,
-    "level": 8,
+    "level": 1,
     "title": "Character position",
     "tags": [
       "string",
@@ -815,8 +776,7 @@
   {
     "id": "py-040",
     "language": "python",
-    "division": 1,
-    "level": 8,
+    "level": 1,
     "title": "Count nested pairs",
     "tags": [
       "loop",
@@ -832,8 +792,7 @@
   {
     "id": "py-041",
     "language": "python",
-    "division": 2,
-    "level": 9,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -854,8 +813,7 @@
   {
     "id": "py-042",
     "language": "python",
-    "division": 2,
-    "level": 9,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -876,8 +834,7 @@
   {
     "id": "py-043",
     "language": "python",
-    "division": 2,
-    "level": 9,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -898,8 +855,7 @@
   {
     "id": "py-044",
     "language": "python",
-    "division": 2,
-    "level": 9,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -915,8 +871,7 @@
   {
     "id": "py-045",
     "language": "python",
-    "division": 2,
-    "level": 9,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -937,8 +892,7 @@
   {
     "id": "py-046",
     "language": "python",
-    "division": 2,
-    "level": 10,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -959,8 +913,7 @@
   {
     "id": "py-047",
     "language": "python",
-    "division": 2,
-    "level": 10,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -981,8 +934,7 @@
   {
     "id": "py-048",
     "language": "python",
-    "division": 2,
-    "level": 10,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -998,8 +950,7 @@
   {
     "id": "py-049",
     "language": "python",
-    "division": 2,
-    "level": 10,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -1020,8 +971,7 @@
   {
     "id": "py-050",
     "language": "python",
-    "division": 2,
-    "level": 10,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -1042,8 +992,7 @@
   {
     "id": "py-051",
     "language": "python",
-    "division": 2,
-    "level": 11,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -1064,8 +1013,7 @@
   {
     "id": "py-052",
     "language": "python",
-    "division": 2,
-    "level": 11,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -1081,8 +1029,7 @@
   {
     "id": "py-053",
     "language": "python",
-    "division": 2,
-    "level": 11,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -1103,8 +1050,7 @@
   {
     "id": "py-054",
     "language": "python",
-    "division": 2,
-    "level": 11,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -1125,8 +1071,7 @@
   {
     "id": "py-055",
     "language": "python",
-    "division": 2,
-    "level": 11,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -1147,8 +1092,7 @@
   {
     "id": "py-056",
     "language": "python",
-    "division": 2,
-    "level": 12,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -1164,8 +1108,7 @@
   {
     "id": "py-057",
     "language": "python",
-    "division": 2,
-    "level": 12,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -1186,8 +1129,7 @@
   {
     "id": "py-058",
     "language": "python",
-    "division": 2,
-    "level": 12,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -1208,8 +1150,7 @@
   {
     "id": "py-059",
     "language": "python",
-    "division": 2,
-    "level": 12,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -1230,8 +1171,7 @@
   {
     "id": "py-060",
     "language": "python",
-    "division": 2,
-    "level": 12,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -1247,8 +1187,7 @@
   {
     "id": "py-061",
     "language": "python",
-    "division": 2,
-    "level": 13,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -1269,8 +1208,7 @@
   {
     "id": "py-062",
     "language": "python",
-    "division": 2,
-    "level": 13,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -1291,8 +1229,7 @@
   {
     "id": "py-063",
     "language": "python",
-    "division": 2,
-    "level": 13,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -1313,8 +1250,7 @@
   {
     "id": "py-064",
     "language": "python",
-    "division": 2,
-    "level": 13,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -1330,8 +1266,7 @@
   {
     "id": "py-065",
     "language": "python",
-    "division": 2,
-    "level": 13,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -1352,8 +1287,7 @@
   {
     "id": "py-066",
     "language": "python",
-    "division": 2,
-    "level": 14,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -1374,8 +1308,7 @@
   {
     "id": "py-067",
     "language": "python",
-    "division": 2,
-    "level": 14,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -1396,8 +1329,7 @@
   {
     "id": "py-068",
     "language": "python",
-    "division": 2,
-    "level": 14,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -1413,8 +1345,7 @@
   {
     "id": "py-069",
     "language": "python",
-    "division": 2,
-    "level": 14,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -1435,8 +1366,7 @@
   {
     "id": "py-070",
     "language": "python",
-    "division": 2,
-    "level": 14,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -1457,8 +1387,7 @@
   {
     "id": "py-071",
     "language": "python",
-    "division": 2,
-    "level": 15,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -1479,8 +1408,7 @@
   {
     "id": "py-072",
     "language": "python",
-    "division": 2,
-    "level": 15,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -1496,8 +1424,7 @@
   {
     "id": "py-073",
     "language": "python",
-    "division": 2,
-    "level": 15,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -1518,8 +1445,7 @@
   {
     "id": "py-074",
     "language": "python",
-    "division": 2,
-    "level": 15,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -1540,8 +1466,7 @@
   {
     "id": "py-075",
     "language": "python",
-    "division": 2,
-    "level": 15,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -1562,8 +1487,7 @@
   {
     "id": "py-076",
     "language": "python",
-    "division": 2,
-    "level": 16,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -1579,8 +1503,7 @@
   {
     "id": "py-077",
     "language": "python",
-    "division": 2,
-    "level": 16,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -1601,8 +1524,7 @@
   {
     "id": "py-078",
     "language": "python",
-    "division": 2,
-    "level": 16,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -1623,8 +1545,7 @@
   {
     "id": "py-079",
     "language": "python",
-    "division": 2,
-    "level": 16,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -1645,8 +1566,7 @@
   {
     "id": "py-080",
     "language": "python",
-    "division": 2,
-    "level": 16,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -1662,8 +1582,7 @@
   {
     "id": "py-081",
     "language": "python",
-    "division": 3,
-    "level": 17,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -1684,8 +1603,7 @@
   {
     "id": "py-082",
     "language": "python",
-    "division": 3,
-    "level": 17,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -1706,8 +1624,7 @@
   {
     "id": "py-083",
     "language": "python",
-    "division": 3,
-    "level": 17,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -1728,8 +1645,7 @@
   {
     "id": "py-084",
     "language": "python",
-    "division": 3,
-    "level": 17,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -1745,8 +1661,7 @@
   {
     "id": "py-085",
     "language": "python",
-    "division": 3,
-    "level": 17,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -1767,8 +1682,7 @@
   {
     "id": "py-086",
     "language": "python",
-    "division": 3,
-    "level": 18,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -1789,8 +1703,7 @@
   {
     "id": "py-087",
     "language": "python",
-    "division": 3,
-    "level": 18,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -1811,8 +1724,7 @@
   {
     "id": "py-088",
     "language": "python",
-    "division": 3,
-    "level": 18,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -1828,8 +1740,7 @@
   {
     "id": "py-089",
     "language": "python",
-    "division": 3,
-    "level": 18,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -1850,8 +1761,7 @@
   {
     "id": "py-090",
     "language": "python",
-    "division": 3,
-    "level": 18,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -1872,8 +1782,7 @@
   {
     "id": "py-091",
     "language": "python",
-    "division": 3,
-    "level": 19,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -1894,8 +1803,7 @@
   {
     "id": "py-092",
     "language": "python",
-    "division": 3,
-    "level": 19,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -1911,8 +1819,7 @@
   {
     "id": "py-093",
     "language": "python",
-    "division": 3,
-    "level": 19,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -1933,8 +1840,7 @@
   {
     "id": "py-094",
     "language": "python",
-    "division": 3,
-    "level": 19,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -1955,8 +1861,7 @@
   {
     "id": "py-095",
     "language": "python",
-    "division": 3,
-    "level": 19,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -1977,8 +1882,7 @@
   {
     "id": "py-096",
     "language": "python",
-    "division": 3,
-    "level": 20,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -1994,8 +1898,7 @@
   {
     "id": "py-097",
     "language": "python",
-    "division": 3,
-    "level": 20,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -2016,8 +1919,7 @@
   {
     "id": "py-098",
     "language": "python",
-    "division": 3,
-    "level": 20,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -2038,8 +1940,7 @@
   {
     "id": "py-099",
     "language": "python",
-    "division": 3,
-    "level": 20,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -2060,8 +1961,7 @@
   {
     "id": "py-100",
     "language": "python",
-    "division": 3,
-    "level": 20,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -2077,8 +1977,7 @@
   {
     "id": "py-101",
     "language": "python",
-    "division": 3,
-    "level": 21,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -2099,8 +1998,7 @@
   {
     "id": "py-102",
     "language": "python",
-    "division": 3,
-    "level": 21,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -2121,8 +2019,7 @@
   {
     "id": "py-103",
     "language": "python",
-    "division": 3,
-    "level": 21,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -2143,8 +2040,7 @@
   {
     "id": "py-104",
     "language": "python",
-    "division": 3,
-    "level": 21,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -2160,8 +2056,7 @@
   {
     "id": "py-105",
     "language": "python",
-    "division": 3,
-    "level": 21,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -2182,8 +2077,7 @@
   {
     "id": "py-106",
     "language": "python",
-    "division": 3,
-    "level": 22,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -2204,8 +2098,7 @@
   {
     "id": "py-107",
     "language": "python",
-    "division": 3,
-    "level": 22,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -2226,8 +2119,7 @@
   {
     "id": "py-108",
     "language": "python",
-    "division": 3,
-    "level": 22,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -2243,8 +2135,7 @@
   {
     "id": "py-109",
     "language": "python",
-    "division": 3,
-    "level": 22,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -2265,8 +2156,7 @@
   {
     "id": "py-110",
     "language": "python",
-    "division": 3,
-    "level": 22,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -2287,8 +2177,7 @@
   {
     "id": "py-111",
     "language": "python",
-    "division": 3,
-    "level": 23,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -2309,8 +2198,7 @@
   {
     "id": "py-112",
     "language": "python",
-    "division": 3,
-    "level": 23,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -2326,8 +2214,7 @@
   {
     "id": "py-113",
     "language": "python",
-    "division": 3,
-    "level": 23,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -2348,8 +2235,7 @@
   {
     "id": "py-114",
     "language": "python",
-    "division": 3,
-    "level": 23,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -2370,8 +2256,7 @@
   {
     "id": "py-115",
     "language": "python",
-    "division": 3,
-    "level": 23,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -2392,8 +2277,7 @@
   {
     "id": "py-116",
     "language": "python",
-    "division": 3,
-    "level": 24,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -2409,8 +2293,7 @@
   {
     "id": "py-117",
     "language": "python",
-    "division": 3,
-    "level": 24,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -2431,8 +2314,7 @@
   {
     "id": "py-118",
     "language": "python",
-    "division": 3,
-    "level": 24,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -2453,8 +2335,7 @@
   {
     "id": "py-119",
     "language": "python",
-    "division": 3,
-    "level": 24,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -2475,8 +2356,7 @@
   {
     "id": "py-120",
     "language": "python",
-    "division": 3,
-    "level": 24,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -2492,8 +2372,7 @@
   {
     "id": "py-121",
     "language": "python",
-    "division": 4,
-    "level": 25,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -2514,8 +2393,7 @@
   {
     "id": "py-122",
     "language": "python",
-    "division": 4,
-    "level": 25,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -2537,8 +2415,7 @@
   {
     "id": "py-123",
     "language": "python",
-    "division": 4,
-    "level": 25,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -2560,8 +2437,7 @@
   {
     "id": "py-124",
     "language": "python",
-    "division": 4,
-    "level": 25,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -2578,8 +2454,7 @@
   {
     "id": "py-125",
     "language": "python",
-    "division": 4,
-    "level": 25,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -2600,8 +2475,7 @@
   {
     "id": "py-126",
     "language": "python",
-    "division": 4,
-    "level": 26,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -2622,8 +2496,7 @@
   {
     "id": "py-127",
     "language": "python",
-    "division": 4,
-    "level": 26,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -2645,8 +2518,7 @@
   {
     "id": "py-128",
     "language": "python",
-    "division": 4,
-    "level": 26,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -2663,8 +2535,7 @@
   {
     "id": "py-129",
     "language": "python",
-    "division": 4,
-    "level": 26,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -2686,8 +2557,7 @@
   {
     "id": "py-130",
     "language": "python",
-    "division": 4,
-    "level": 26,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -2708,8 +2578,7 @@
   {
     "id": "py-131",
     "language": "python",
-    "division": 4,
-    "level": 27,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -2730,8 +2599,7 @@
   {
     "id": "py-132",
     "language": "python",
-    "division": 4,
-    "level": 27,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -2748,8 +2616,7 @@
   {
     "id": "py-133",
     "language": "python",
-    "division": 4,
-    "level": 27,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -2771,8 +2638,7 @@
   {
     "id": "py-134",
     "language": "python",
-    "division": 4,
-    "level": 27,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -2794,8 +2660,7 @@
   {
     "id": "py-135",
     "language": "python",
-    "division": 4,
-    "level": 27,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -2816,8 +2681,7 @@
   {
     "id": "py-136",
     "language": "python",
-    "division": 4,
-    "level": 28,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -2833,8 +2697,7 @@
   {
     "id": "py-137",
     "language": "python",
-    "division": 4,
-    "level": 28,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -2856,8 +2719,7 @@
   {
     "id": "py-138",
     "language": "python",
-    "division": 4,
-    "level": 28,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -2879,8 +2741,7 @@
   {
     "id": "py-139",
     "language": "python",
-    "division": 4,
-    "level": 28,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -2902,8 +2763,7 @@
   {
     "id": "py-140",
     "language": "python",
-    "division": 4,
-    "level": 28,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -2919,8 +2779,7 @@
   {
     "id": "py-141",
     "language": "python",
-    "division": 4,
-    "level": 29,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -2941,8 +2800,7 @@
   {
     "id": "py-142",
     "language": "python",
-    "division": 4,
-    "level": 29,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -2964,8 +2822,7 @@
   {
     "id": "py-143",
     "language": "python",
-    "division": 4,
-    "level": 29,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -2987,8 +2844,7 @@
   {
     "id": "py-144",
     "language": "python",
-    "division": 4,
-    "level": 29,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -3005,8 +2861,7 @@
   {
     "id": "py-145",
     "language": "python",
-    "division": 4,
-    "level": 29,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -3027,8 +2882,7 @@
   {
     "id": "py-146",
     "language": "python",
-    "division": 4,
-    "level": 30,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -3049,8 +2903,7 @@
   {
     "id": "py-147",
     "language": "python",
-    "division": 4,
-    "level": 30,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -3072,8 +2925,7 @@
   {
     "id": "py-148",
     "language": "python",
-    "division": 4,
-    "level": 30,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -3090,8 +2942,7 @@
   {
     "id": "py-149",
     "language": "python",
-    "division": 4,
-    "level": 30,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -3113,8 +2964,7 @@
   {
     "id": "py-150",
     "language": "python",
-    "division": 4,
-    "level": 30,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -3135,8 +2985,7 @@
   {
     "id": "py-151",
     "language": "python",
-    "division": 4,
-    "level": 31,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -3157,8 +3006,7 @@
   {
     "id": "py-152",
     "language": "python",
-    "division": 4,
-    "level": 31,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -3175,8 +3023,7 @@
   {
     "id": "py-153",
     "language": "python",
-    "division": 4,
-    "level": 31,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -3198,8 +3045,7 @@
   {
     "id": "py-154",
     "language": "python",
-    "division": 4,
-    "level": 31,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -3221,8 +3067,7 @@
   {
     "id": "py-155",
     "language": "python",
-    "division": 4,
-    "level": 31,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -3243,8 +3088,7 @@
   {
     "id": "py-156",
     "language": "python",
-    "division": 4,
-    "level": 32,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -3260,8 +3104,7 @@
   {
     "id": "py-157",
     "language": "python",
-    "division": 4,
-    "level": 32,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -3283,8 +3126,7 @@
   {
     "id": "py-158",
     "language": "python",
-    "division": 4,
-    "level": 32,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -3306,8 +3148,7 @@
   {
     "id": "py-159",
     "language": "python",
-    "division": 4,
-    "level": 32,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -3329,8 +3170,7 @@
   {
     "id": "py-160",
     "language": "python",
-    "division": 4,
-    "level": 32,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -3346,8 +3186,7 @@
   {
     "id": "py-161",
     "language": "python",
-    "division": 5,
-    "level": 33,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -3368,8 +3207,7 @@
   {
     "id": "py-162",
     "language": "python",
-    "division": 5,
-    "level": 33,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -3390,8 +3228,7 @@
   {
     "id": "py-163",
     "language": "python",
-    "division": 5,
-    "level": 33,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -3412,8 +3249,7 @@
   {
     "id": "py-164",
     "language": "python",
-    "division": 5,
-    "level": 33,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -3430,8 +3266,7 @@
   {
     "id": "py-165",
     "language": "python",
-    "division": 5,
-    "level": 33,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",
@@ -3452,8 +3287,7 @@
   {
     "id": "py-166",
     "language": "python",
-    "division": 5,
-    "level": 34,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -3474,8 +3308,7 @@
   {
     "id": "py-167",
     "language": "python",
-    "division": 5,
-    "level": 34,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -3496,8 +3329,7 @@
   {
     "id": "py-168",
     "language": "python",
-    "division": 5,
-    "level": 34,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -3513,8 +3345,7 @@
   {
     "id": "py-169",
     "language": "python",
-    "division": 5,
-    "level": 34,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -3536,8 +3367,7 @@
   {
     "id": "py-170",
     "language": "python",
-    "division": 5,
-    "level": 34,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",
@@ -3558,8 +3388,7 @@
   {
     "id": "py-171",
     "language": "python",
-    "division": 5,
-    "level": 35,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -3580,8 +3409,7 @@
   {
     "id": "py-172",
     "language": "python",
-    "division": 5,
-    "level": 35,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -3597,8 +3425,7 @@
   {
     "id": "py-173",
     "language": "python",
-    "division": 5,
-    "level": 35,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -3619,8 +3446,7 @@
   {
     "id": "py-174",
     "language": "python",
-    "division": 5,
-    "level": 35,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -3642,8 +3468,7 @@
   {
     "id": "py-175",
     "language": "python",
-    "division": 5,
-    "level": 35,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",
@@ -3664,8 +3489,7 @@
   {
     "id": "py-176",
     "language": "python",
-    "division": 5,
-    "level": 36,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -3681,8 +3505,7 @@
   {
     "id": "py-177",
     "language": "python",
-    "division": 5,
-    "level": 36,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -3703,8 +3526,7 @@
   {
     "id": "py-178",
     "language": "python",
-    "division": 5,
-    "level": 36,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -3725,8 +3547,7 @@
   {
     "id": "py-179",
     "language": "python",
-    "division": 5,
-    "level": 36,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -3748,8 +3569,7 @@
   {
     "id": "py-180",
     "language": "python",
-    "division": 5,
-    "level": 36,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",
@@ -3765,8 +3585,7 @@
   {
     "id": "py-181",
     "language": "python",
-    "division": 5,
-    "level": 37,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -3787,8 +3606,7 @@
   {
     "id": "py-182",
     "language": "python",
-    "division": 5,
-    "level": 37,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -3809,8 +3627,7 @@
   {
     "id": "py-183",
     "language": "python",
-    "division": 5,
-    "level": 37,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -3831,8 +3648,7 @@
   {
     "id": "py-184",
     "language": "python",
-    "division": 5,
-    "level": 37,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -3849,8 +3665,7 @@
   {
     "id": "py-185",
     "language": "python",
-    "division": 5,
-    "level": 37,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",
@@ -3871,8 +3686,7 @@
   {
     "id": "py-186",
     "language": "python",
-    "division": 5,
-    "level": 38,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -3893,8 +3707,7 @@
   {
     "id": "py-187",
     "language": "python",
-    "division": 5,
-    "level": 38,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -3915,8 +3728,7 @@
   {
     "id": "py-188",
     "language": "python",
-    "division": 5,
-    "level": 38,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -3932,8 +3744,7 @@
   {
     "id": "py-189",
     "language": "python",
-    "division": 5,
-    "level": 38,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -3955,8 +3766,7 @@
   {
     "id": "py-190",
     "language": "python",
-    "division": 5,
-    "level": 38,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",
@@ -3977,8 +3787,7 @@
   {
     "id": "py-191",
     "language": "python",
-    "division": 5,
-    "level": 39,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -3999,8 +3808,7 @@
   {
     "id": "py-192",
     "language": "python",
-    "division": 5,
-    "level": 39,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -4016,8 +3824,7 @@
   {
     "id": "py-193",
     "language": "python",
-    "division": 5,
-    "level": 39,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -4038,8 +3845,7 @@
   {
     "id": "py-194",
     "language": "python",
-    "division": 5,
-    "level": 39,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -4061,8 +3867,7 @@
   {
     "id": "py-195",
     "language": "python",
-    "division": 5,
-    "level": 39,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",
@@ -4083,8 +3888,7 @@
   {
     "id": "py-196",
     "language": "python",
-    "division": 5,
-    "level": 40,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -4100,8 +3904,7 @@
   {
     "id": "py-197",
     "language": "python",
-    "division": 5,
-    "level": 40,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -4122,8 +3925,7 @@
   {
     "id": "py-198",
     "language": "python",
-    "division": 5,
-    "level": 40,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -4144,8 +3946,7 @@
   {
     "id": "py-199",
     "language": "python",
-    "division": 5,
-    "level": 40,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -4167,8 +3968,7 @@
   {
     "id": "py-200",
     "language": "python",
-    "division": 5,
-    "level": 40,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",
@@ -4184,7 +3984,6 @@
   {
     "id": "js-001",
     "language": "javascript",
-    "division": 1,
     "level": 1,
     "title": "Operator precedence",
     "tags": [
@@ -4206,7 +4005,6 @@
   {
     "id": "js-002",
     "language": "javascript",
-    "division": 1,
     "level": 1,
     "title": "Choose a branch",
     "tags": [
@@ -4228,7 +4026,6 @@
   {
     "id": "js-003",
     "language": "javascript",
-    "division": 1,
     "level": 1,
     "title": "Filtered loop sum",
     "tags": [
@@ -4250,7 +4047,6 @@
   {
     "id": "js-004",
     "language": "javascript",
-    "division": 1,
     "level": 1,
     "title": "Character position",
     "tags": [
@@ -4267,7 +4063,6 @@
   {
     "id": "js-005",
     "language": "javascript",
-    "division": 1,
     "level": 1,
     "title": "Count nested pairs",
     "tags": [
@@ -4289,8 +4084,7 @@
   {
     "id": "js-006",
     "language": "javascript",
-    "division": 1,
-    "level": 2,
+    "level": 1,
     "title": "Operator precedence",
     "tags": [
       "syntax",
@@ -4311,8 +4105,7 @@
   {
     "id": "js-007",
     "language": "javascript",
-    "division": 1,
-    "level": 2,
+    "level": 1,
     "title": "Choose a branch",
     "tags": [
       "syntax",
@@ -4333,8 +4126,7 @@
   {
     "id": "js-008",
     "language": "javascript",
-    "division": 1,
-    "level": 2,
+    "level": 1,
     "title": "Filtered loop sum",
     "tags": [
       "loop",
@@ -4350,8 +4142,7 @@
   {
     "id": "js-009",
     "language": "javascript",
-    "division": 1,
-    "level": 2,
+    "level": 1,
     "title": "Character position",
     "tags": [
       "string",
@@ -4372,8 +4163,7 @@
   {
     "id": "js-010",
     "language": "javascript",
-    "division": 1,
-    "level": 2,
+    "level": 1,
     "title": "Count nested pairs",
     "tags": [
       "loop",
@@ -4394,8 +4184,7 @@
   {
     "id": "js-011",
     "language": "javascript",
-    "division": 1,
-    "level": 3,
+    "level": 1,
     "title": "Operator precedence",
     "tags": [
       "syntax",
@@ -4416,8 +4205,7 @@
   {
     "id": "js-012",
     "language": "javascript",
-    "division": 1,
-    "level": 3,
+    "level": 1,
     "title": "Choose a branch",
     "tags": [
       "syntax",
@@ -4433,8 +4221,7 @@
   {
     "id": "js-013",
     "language": "javascript",
-    "division": 1,
-    "level": 3,
+    "level": 1,
     "title": "Filtered loop sum",
     "tags": [
       "loop",
@@ -4455,8 +4242,7 @@
   {
     "id": "js-014",
     "language": "javascript",
-    "division": 1,
-    "level": 3,
+    "level": 1,
     "title": "Character position",
     "tags": [
       "string",
@@ -4477,8 +4263,7 @@
   {
     "id": "js-015",
     "language": "javascript",
-    "division": 1,
-    "level": 3,
+    "level": 1,
     "title": "Count nested pairs",
     "tags": [
       "loop",
@@ -4499,8 +4284,7 @@
   {
     "id": "js-016",
     "language": "javascript",
-    "division": 1,
-    "level": 4,
+    "level": 1,
     "title": "Operator precedence",
     "tags": [
       "syntax",
@@ -4516,8 +4300,7 @@
   {
     "id": "js-017",
     "language": "javascript",
-    "division": 1,
-    "level": 4,
+    "level": 1,
     "title": "Choose a branch",
     "tags": [
       "syntax",
@@ -4538,8 +4321,7 @@
   {
     "id": "js-018",
     "language": "javascript",
-    "division": 1,
-    "level": 4,
+    "level": 1,
     "title": "Filtered loop sum",
     "tags": [
       "loop",
@@ -4560,8 +4342,7 @@
   {
     "id": "js-019",
     "language": "javascript",
-    "division": 1,
-    "level": 4,
+    "level": 1,
     "title": "Character position",
     "tags": [
       "string",
@@ -4582,8 +4363,7 @@
   {
     "id": "js-020",
     "language": "javascript",
-    "division": 1,
-    "level": 4,
+    "level": 1,
     "title": "Count nested pairs",
     "tags": [
       "loop",
@@ -4599,8 +4379,7 @@
   {
     "id": "js-021",
     "language": "javascript",
-    "division": 1,
-    "level": 5,
+    "level": 1,
     "title": "Operator precedence",
     "tags": [
       "syntax",
@@ -4621,8 +4400,7 @@
   {
     "id": "js-022",
     "language": "javascript",
-    "division": 1,
-    "level": 5,
+    "level": 1,
     "title": "Choose a branch",
     "tags": [
       "syntax",
@@ -4643,8 +4421,7 @@
   {
     "id": "js-023",
     "language": "javascript",
-    "division": 1,
-    "level": 5,
+    "level": 1,
     "title": "Filtered loop sum",
     "tags": [
       "loop",
@@ -4665,8 +4442,7 @@
   {
     "id": "js-024",
     "language": "javascript",
-    "division": 1,
-    "level": 5,
+    "level": 1,
     "title": "Character position",
     "tags": [
       "string",
@@ -4682,8 +4458,7 @@
   {
     "id": "js-025",
     "language": "javascript",
-    "division": 1,
-    "level": 5,
+    "level": 1,
     "title": "Count nested pairs",
     "tags": [
       "loop",
@@ -4704,8 +4479,7 @@
   {
     "id": "js-026",
     "language": "javascript",
-    "division": 1,
-    "level": 6,
+    "level": 1,
     "title": "Operator precedence",
     "tags": [
       "syntax",
@@ -4726,8 +4500,7 @@
   {
     "id": "js-027",
     "language": "javascript",
-    "division": 1,
-    "level": 6,
+    "level": 1,
     "title": "Choose a branch",
     "tags": [
       "syntax",
@@ -4748,8 +4521,7 @@
   {
     "id": "js-028",
     "language": "javascript",
-    "division": 1,
-    "level": 6,
+    "level": 1,
     "title": "Filtered loop sum",
     "tags": [
       "loop",
@@ -4765,8 +4537,7 @@
   {
     "id": "js-029",
     "language": "javascript",
-    "division": 1,
-    "level": 6,
+    "level": 1,
     "title": "Character position",
     "tags": [
       "string",
@@ -4787,8 +4558,7 @@
   {
     "id": "js-030",
     "language": "javascript",
-    "division": 1,
-    "level": 6,
+    "level": 1,
     "title": "Count nested pairs",
     "tags": [
       "loop",
@@ -4809,8 +4579,7 @@
   {
     "id": "js-031",
     "language": "javascript",
-    "division": 1,
-    "level": 7,
+    "level": 1,
     "title": "Operator precedence",
     "tags": [
       "syntax",
@@ -4831,8 +4600,7 @@
   {
     "id": "js-032",
     "language": "javascript",
-    "division": 1,
-    "level": 7,
+    "level": 1,
     "title": "Choose a branch",
     "tags": [
       "syntax",
@@ -4848,8 +4616,7 @@
   {
     "id": "js-033",
     "language": "javascript",
-    "division": 1,
-    "level": 7,
+    "level": 1,
     "title": "Filtered loop sum",
     "tags": [
       "loop",
@@ -4870,8 +4637,7 @@
   {
     "id": "js-034",
     "language": "javascript",
-    "division": 1,
-    "level": 7,
+    "level": 1,
     "title": "Character position",
     "tags": [
       "string",
@@ -4892,8 +4658,7 @@
   {
     "id": "js-035",
     "language": "javascript",
-    "division": 1,
-    "level": 7,
+    "level": 1,
     "title": "Count nested pairs",
     "tags": [
       "loop",
@@ -4914,8 +4679,7 @@
   {
     "id": "js-036",
     "language": "javascript",
-    "division": 1,
-    "level": 8,
+    "level": 1,
     "title": "Operator precedence",
     "tags": [
       "syntax",
@@ -4931,8 +4695,7 @@
   {
     "id": "js-037",
     "language": "javascript",
-    "division": 1,
-    "level": 8,
+    "level": 1,
     "title": "Choose a branch",
     "tags": [
       "syntax",
@@ -4953,8 +4716,7 @@
   {
     "id": "js-038",
     "language": "javascript",
-    "division": 1,
-    "level": 8,
+    "level": 1,
     "title": "Filtered loop sum",
     "tags": [
       "loop",
@@ -4975,8 +4737,7 @@
   {
     "id": "js-039",
     "language": "javascript",
-    "division": 1,
-    "level": 8,
+    "level": 1,
     "title": "Character position",
     "tags": [
       "string",
@@ -4997,8 +4758,7 @@
   {
     "id": "js-040",
     "language": "javascript",
-    "division": 1,
-    "level": 8,
+    "level": 1,
     "title": "Count nested pairs",
     "tags": [
       "loop",
@@ -5014,8 +4774,7 @@
   {
     "id": "js-041",
     "language": "javascript",
-    "division": 2,
-    "level": 9,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -5036,8 +4795,7 @@
   {
     "id": "js-042",
     "language": "javascript",
-    "division": 2,
-    "level": 9,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -5058,8 +4816,7 @@
   {
     "id": "js-043",
     "language": "javascript",
-    "division": 2,
-    "level": 9,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -5080,8 +4837,7 @@
   {
     "id": "js-044",
     "language": "javascript",
-    "division": 2,
-    "level": 9,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -5097,8 +4853,7 @@
   {
     "id": "js-045",
     "language": "javascript",
-    "division": 2,
-    "level": 9,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -5119,8 +4874,7 @@
   {
     "id": "js-046",
     "language": "javascript",
-    "division": 2,
-    "level": 10,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -5141,8 +4895,7 @@
   {
     "id": "js-047",
     "language": "javascript",
-    "division": 2,
-    "level": 10,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -5163,8 +4916,7 @@
   {
     "id": "js-048",
     "language": "javascript",
-    "division": 2,
-    "level": 10,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -5180,8 +4932,7 @@
   {
     "id": "js-049",
     "language": "javascript",
-    "division": 2,
-    "level": 10,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -5202,8 +4953,7 @@
   {
     "id": "js-050",
     "language": "javascript",
-    "division": 2,
-    "level": 10,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -5224,8 +4974,7 @@
   {
     "id": "js-051",
     "language": "javascript",
-    "division": 2,
-    "level": 11,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -5246,8 +4995,7 @@
   {
     "id": "js-052",
     "language": "javascript",
-    "division": 2,
-    "level": 11,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -5263,8 +5011,7 @@
   {
     "id": "js-053",
     "language": "javascript",
-    "division": 2,
-    "level": 11,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -5285,8 +5032,7 @@
   {
     "id": "js-054",
     "language": "javascript",
-    "division": 2,
-    "level": 11,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -5307,8 +5053,7 @@
   {
     "id": "js-055",
     "language": "javascript",
-    "division": 2,
-    "level": 11,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -5329,8 +5074,7 @@
   {
     "id": "js-056",
     "language": "javascript",
-    "division": 2,
-    "level": 12,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -5346,8 +5090,7 @@
   {
     "id": "js-057",
     "language": "javascript",
-    "division": 2,
-    "level": 12,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -5368,8 +5111,7 @@
   {
     "id": "js-058",
     "language": "javascript",
-    "division": 2,
-    "level": 12,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -5390,8 +5132,7 @@
   {
     "id": "js-059",
     "language": "javascript",
-    "division": 2,
-    "level": 12,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -5412,8 +5153,7 @@
   {
     "id": "js-060",
     "language": "javascript",
-    "division": 2,
-    "level": 12,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -5429,8 +5169,7 @@
   {
     "id": "js-061",
     "language": "javascript",
-    "division": 2,
-    "level": 13,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -5451,8 +5190,7 @@
   {
     "id": "js-062",
     "language": "javascript",
-    "division": 2,
-    "level": 13,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -5473,8 +5211,7 @@
   {
     "id": "js-063",
     "language": "javascript",
-    "division": 2,
-    "level": 13,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -5495,8 +5232,7 @@
   {
     "id": "js-064",
     "language": "javascript",
-    "division": 2,
-    "level": 13,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -5512,8 +5248,7 @@
   {
     "id": "js-065",
     "language": "javascript",
-    "division": 2,
-    "level": 13,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -5534,8 +5269,7 @@
   {
     "id": "js-066",
     "language": "javascript",
-    "division": 2,
-    "level": 14,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -5556,8 +5290,7 @@
   {
     "id": "js-067",
     "language": "javascript",
-    "division": 2,
-    "level": 14,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -5578,8 +5311,7 @@
   {
     "id": "js-068",
     "language": "javascript",
-    "division": 2,
-    "level": 14,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -5595,8 +5327,7 @@
   {
     "id": "js-069",
     "language": "javascript",
-    "division": 2,
-    "level": 14,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -5617,8 +5348,7 @@
   {
     "id": "js-070",
     "language": "javascript",
-    "division": 2,
-    "level": 14,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -5639,8 +5369,7 @@
   {
     "id": "js-071",
     "language": "javascript",
-    "division": 2,
-    "level": 15,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -5661,8 +5390,7 @@
   {
     "id": "js-072",
     "language": "javascript",
-    "division": 2,
-    "level": 15,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -5678,8 +5406,7 @@
   {
     "id": "js-073",
     "language": "javascript",
-    "division": 2,
-    "level": 15,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -5700,8 +5427,7 @@
   {
     "id": "js-074",
     "language": "javascript",
-    "division": 2,
-    "level": 15,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -5722,8 +5448,7 @@
   {
     "id": "js-075",
     "language": "javascript",
-    "division": 2,
-    "level": 15,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -5744,8 +5469,7 @@
   {
     "id": "js-076",
     "language": "javascript",
-    "division": 2,
-    "level": 16,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -5761,8 +5485,7 @@
   {
     "id": "js-077",
     "language": "javascript",
-    "division": 2,
-    "level": 16,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -5783,8 +5506,7 @@
   {
     "id": "js-078",
     "language": "javascript",
-    "division": 2,
-    "level": 16,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -5805,8 +5527,7 @@
   {
     "id": "js-079",
     "language": "javascript",
-    "division": 2,
-    "level": 16,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -5827,8 +5548,7 @@
   {
     "id": "js-080",
     "language": "javascript",
-    "division": 2,
-    "level": 16,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -5844,8 +5564,7 @@
   {
     "id": "js-081",
     "language": "javascript",
-    "division": 3,
-    "level": 17,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -5866,8 +5585,7 @@
   {
     "id": "js-082",
     "language": "javascript",
-    "division": 3,
-    "level": 17,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -5888,8 +5606,7 @@
   {
     "id": "js-083",
     "language": "javascript",
-    "division": 3,
-    "level": 17,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -5910,8 +5627,7 @@
   {
     "id": "js-084",
     "language": "javascript",
-    "division": 3,
-    "level": 17,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -5927,8 +5643,7 @@
   {
     "id": "js-085",
     "language": "javascript",
-    "division": 3,
-    "level": 17,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -5949,8 +5664,7 @@
   {
     "id": "js-086",
     "language": "javascript",
-    "division": 3,
-    "level": 18,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -5971,8 +5685,7 @@
   {
     "id": "js-087",
     "language": "javascript",
-    "division": 3,
-    "level": 18,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -5993,8 +5706,7 @@
   {
     "id": "js-088",
     "language": "javascript",
-    "division": 3,
-    "level": 18,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -6010,8 +5722,7 @@
   {
     "id": "js-089",
     "language": "javascript",
-    "division": 3,
-    "level": 18,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -6032,8 +5743,7 @@
   {
     "id": "js-090",
     "language": "javascript",
-    "division": 3,
-    "level": 18,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -6054,8 +5764,7 @@
   {
     "id": "js-091",
     "language": "javascript",
-    "division": 3,
-    "level": 19,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -6076,8 +5785,7 @@
   {
     "id": "js-092",
     "language": "javascript",
-    "division": 3,
-    "level": 19,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -6093,8 +5801,7 @@
   {
     "id": "js-093",
     "language": "javascript",
-    "division": 3,
-    "level": 19,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -6115,8 +5822,7 @@
   {
     "id": "js-094",
     "language": "javascript",
-    "division": 3,
-    "level": 19,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -6137,8 +5843,7 @@
   {
     "id": "js-095",
     "language": "javascript",
-    "division": 3,
-    "level": 19,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -6159,8 +5864,7 @@
   {
     "id": "js-096",
     "language": "javascript",
-    "division": 3,
-    "level": 20,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -6176,8 +5880,7 @@
   {
     "id": "js-097",
     "language": "javascript",
-    "division": 3,
-    "level": 20,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -6198,8 +5901,7 @@
   {
     "id": "js-098",
     "language": "javascript",
-    "division": 3,
-    "level": 20,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -6220,8 +5922,7 @@
   {
     "id": "js-099",
     "language": "javascript",
-    "division": 3,
-    "level": 20,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -6242,8 +5943,7 @@
   {
     "id": "js-100",
     "language": "javascript",
-    "division": 3,
-    "level": 20,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -6259,8 +5959,7 @@
   {
     "id": "js-101",
     "language": "javascript",
-    "division": 3,
-    "level": 21,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -6281,8 +5980,7 @@
   {
     "id": "js-102",
     "language": "javascript",
-    "division": 3,
-    "level": 21,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -6303,8 +6001,7 @@
   {
     "id": "js-103",
     "language": "javascript",
-    "division": 3,
-    "level": 21,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -6325,8 +6022,7 @@
   {
     "id": "js-104",
     "language": "javascript",
-    "division": 3,
-    "level": 21,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -6342,8 +6038,7 @@
   {
     "id": "js-105",
     "language": "javascript",
-    "division": 3,
-    "level": 21,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -6364,8 +6059,7 @@
   {
     "id": "js-106",
     "language": "javascript",
-    "division": 3,
-    "level": 22,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -6386,8 +6080,7 @@
   {
     "id": "js-107",
     "language": "javascript",
-    "division": 3,
-    "level": 22,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -6408,8 +6101,7 @@
   {
     "id": "js-108",
     "language": "javascript",
-    "division": 3,
-    "level": 22,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -6425,8 +6117,7 @@
   {
     "id": "js-109",
     "language": "javascript",
-    "division": 3,
-    "level": 22,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -6447,8 +6138,7 @@
   {
     "id": "js-110",
     "language": "javascript",
-    "division": 3,
-    "level": 22,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -6469,8 +6159,7 @@
   {
     "id": "js-111",
     "language": "javascript",
-    "division": 3,
-    "level": 23,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -6491,8 +6180,7 @@
   {
     "id": "js-112",
     "language": "javascript",
-    "division": 3,
-    "level": 23,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -6508,8 +6196,7 @@
   {
     "id": "js-113",
     "language": "javascript",
-    "division": 3,
-    "level": 23,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -6530,8 +6217,7 @@
   {
     "id": "js-114",
     "language": "javascript",
-    "division": 3,
-    "level": 23,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -6552,8 +6238,7 @@
   {
     "id": "js-115",
     "language": "javascript",
-    "division": 3,
-    "level": 23,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -6574,8 +6259,7 @@
   {
     "id": "js-116",
     "language": "javascript",
-    "division": 3,
-    "level": 24,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -6591,8 +6275,7 @@
   {
     "id": "js-117",
     "language": "javascript",
-    "division": 3,
-    "level": 24,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -6613,8 +6296,7 @@
   {
     "id": "js-118",
     "language": "javascript",
-    "division": 3,
-    "level": 24,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -6635,8 +6317,7 @@
   {
     "id": "js-119",
     "language": "javascript",
-    "division": 3,
-    "level": 24,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -6657,8 +6338,7 @@
   {
     "id": "js-120",
     "language": "javascript",
-    "division": 3,
-    "level": 24,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -6674,8 +6354,7 @@
   {
     "id": "js-121",
     "language": "javascript",
-    "division": 4,
-    "level": 25,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -6696,8 +6375,7 @@
   {
     "id": "js-122",
     "language": "javascript",
-    "division": 4,
-    "level": 25,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -6719,8 +6397,7 @@
   {
     "id": "js-123",
     "language": "javascript",
-    "division": 4,
-    "level": 25,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -6742,8 +6419,7 @@
   {
     "id": "js-124",
     "language": "javascript",
-    "division": 4,
-    "level": 25,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -6760,8 +6436,7 @@
   {
     "id": "js-125",
     "language": "javascript",
-    "division": 4,
-    "level": 25,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -6782,8 +6457,7 @@
   {
     "id": "js-126",
     "language": "javascript",
-    "division": 4,
-    "level": 26,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -6804,8 +6478,7 @@
   {
     "id": "js-127",
     "language": "javascript",
-    "division": 4,
-    "level": 26,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -6827,8 +6500,7 @@
   {
     "id": "js-128",
     "language": "javascript",
-    "division": 4,
-    "level": 26,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -6845,8 +6517,7 @@
   {
     "id": "js-129",
     "language": "javascript",
-    "division": 4,
-    "level": 26,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -6868,8 +6539,7 @@
   {
     "id": "js-130",
     "language": "javascript",
-    "division": 4,
-    "level": 26,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -6890,8 +6560,7 @@
   {
     "id": "js-131",
     "language": "javascript",
-    "division": 4,
-    "level": 27,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -6912,8 +6581,7 @@
   {
     "id": "js-132",
     "language": "javascript",
-    "division": 4,
-    "level": 27,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -6930,8 +6598,7 @@
   {
     "id": "js-133",
     "language": "javascript",
-    "division": 4,
-    "level": 27,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -6953,8 +6620,7 @@
   {
     "id": "js-134",
     "language": "javascript",
-    "division": 4,
-    "level": 27,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -6976,8 +6642,7 @@
   {
     "id": "js-135",
     "language": "javascript",
-    "division": 4,
-    "level": 27,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -6998,8 +6663,7 @@
   {
     "id": "js-136",
     "language": "javascript",
-    "division": 4,
-    "level": 28,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -7015,8 +6679,7 @@
   {
     "id": "js-137",
     "language": "javascript",
-    "division": 4,
-    "level": 28,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -7038,8 +6701,7 @@
   {
     "id": "js-138",
     "language": "javascript",
-    "division": 4,
-    "level": 28,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -7061,8 +6723,7 @@
   {
     "id": "js-139",
     "language": "javascript",
-    "division": 4,
-    "level": 28,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -7084,8 +6745,7 @@
   {
     "id": "js-140",
     "language": "javascript",
-    "division": 4,
-    "level": 28,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -7101,8 +6761,7 @@
   {
     "id": "js-141",
     "language": "javascript",
-    "division": 4,
-    "level": 29,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -7123,8 +6782,7 @@
   {
     "id": "js-142",
     "language": "javascript",
-    "division": 4,
-    "level": 29,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -7146,8 +6804,7 @@
   {
     "id": "js-143",
     "language": "javascript",
-    "division": 4,
-    "level": 29,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -7169,8 +6826,7 @@
   {
     "id": "js-144",
     "language": "javascript",
-    "division": 4,
-    "level": 29,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -7187,8 +6843,7 @@
   {
     "id": "js-145",
     "language": "javascript",
-    "division": 4,
-    "level": 29,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -7209,8 +6864,7 @@
   {
     "id": "js-146",
     "language": "javascript",
-    "division": 4,
-    "level": 30,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -7231,8 +6885,7 @@
   {
     "id": "js-147",
     "language": "javascript",
-    "division": 4,
-    "level": 30,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -7254,8 +6907,7 @@
   {
     "id": "js-148",
     "language": "javascript",
-    "division": 4,
-    "level": 30,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -7272,8 +6924,7 @@
   {
     "id": "js-149",
     "language": "javascript",
-    "division": 4,
-    "level": 30,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -7295,8 +6946,7 @@
   {
     "id": "js-150",
     "language": "javascript",
-    "division": 4,
-    "level": 30,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -7317,8 +6967,7 @@
   {
     "id": "js-151",
     "language": "javascript",
-    "division": 4,
-    "level": 31,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -7339,8 +6988,7 @@
   {
     "id": "js-152",
     "language": "javascript",
-    "division": 4,
-    "level": 31,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -7357,8 +7005,7 @@
   {
     "id": "js-153",
     "language": "javascript",
-    "division": 4,
-    "level": 31,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -7380,8 +7027,7 @@
   {
     "id": "js-154",
     "language": "javascript",
-    "division": 4,
-    "level": 31,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -7403,8 +7049,7 @@
   {
     "id": "js-155",
     "language": "javascript",
-    "division": 4,
-    "level": 31,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -7425,8 +7070,7 @@
   {
     "id": "js-156",
     "language": "javascript",
-    "division": 4,
-    "level": 32,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -7442,8 +7086,7 @@
   {
     "id": "js-157",
     "language": "javascript",
-    "division": 4,
-    "level": 32,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -7465,8 +7108,7 @@
   {
     "id": "js-158",
     "language": "javascript",
-    "division": 4,
-    "level": 32,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -7488,8 +7130,7 @@
   {
     "id": "js-159",
     "language": "javascript",
-    "division": 4,
-    "level": 32,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -7511,8 +7152,7 @@
   {
     "id": "js-160",
     "language": "javascript",
-    "division": 4,
-    "level": 32,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -7528,8 +7168,7 @@
   {
     "id": "js-161",
     "language": "javascript",
-    "division": 5,
-    "level": 33,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -7550,8 +7189,7 @@
   {
     "id": "js-162",
     "language": "javascript",
-    "division": 5,
-    "level": 33,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -7572,8 +7210,7 @@
   {
     "id": "js-163",
     "language": "javascript",
-    "division": 5,
-    "level": 33,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -7594,8 +7231,7 @@
   {
     "id": "js-164",
     "language": "javascript",
-    "division": 5,
-    "level": 33,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -7612,8 +7248,7 @@
   {
     "id": "js-165",
     "language": "javascript",
-    "division": 5,
-    "level": 33,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",
@@ -7634,8 +7269,7 @@
   {
     "id": "js-166",
     "language": "javascript",
-    "division": 5,
-    "level": 34,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -7656,8 +7290,7 @@
   {
     "id": "js-167",
     "language": "javascript",
-    "division": 5,
-    "level": 34,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -7678,8 +7311,7 @@
   {
     "id": "js-168",
     "language": "javascript",
-    "division": 5,
-    "level": 34,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -7695,8 +7327,7 @@
   {
     "id": "js-169",
     "language": "javascript",
-    "division": 5,
-    "level": 34,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -7718,8 +7349,7 @@
   {
     "id": "js-170",
     "language": "javascript",
-    "division": 5,
-    "level": 34,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",
@@ -7740,8 +7370,7 @@
   {
     "id": "js-171",
     "language": "javascript",
-    "division": 5,
-    "level": 35,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -7762,8 +7391,7 @@
   {
     "id": "js-172",
     "language": "javascript",
-    "division": 5,
-    "level": 35,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -7779,8 +7407,7 @@
   {
     "id": "js-173",
     "language": "javascript",
-    "division": 5,
-    "level": 35,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -7801,8 +7428,7 @@
   {
     "id": "js-174",
     "language": "javascript",
-    "division": 5,
-    "level": 35,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -7824,8 +7450,7 @@
   {
     "id": "js-175",
     "language": "javascript",
-    "division": 5,
-    "level": 35,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",
@@ -7846,8 +7471,7 @@
   {
     "id": "js-176",
     "language": "javascript",
-    "division": 5,
-    "level": 36,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -7863,8 +7487,7 @@
   {
     "id": "js-177",
     "language": "javascript",
-    "division": 5,
-    "level": 36,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -7885,8 +7508,7 @@
   {
     "id": "js-178",
     "language": "javascript",
-    "division": 5,
-    "level": 36,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -7907,8 +7529,7 @@
   {
     "id": "js-179",
     "language": "javascript",
-    "division": 5,
-    "level": 36,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -7930,8 +7551,7 @@
   {
     "id": "js-180",
     "language": "javascript",
-    "division": 5,
-    "level": 36,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",
@@ -7947,8 +7567,7 @@
   {
     "id": "js-181",
     "language": "javascript",
-    "division": 5,
-    "level": 37,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -7969,8 +7588,7 @@
   {
     "id": "js-182",
     "language": "javascript",
-    "division": 5,
-    "level": 37,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -7991,8 +7609,7 @@
   {
     "id": "js-183",
     "language": "javascript",
-    "division": 5,
-    "level": 37,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -8013,8 +7630,7 @@
   {
     "id": "js-184",
     "language": "javascript",
-    "division": 5,
-    "level": 37,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -8031,8 +7647,7 @@
   {
     "id": "js-185",
     "language": "javascript",
-    "division": 5,
-    "level": 37,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",
@@ -8053,8 +7668,7 @@
   {
     "id": "js-186",
     "language": "javascript",
-    "division": 5,
-    "level": 38,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -8075,8 +7689,7 @@
   {
     "id": "js-187",
     "language": "javascript",
-    "division": 5,
-    "level": 38,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -8097,8 +7710,7 @@
   {
     "id": "js-188",
     "language": "javascript",
-    "division": 5,
-    "level": 38,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -8114,8 +7726,7 @@
   {
     "id": "js-189",
     "language": "javascript",
-    "division": 5,
-    "level": 38,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -8137,8 +7748,7 @@
   {
     "id": "js-190",
     "language": "javascript",
-    "division": 5,
-    "level": 38,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",
@@ -8159,8 +7769,7 @@
   {
     "id": "js-191",
     "language": "javascript",
-    "division": 5,
-    "level": 39,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -8181,8 +7790,7 @@
   {
     "id": "js-192",
     "language": "javascript",
-    "division": 5,
-    "level": 39,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -8198,8 +7806,7 @@
   {
     "id": "js-193",
     "language": "javascript",
-    "division": 5,
-    "level": 39,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -8220,8 +7827,7 @@
   {
     "id": "js-194",
     "language": "javascript",
-    "division": 5,
-    "level": 39,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -8243,8 +7849,7 @@
   {
     "id": "js-195",
     "language": "javascript",
-    "division": 5,
-    "level": 39,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",
@@ -8265,8 +7870,7 @@
   {
     "id": "js-196",
     "language": "javascript",
-    "division": 5,
-    "level": 40,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -8282,8 +7886,7 @@
   {
     "id": "js-197",
     "language": "javascript",
-    "division": 5,
-    "level": 40,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -8304,8 +7907,7 @@
   {
     "id": "js-198",
     "language": "javascript",
-    "division": 5,
-    "level": 40,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -8326,8 +7928,7 @@
   {
     "id": "js-199",
     "language": "javascript",
-    "division": 5,
-    "level": 40,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -8349,8 +7950,7 @@
   {
     "id": "js-200",
     "language": "javascript",
-    "division": 5,
-    "level": 40,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",
@@ -8366,7 +7966,6 @@
   {
     "id": "cpp-001",
     "language": "cpp",
-    "division": 1,
     "level": 1,
     "title": "Operator precedence",
     "tags": [
@@ -8388,7 +7987,6 @@
   {
     "id": "cpp-002",
     "language": "cpp",
-    "division": 1,
     "level": 1,
     "title": "Choose a branch",
     "tags": [
@@ -8410,7 +8008,6 @@
   {
     "id": "cpp-003",
     "language": "cpp",
-    "division": 1,
     "level": 1,
     "title": "Filtered loop sum",
     "tags": [
@@ -8432,7 +8029,6 @@
   {
     "id": "cpp-004",
     "language": "cpp",
-    "division": 1,
     "level": 1,
     "title": "Character position",
     "tags": [
@@ -8449,7 +8045,6 @@
   {
     "id": "cpp-005",
     "language": "cpp",
-    "division": 1,
     "level": 1,
     "title": "Count nested pairs",
     "tags": [
@@ -8471,8 +8066,7 @@
   {
     "id": "cpp-006",
     "language": "cpp",
-    "division": 1,
-    "level": 2,
+    "level": 1,
     "title": "Operator precedence",
     "tags": [
       "syntax",
@@ -8493,8 +8087,7 @@
   {
     "id": "cpp-007",
     "language": "cpp",
-    "division": 1,
-    "level": 2,
+    "level": 1,
     "title": "Choose a branch",
     "tags": [
       "syntax",
@@ -8515,8 +8108,7 @@
   {
     "id": "cpp-008",
     "language": "cpp",
-    "division": 1,
-    "level": 2,
+    "level": 1,
     "title": "Filtered loop sum",
     "tags": [
       "loop",
@@ -8532,8 +8124,7 @@
   {
     "id": "cpp-009",
     "language": "cpp",
-    "division": 1,
-    "level": 2,
+    "level": 1,
     "title": "Character position",
     "tags": [
       "string",
@@ -8554,8 +8145,7 @@
   {
     "id": "cpp-010",
     "language": "cpp",
-    "division": 1,
-    "level": 2,
+    "level": 1,
     "title": "Count nested pairs",
     "tags": [
       "loop",
@@ -8576,8 +8166,7 @@
   {
     "id": "cpp-011",
     "language": "cpp",
-    "division": 1,
-    "level": 3,
+    "level": 1,
     "title": "Operator precedence",
     "tags": [
       "syntax",
@@ -8598,8 +8187,7 @@
   {
     "id": "cpp-012",
     "language": "cpp",
-    "division": 1,
-    "level": 3,
+    "level": 1,
     "title": "Choose a branch",
     "tags": [
       "syntax",
@@ -8615,8 +8203,7 @@
   {
     "id": "cpp-013",
     "language": "cpp",
-    "division": 1,
-    "level": 3,
+    "level": 1,
     "title": "Filtered loop sum",
     "tags": [
       "loop",
@@ -8637,8 +8224,7 @@
   {
     "id": "cpp-014",
     "language": "cpp",
-    "division": 1,
-    "level": 3,
+    "level": 1,
     "title": "Character position",
     "tags": [
       "string",
@@ -8659,8 +8245,7 @@
   {
     "id": "cpp-015",
     "language": "cpp",
-    "division": 1,
-    "level": 3,
+    "level": 1,
     "title": "Count nested pairs",
     "tags": [
       "loop",
@@ -8681,8 +8266,7 @@
   {
     "id": "cpp-016",
     "language": "cpp",
-    "division": 1,
-    "level": 4,
+    "level": 1,
     "title": "Operator precedence",
     "tags": [
       "syntax",
@@ -8698,8 +8282,7 @@
   {
     "id": "cpp-017",
     "language": "cpp",
-    "division": 1,
-    "level": 4,
+    "level": 1,
     "title": "Choose a branch",
     "tags": [
       "syntax",
@@ -8720,8 +8303,7 @@
   {
     "id": "cpp-018",
     "language": "cpp",
-    "division": 1,
-    "level": 4,
+    "level": 1,
     "title": "Filtered loop sum",
     "tags": [
       "loop",
@@ -8742,8 +8324,7 @@
   {
     "id": "cpp-019",
     "language": "cpp",
-    "division": 1,
-    "level": 4,
+    "level": 1,
     "title": "Character position",
     "tags": [
       "string",
@@ -8764,8 +8345,7 @@
   {
     "id": "cpp-020",
     "language": "cpp",
-    "division": 1,
-    "level": 4,
+    "level": 1,
     "title": "Count nested pairs",
     "tags": [
       "loop",
@@ -8781,8 +8361,7 @@
   {
     "id": "cpp-021",
     "language": "cpp",
-    "division": 1,
-    "level": 5,
+    "level": 1,
     "title": "Operator precedence",
     "tags": [
       "syntax",
@@ -8803,8 +8382,7 @@
   {
     "id": "cpp-022",
     "language": "cpp",
-    "division": 1,
-    "level": 5,
+    "level": 1,
     "title": "Choose a branch",
     "tags": [
       "syntax",
@@ -8825,8 +8403,7 @@
   {
     "id": "cpp-023",
     "language": "cpp",
-    "division": 1,
-    "level": 5,
+    "level": 1,
     "title": "Filtered loop sum",
     "tags": [
       "loop",
@@ -8847,8 +8424,7 @@
   {
     "id": "cpp-024",
     "language": "cpp",
-    "division": 1,
-    "level": 5,
+    "level": 1,
     "title": "Character position",
     "tags": [
       "string",
@@ -8864,8 +8440,7 @@
   {
     "id": "cpp-025",
     "language": "cpp",
-    "division": 1,
-    "level": 5,
+    "level": 1,
     "title": "Count nested pairs",
     "tags": [
       "loop",
@@ -8886,8 +8461,7 @@
   {
     "id": "cpp-026",
     "language": "cpp",
-    "division": 1,
-    "level": 6,
+    "level": 1,
     "title": "Operator precedence",
     "tags": [
       "syntax",
@@ -8908,8 +8482,7 @@
   {
     "id": "cpp-027",
     "language": "cpp",
-    "division": 1,
-    "level": 6,
+    "level": 1,
     "title": "Choose a branch",
     "tags": [
       "syntax",
@@ -8930,8 +8503,7 @@
   {
     "id": "cpp-028",
     "language": "cpp",
-    "division": 1,
-    "level": 6,
+    "level": 1,
     "title": "Filtered loop sum",
     "tags": [
       "loop",
@@ -8947,8 +8519,7 @@
   {
     "id": "cpp-029",
     "language": "cpp",
-    "division": 1,
-    "level": 6,
+    "level": 1,
     "title": "Character position",
     "tags": [
       "string",
@@ -8969,8 +8540,7 @@
   {
     "id": "cpp-030",
     "language": "cpp",
-    "division": 1,
-    "level": 6,
+    "level": 1,
     "title": "Count nested pairs",
     "tags": [
       "loop",
@@ -8991,8 +8561,7 @@
   {
     "id": "cpp-031",
     "language": "cpp",
-    "division": 1,
-    "level": 7,
+    "level": 1,
     "title": "Operator precedence",
     "tags": [
       "syntax",
@@ -9013,8 +8582,7 @@
   {
     "id": "cpp-032",
     "language": "cpp",
-    "division": 1,
-    "level": 7,
+    "level": 1,
     "title": "Choose a branch",
     "tags": [
       "syntax",
@@ -9030,8 +8598,7 @@
   {
     "id": "cpp-033",
     "language": "cpp",
-    "division": 1,
-    "level": 7,
+    "level": 1,
     "title": "Filtered loop sum",
     "tags": [
       "loop",
@@ -9052,8 +8619,7 @@
   {
     "id": "cpp-034",
     "language": "cpp",
-    "division": 1,
-    "level": 7,
+    "level": 1,
     "title": "Character position",
     "tags": [
       "string",
@@ -9074,8 +8640,7 @@
   {
     "id": "cpp-035",
     "language": "cpp",
-    "division": 1,
-    "level": 7,
+    "level": 1,
     "title": "Count nested pairs",
     "tags": [
       "loop",
@@ -9096,8 +8661,7 @@
   {
     "id": "cpp-036",
     "language": "cpp",
-    "division": 1,
-    "level": 8,
+    "level": 1,
     "title": "Operator precedence",
     "tags": [
       "syntax",
@@ -9113,8 +8677,7 @@
   {
     "id": "cpp-037",
     "language": "cpp",
-    "division": 1,
-    "level": 8,
+    "level": 1,
     "title": "Choose a branch",
     "tags": [
       "syntax",
@@ -9135,8 +8698,7 @@
   {
     "id": "cpp-038",
     "language": "cpp",
-    "division": 1,
-    "level": 8,
+    "level": 1,
     "title": "Filtered loop sum",
     "tags": [
       "loop",
@@ -9157,8 +8719,7 @@
   {
     "id": "cpp-039",
     "language": "cpp",
-    "division": 1,
-    "level": 8,
+    "level": 1,
     "title": "Character position",
     "tags": [
       "string",
@@ -9179,8 +8740,7 @@
   {
     "id": "cpp-040",
     "language": "cpp",
-    "division": 1,
-    "level": 8,
+    "level": 1,
     "title": "Count nested pairs",
     "tags": [
       "loop",
@@ -9196,8 +8756,7 @@
   {
     "id": "cpp-041",
     "language": "cpp",
-    "division": 2,
-    "level": 9,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -9218,8 +8777,7 @@
   {
     "id": "cpp-042",
     "language": "cpp",
-    "division": 2,
-    "level": 9,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -9240,8 +8798,7 @@
   {
     "id": "cpp-043",
     "language": "cpp",
-    "division": 2,
-    "level": 9,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -9262,8 +8819,7 @@
   {
     "id": "cpp-044",
     "language": "cpp",
-    "division": 2,
-    "level": 9,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -9279,8 +8835,7 @@
   {
     "id": "cpp-045",
     "language": "cpp",
-    "division": 2,
-    "level": 9,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -9301,8 +8856,7 @@
   {
     "id": "cpp-046",
     "language": "cpp",
-    "division": 2,
-    "level": 10,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -9323,8 +8877,7 @@
   {
     "id": "cpp-047",
     "language": "cpp",
-    "division": 2,
-    "level": 10,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -9345,8 +8898,7 @@
   {
     "id": "cpp-048",
     "language": "cpp",
-    "division": 2,
-    "level": 10,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -9362,8 +8914,7 @@
   {
     "id": "cpp-049",
     "language": "cpp",
-    "division": 2,
-    "level": 10,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -9384,8 +8935,7 @@
   {
     "id": "cpp-050",
     "language": "cpp",
-    "division": 2,
-    "level": 10,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -9406,8 +8956,7 @@
   {
     "id": "cpp-051",
     "language": "cpp",
-    "division": 2,
-    "level": 11,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -9428,8 +8977,7 @@
   {
     "id": "cpp-052",
     "language": "cpp",
-    "division": 2,
-    "level": 11,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -9445,8 +8993,7 @@
   {
     "id": "cpp-053",
     "language": "cpp",
-    "division": 2,
-    "level": 11,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -9467,8 +9014,7 @@
   {
     "id": "cpp-054",
     "language": "cpp",
-    "division": 2,
-    "level": 11,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -9489,8 +9035,7 @@
   {
     "id": "cpp-055",
     "language": "cpp",
-    "division": 2,
-    "level": 11,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -9511,8 +9056,7 @@
   {
     "id": "cpp-056",
     "language": "cpp",
-    "division": 2,
-    "level": 12,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -9528,8 +9072,7 @@
   {
     "id": "cpp-057",
     "language": "cpp",
-    "division": 2,
-    "level": 12,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -9550,8 +9093,7 @@
   {
     "id": "cpp-058",
     "language": "cpp",
-    "division": 2,
-    "level": 12,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -9572,8 +9114,7 @@
   {
     "id": "cpp-059",
     "language": "cpp",
-    "division": 2,
-    "level": 12,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -9594,8 +9135,7 @@
   {
     "id": "cpp-060",
     "language": "cpp",
-    "division": 2,
-    "level": 12,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -9611,8 +9151,7 @@
   {
     "id": "cpp-061",
     "language": "cpp",
-    "division": 2,
-    "level": 13,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -9633,8 +9172,7 @@
   {
     "id": "cpp-062",
     "language": "cpp",
-    "division": 2,
-    "level": 13,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -9655,8 +9193,7 @@
   {
     "id": "cpp-063",
     "language": "cpp",
-    "division": 2,
-    "level": 13,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -9677,8 +9214,7 @@
   {
     "id": "cpp-064",
     "language": "cpp",
-    "division": 2,
-    "level": 13,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -9694,8 +9230,7 @@
   {
     "id": "cpp-065",
     "language": "cpp",
-    "division": 2,
-    "level": 13,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -9716,8 +9251,7 @@
   {
     "id": "cpp-066",
     "language": "cpp",
-    "division": 2,
-    "level": 14,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -9738,8 +9272,7 @@
   {
     "id": "cpp-067",
     "language": "cpp",
-    "division": 2,
-    "level": 14,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -9760,8 +9293,7 @@
   {
     "id": "cpp-068",
     "language": "cpp",
-    "division": 2,
-    "level": 14,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -9777,8 +9309,7 @@
   {
     "id": "cpp-069",
     "language": "cpp",
-    "division": 2,
-    "level": 14,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -9799,8 +9330,7 @@
   {
     "id": "cpp-070",
     "language": "cpp",
-    "division": 2,
-    "level": 14,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -9821,8 +9351,7 @@
   {
     "id": "cpp-071",
     "language": "cpp",
-    "division": 2,
-    "level": 15,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -9843,8 +9372,7 @@
   {
     "id": "cpp-072",
     "language": "cpp",
-    "division": 2,
-    "level": 15,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -9860,8 +9388,7 @@
   {
     "id": "cpp-073",
     "language": "cpp",
-    "division": 2,
-    "level": 15,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -9882,8 +9409,7 @@
   {
     "id": "cpp-074",
     "language": "cpp",
-    "division": 2,
-    "level": 15,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -9904,8 +9430,7 @@
   {
     "id": "cpp-075",
     "language": "cpp",
-    "division": 2,
-    "level": 15,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -9926,8 +9451,7 @@
   {
     "id": "cpp-076",
     "language": "cpp",
-    "division": 2,
-    "level": 16,
+    "level": 2,
     "title": "Transform an array",
     "tags": [
       "array",
@@ -9943,8 +9467,7 @@
   {
     "id": "cpp-077",
     "language": "cpp",
-    "division": 2,
-    "level": 16,
+    "level": 2,
     "title": "Frequency table",
     "tags": [
       "hash",
@@ -9965,8 +9488,7 @@
   {
     "id": "cpp-078",
     "language": "cpp",
-    "division": 2,
-    "level": 16,
+    "level": 2,
     "title": "Stack operations",
     "tags": [
       "stack",
@@ -9987,8 +9509,7 @@
   {
     "id": "cpp-079",
     "language": "cpp",
-    "division": 2,
-    "level": 16,
+    "level": 2,
     "title": "Queue processing",
     "tags": [
       "queue",
@@ -10009,8 +9530,7 @@
   {
     "id": "cpp-080",
     "language": "cpp",
-    "division": 2,
-    "level": 16,
+    "level": 2,
     "title": "Recursive factorial",
     "tags": [
       "recursion",
@@ -10026,8 +9546,7 @@
   {
     "id": "cpp-081",
     "language": "cpp",
-    "division": 3,
-    "level": 17,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -10048,8 +9567,7 @@
   {
     "id": "cpp-082",
     "language": "cpp",
-    "division": 3,
-    "level": 17,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -10070,8 +9588,7 @@
   {
     "id": "cpp-083",
     "language": "cpp",
-    "division": 3,
-    "level": 17,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -10092,8 +9609,7 @@
   {
     "id": "cpp-084",
     "language": "cpp",
-    "division": 3,
-    "level": 17,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -10109,8 +9625,7 @@
   {
     "id": "cpp-085",
     "language": "cpp",
-    "division": 3,
-    "level": 17,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -10131,8 +9646,7 @@
   {
     "id": "cpp-086",
     "language": "cpp",
-    "division": 3,
-    "level": 18,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -10153,8 +9667,7 @@
   {
     "id": "cpp-087",
     "language": "cpp",
-    "division": 3,
-    "level": 18,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -10175,8 +9688,7 @@
   {
     "id": "cpp-088",
     "language": "cpp",
-    "division": 3,
-    "level": 18,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -10192,8 +9704,7 @@
   {
     "id": "cpp-089",
     "language": "cpp",
-    "division": 3,
-    "level": 18,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -10214,8 +9725,7 @@
   {
     "id": "cpp-090",
     "language": "cpp",
-    "division": 3,
-    "level": 18,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -10236,8 +9746,7 @@
   {
     "id": "cpp-091",
     "language": "cpp",
-    "division": 3,
-    "level": 19,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -10258,8 +9767,7 @@
   {
     "id": "cpp-092",
     "language": "cpp",
-    "division": 3,
-    "level": 19,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -10275,8 +9783,7 @@
   {
     "id": "cpp-093",
     "language": "cpp",
-    "division": 3,
-    "level": 19,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -10297,8 +9804,7 @@
   {
     "id": "cpp-094",
     "language": "cpp",
-    "division": 3,
-    "level": 19,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -10319,8 +9825,7 @@
   {
     "id": "cpp-095",
     "language": "cpp",
-    "division": 3,
-    "level": 19,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -10341,8 +9846,7 @@
   {
     "id": "cpp-096",
     "language": "cpp",
-    "division": 3,
-    "level": 20,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -10358,8 +9862,7 @@
   {
     "id": "cpp-097",
     "language": "cpp",
-    "division": 3,
-    "level": 20,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -10380,8 +9883,7 @@
   {
     "id": "cpp-098",
     "language": "cpp",
-    "division": 3,
-    "level": 20,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -10402,8 +9904,7 @@
   {
     "id": "cpp-099",
     "language": "cpp",
-    "division": 3,
-    "level": 20,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -10424,8 +9925,7 @@
   {
     "id": "cpp-100",
     "language": "cpp",
-    "division": 3,
-    "level": 20,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -10441,8 +9941,7 @@
   {
     "id": "cpp-101",
     "language": "cpp",
-    "division": 3,
-    "level": 21,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -10463,8 +9962,7 @@
   {
     "id": "cpp-102",
     "language": "cpp",
-    "division": 3,
-    "level": 21,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -10485,8 +9983,7 @@
   {
     "id": "cpp-103",
     "language": "cpp",
-    "division": 3,
-    "level": 21,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -10507,8 +10004,7 @@
   {
     "id": "cpp-104",
     "language": "cpp",
-    "division": 3,
-    "level": 21,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -10524,8 +10020,7 @@
   {
     "id": "cpp-105",
     "language": "cpp",
-    "division": 3,
-    "level": 21,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -10546,8 +10041,7 @@
   {
     "id": "cpp-106",
     "language": "cpp",
-    "division": 3,
-    "level": 22,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -10568,8 +10062,7 @@
   {
     "id": "cpp-107",
     "language": "cpp",
-    "division": 3,
-    "level": 22,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -10590,8 +10083,7 @@
   {
     "id": "cpp-108",
     "language": "cpp",
-    "division": 3,
-    "level": 22,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -10607,8 +10099,7 @@
   {
     "id": "cpp-109",
     "language": "cpp",
-    "division": 3,
-    "level": 22,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -10629,8 +10120,7 @@
   {
     "id": "cpp-110",
     "language": "cpp",
-    "division": 3,
-    "level": 22,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -10651,8 +10141,7 @@
   {
     "id": "cpp-111",
     "language": "cpp",
-    "division": 3,
-    "level": 23,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -10673,8 +10162,7 @@
   {
     "id": "cpp-112",
     "language": "cpp",
-    "division": 3,
-    "level": 23,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -10690,8 +10178,7 @@
   {
     "id": "cpp-113",
     "language": "cpp",
-    "division": 3,
-    "level": 23,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -10712,8 +10199,7 @@
   {
     "id": "cpp-114",
     "language": "cpp",
-    "division": 3,
-    "level": 23,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -10734,8 +10220,7 @@
   {
     "id": "cpp-115",
     "language": "cpp",
-    "division": 3,
-    "level": 23,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -10756,8 +10241,7 @@
   {
     "id": "cpp-116",
     "language": "cpp",
-    "division": 3,
-    "level": 24,
+    "level": 3,
     "title": "Linear search",
     "tags": [
       "searching",
@@ -10773,8 +10257,7 @@
   {
     "id": "cpp-117",
     "language": "cpp",
-    "division": 3,
-    "level": 24,
+    "level": 3,
     "title": "Binary search",
     "tags": [
       "searching",
@@ -10795,8 +10278,7 @@
   {
     "id": "cpp-118",
     "language": "cpp",
-    "division": 3,
-    "level": 24,
+    "level": 3,
     "title": "One bubble-sort pass",
     "tags": [
       "sorting",
@@ -10817,8 +10299,7 @@
   {
     "id": "cpp-119",
     "language": "cpp",
-    "division": 3,
-    "level": 24,
+    "level": 3,
     "title": "Selection sort",
     "tags": [
       "sorting",
@@ -10839,8 +10320,7 @@
   {
     "id": "cpp-120",
     "language": "cpp",
-    "division": 3,
-    "level": 24,
+    "level": 3,
     "title": "Follow linked nodes",
     "tags": [
       "linked-list",
@@ -10856,8 +10336,7 @@
   {
     "id": "cpp-121",
     "language": "cpp",
-    "division": 4,
-    "level": 25,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -10878,8 +10357,7 @@
   {
     "id": "cpp-122",
     "language": "cpp",
-    "division": 4,
-    "level": 25,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -10901,8 +10379,7 @@
   {
     "id": "cpp-123",
     "language": "cpp",
-    "division": 4,
-    "level": 25,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -10924,8 +10401,7 @@
   {
     "id": "cpp-124",
     "language": "cpp",
-    "division": 4,
-    "level": 25,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -10942,8 +10418,7 @@
   {
     "id": "cpp-125",
     "language": "cpp",
-    "division": 4,
-    "level": 25,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -10964,8 +10439,7 @@
   {
     "id": "cpp-126",
     "language": "cpp",
-    "division": 4,
-    "level": 26,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -10986,8 +10460,7 @@
   {
     "id": "cpp-127",
     "language": "cpp",
-    "division": 4,
-    "level": 26,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -11009,8 +10482,7 @@
   {
     "id": "cpp-128",
     "language": "cpp",
-    "division": 4,
-    "level": 26,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -11027,8 +10499,7 @@
   {
     "id": "cpp-129",
     "language": "cpp",
-    "division": 4,
-    "level": 26,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -11050,8 +10521,7 @@
   {
     "id": "cpp-130",
     "language": "cpp",
-    "division": 4,
-    "level": 26,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -11072,8 +10542,7 @@
   {
     "id": "cpp-131",
     "language": "cpp",
-    "division": 4,
-    "level": 27,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -11094,8 +10563,7 @@
   {
     "id": "cpp-132",
     "language": "cpp",
-    "division": 4,
-    "level": 27,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -11112,8 +10580,7 @@
   {
     "id": "cpp-133",
     "language": "cpp",
-    "division": 4,
-    "level": 27,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -11135,8 +10602,7 @@
   {
     "id": "cpp-134",
     "language": "cpp",
-    "division": 4,
-    "level": 27,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -11158,8 +10624,7 @@
   {
     "id": "cpp-135",
     "language": "cpp",
-    "division": 4,
-    "level": 27,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -11180,8 +10645,7 @@
   {
     "id": "cpp-136",
     "language": "cpp",
-    "division": 4,
-    "level": 28,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -11197,8 +10661,7 @@
   {
     "id": "cpp-137",
     "language": "cpp",
-    "division": 4,
-    "level": 28,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -11220,8 +10683,7 @@
   {
     "id": "cpp-138",
     "language": "cpp",
-    "division": 4,
-    "level": 28,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -11243,8 +10705,7 @@
   {
     "id": "cpp-139",
     "language": "cpp",
-    "division": 4,
-    "level": 28,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -11266,8 +10727,7 @@
   {
     "id": "cpp-140",
     "language": "cpp",
-    "division": 4,
-    "level": 28,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -11283,8 +10743,7 @@
   {
     "id": "cpp-141",
     "language": "cpp",
-    "division": 4,
-    "level": 29,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -11305,8 +10764,7 @@
   {
     "id": "cpp-142",
     "language": "cpp",
-    "division": 4,
-    "level": 29,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -11328,8 +10786,7 @@
   {
     "id": "cpp-143",
     "language": "cpp",
-    "division": 4,
-    "level": 29,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -11351,8 +10808,7 @@
   {
     "id": "cpp-144",
     "language": "cpp",
-    "division": 4,
-    "level": 29,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -11369,8 +10825,7 @@
   {
     "id": "cpp-145",
     "language": "cpp",
-    "division": 4,
-    "level": 29,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -11391,8 +10846,7 @@
   {
     "id": "cpp-146",
     "language": "cpp",
-    "division": 4,
-    "level": 30,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -11413,8 +10867,7 @@
   {
     "id": "cpp-147",
     "language": "cpp",
-    "division": 4,
-    "level": 30,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -11436,8 +10889,7 @@
   {
     "id": "cpp-148",
     "language": "cpp",
-    "division": 4,
-    "level": 30,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -11454,8 +10906,7 @@
   {
     "id": "cpp-149",
     "language": "cpp",
-    "division": 4,
-    "level": 30,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -11477,8 +10928,7 @@
   {
     "id": "cpp-150",
     "language": "cpp",
-    "division": 4,
-    "level": 30,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -11499,8 +10949,7 @@
   {
     "id": "cpp-151",
     "language": "cpp",
-    "division": 4,
-    "level": 31,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -11521,8 +10970,7 @@
   {
     "id": "cpp-152",
     "language": "cpp",
-    "division": 4,
-    "level": 31,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -11539,8 +10987,7 @@
   {
     "id": "cpp-153",
     "language": "cpp",
-    "division": 4,
-    "level": 31,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -11562,8 +11009,7 @@
   {
     "id": "cpp-154",
     "language": "cpp",
-    "division": 4,
-    "level": 31,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -11585,8 +11031,7 @@
   {
     "id": "cpp-155",
     "language": "cpp",
-    "division": 4,
-    "level": 31,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -11607,8 +11052,7 @@
   {
     "id": "cpp-156",
     "language": "cpp",
-    "division": 4,
-    "level": 32,
+    "level": 4,
     "title": "In-order tree traversal",
     "tags": [
       "tree",
@@ -11624,8 +11068,7 @@
   {
     "id": "cpp-157",
     "language": "cpp",
-    "division": 4,
-    "level": 32,
+    "level": 4,
     "title": "Breadth-first search",
     "tags": [
       "graph",
@@ -11647,8 +11090,7 @@
   {
     "id": "cpp-158",
     "language": "cpp",
-    "division": 4,
-    "level": 32,
+    "level": 4,
     "title": "Depth-first search",
     "tags": [
       "graph",
@@ -11670,8 +11112,7 @@
   {
     "id": "cpp-159",
     "language": "cpp",
-    "division": 4,
-    "level": 32,
+    "level": 4,
     "title": "Merge sorted arrays",
     "tags": [
       "sorting",
@@ -11693,8 +11134,7 @@
   {
     "id": "cpp-160",
     "language": "cpp",
-    "division": 4,
-    "level": 32,
+    "level": 4,
     "title": "Maximum sliding window",
     "tags": [
       "array",
@@ -11710,8 +11150,7 @@
   {
     "id": "cpp-161",
     "language": "cpp",
-    "division": 5,
-    "level": 33,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -11732,8 +11171,7 @@
   {
     "id": "cpp-162",
     "language": "cpp",
-    "division": 5,
-    "level": 33,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -11754,8 +11192,7 @@
   {
     "id": "cpp-163",
     "language": "cpp",
-    "division": 5,
-    "level": 33,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -11776,8 +11213,7 @@
   {
     "id": "cpp-164",
     "language": "cpp",
-    "division": 5,
-    "level": 33,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -11794,8 +11230,7 @@
   {
     "id": "cpp-165",
     "language": "cpp",
-    "division": 5,
-    "level": 33,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",
@@ -11816,8 +11251,7 @@
   {
     "id": "cpp-166",
     "language": "cpp",
-    "division": 5,
-    "level": 34,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -11838,8 +11272,7 @@
   {
     "id": "cpp-167",
     "language": "cpp",
-    "division": 5,
-    "level": 34,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -11860,8 +11293,7 @@
   {
     "id": "cpp-168",
     "language": "cpp",
-    "division": 5,
-    "level": 34,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -11877,8 +11309,7 @@
   {
     "id": "cpp-169",
     "language": "cpp",
-    "division": 5,
-    "level": 34,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -11900,8 +11331,7 @@
   {
     "id": "cpp-170",
     "language": "cpp",
-    "division": 5,
-    "level": 34,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",
@@ -11922,8 +11352,7 @@
   {
     "id": "cpp-171",
     "language": "cpp",
-    "division": 5,
-    "level": 35,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -11944,8 +11373,7 @@
   {
     "id": "cpp-172",
     "language": "cpp",
-    "division": 5,
-    "level": 35,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -11961,8 +11389,7 @@
   {
     "id": "cpp-173",
     "language": "cpp",
-    "division": 5,
-    "level": 35,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -11983,8 +11410,7 @@
   {
     "id": "cpp-174",
     "language": "cpp",
-    "division": 5,
-    "level": 35,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -12006,8 +11432,7 @@
   {
     "id": "cpp-175",
     "language": "cpp",
-    "division": 5,
-    "level": 35,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",
@@ -12028,8 +11453,7 @@
   {
     "id": "cpp-176",
     "language": "cpp",
-    "division": 5,
-    "level": 36,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -12045,8 +11469,7 @@
   {
     "id": "cpp-177",
     "language": "cpp",
-    "division": 5,
-    "level": 36,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -12067,8 +11490,7 @@
   {
     "id": "cpp-178",
     "language": "cpp",
-    "division": 5,
-    "level": 36,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -12089,8 +11511,7 @@
   {
     "id": "cpp-179",
     "language": "cpp",
-    "division": 5,
-    "level": 36,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -12112,8 +11533,7 @@
   {
     "id": "cpp-180",
     "language": "cpp",
-    "division": 5,
-    "level": 36,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",
@@ -12129,8 +11549,7 @@
   {
     "id": "cpp-181",
     "language": "cpp",
-    "division": 5,
-    "level": 37,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -12151,8 +11570,7 @@
   {
     "id": "cpp-182",
     "language": "cpp",
-    "division": 5,
-    "level": 37,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -12173,8 +11591,7 @@
   {
     "id": "cpp-183",
     "language": "cpp",
-    "division": 5,
-    "level": 37,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -12195,8 +11612,7 @@
   {
     "id": "cpp-184",
     "language": "cpp",
-    "division": 5,
-    "level": 37,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -12213,8 +11629,7 @@
   {
     "id": "cpp-185",
     "language": "cpp",
-    "division": 5,
-    "level": 37,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",
@@ -12235,8 +11650,7 @@
   {
     "id": "cpp-186",
     "language": "cpp",
-    "division": 5,
-    "level": 38,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -12257,8 +11671,7 @@
   {
     "id": "cpp-187",
     "language": "cpp",
-    "division": 5,
-    "level": 38,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -12279,8 +11692,7 @@
   {
     "id": "cpp-188",
     "language": "cpp",
-    "division": 5,
-    "level": 38,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -12296,8 +11708,7 @@
   {
     "id": "cpp-189",
     "language": "cpp",
-    "division": 5,
-    "level": 38,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -12319,8 +11730,7 @@
   {
     "id": "cpp-190",
     "language": "cpp",
-    "division": 5,
-    "level": 38,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",
@@ -12341,8 +11751,7 @@
   {
     "id": "cpp-191",
     "language": "cpp",
-    "division": 5,
-    "level": 39,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -12363,8 +11772,7 @@
   {
     "id": "cpp-192",
     "language": "cpp",
-    "division": 5,
-    "level": 39,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -12380,8 +11788,7 @@
   {
     "id": "cpp-193",
     "language": "cpp",
-    "division": 5,
-    "level": 39,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -12402,8 +11809,7 @@
   {
     "id": "cpp-194",
     "language": "cpp",
-    "division": 5,
-    "level": 39,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -12425,8 +11831,7 @@
   {
     "id": "cpp-195",
     "language": "cpp",
-    "division": 5,
-    "level": 39,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",
@@ -12447,8 +11852,7 @@
   {
     "id": "cpp-196",
     "language": "cpp",
-    "division": 5,
-    "level": 40,
+    "level": 5,
     "title": "Dynamic Fibonacci",
     "tags": [
       "dynamic-programming",
@@ -12464,8 +11868,7 @@
   {
     "id": "cpp-197",
     "language": "cpp",
-    "division": 5,
-    "level": 40,
+    "level": 5,
     "title": "Fewest coins",
     "tags": [
       "dynamic-programming",
@@ -12486,8 +11889,7 @@
   {
     "id": "cpp-198",
     "language": "cpp",
-    "division": 5,
-    "level": 40,
+    "level": 5,
     "title": "Union and find",
     "tags": [
       "disjoint-set",
@@ -12508,8 +11910,7 @@
   {
     "id": "cpp-199",
     "language": "cpp",
-    "division": 5,
-    "level": 40,
+    "level": 5,
     "title": "Build a min heap",
     "tags": [
       "heap",
@@ -12531,8 +11932,7 @@
   {
     "id": "cpp-200",
     "language": "cpp",
-    "division": 5,
-    "level": 40,
+    "level": 5,
     "title": "Longest increasing subsequence",
     "tags": [
       "dynamic-programming",

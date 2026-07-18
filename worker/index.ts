@@ -677,7 +677,6 @@ function playerState(player: Player, room: Room) {
     bestStreak: player.bestStreak,
     skipped: player.skipped,
     problemIndex: player.problemIndex,
-    level: problem?.level ?? 40,
     connected: player.connected,
   };
 }
