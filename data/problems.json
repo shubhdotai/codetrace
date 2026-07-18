@@ -1,0 +1,1677 @@
+[
+  {
+    "id": "py-001",
+    "division": 1,
+    "topic": "Expressions",
+    "title": "Order of operations",
+    "code": "def solve():\n    value = 3 + 4 * 2\n    print(value)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "14",
+      "10",
+      "Error",
+      "11"
+    ],
+    "answer": "11",
+    "explanation": "Multiplication happens before addition."
+  },
+  {
+    "id": "py-002",
+    "division": 1,
+    "topic": "Numbers",
+    "title": "Two kinds of division",
+    "code": "def solve():\n    print(7 // 2, 7 / 2)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "3 3",
+      "4 3.5",
+      "3 3.5",
+      "3.5 3"
+    ],
+    "answer": "3 3.5",
+    "explanation": "// floors the result; / always returns a float."
+  },
+  {
+    "id": "py-003",
+    "division": 1,
+    "topic": "Strings",
+    "title": "Slice the word",
+    "code": "def solve():\n    word = \"python\"\n    print(word[1:4])\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "tho",
+      "yth",
+      "pyt",
+      "ytho"
+    ],
+    "answer": "yth",
+    "explanation": "A slice includes index 1 and stops before index 4."
+  },
+  {
+    "id": "py-004",
+    "division": 1,
+    "topic": "Strings",
+    "title": "Negative index",
+    "code": "def solve():\n    word = \"python\"\n    print(word[-1])\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "n",
+    "explanation": "Index -1 selects the final character."
+  },
+  {
+    "id": "py-005",
+    "division": 1,
+    "topic": "Booleans",
+    "title": "Boolean precedence",
+    "code": "def solve():\n    result = True or False and False\n    print(result)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "False",
+      "None",
+      "Error",
+      "True"
+    ],
+    "answer": "True",
+    "explanation": "and is evaluated before or, so True wins the final or."
+  },
+  {
+    "id": "py-006",
+    "division": 1,
+    "topic": "Comparisons",
+    "title": "Chained comparison",
+    "code": "def solve():\n    x = 5\n    print(1 < x < 10)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "1",
+      "Error",
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "Python evaluates this as 1 < x and x < 10."
+  },
+  {
+    "id": "py-007",
+    "division": 1,
+    "topic": "Numbers",
+    "title": "Floor and remainder",
+    "code": "def solve():\n    print(-7 // 3, -7 % 3)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "-3 -1",
+      "-3 2",
+      "-2 -1",
+      "-2 2"
+    ],
+    "answer": "-3 2",
+    "explanation": "Floor division rounds down; the remainder keeps the divisor's sign."
+  },
+  {
+    "id": "py-008",
+    "division": 1,
+    "topic": "Strings",
+    "title": "Repeat, then slice",
+    "code": "def solve():\n    text = \"ab\" * 3\n    print(text[1:5])\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "baba",
+    "explanation": "The repeated string is ababab; indices 1 through 4 form baba."
+  },
+  {
+    "id": "py-009",
+    "division": 1,
+    "topic": "Control flow",
+    "title": "Choose a branch",
+    "code": "def solve():\n    score = 72\n    if score >= 90:\n        print(\"high\")\n    elif score >= 60:\n        print(\"medium\")\n    else:\n        print(\"low\")\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "high",
+      "low",
+      "Nothing",
+      "medium"
+    ],
+    "answer": "medium",
+    "explanation": "72 misses the first condition and satisfies the elif."
+  },
+  {
+    "id": "py-010",
+    "division": 1,
+    "topic": "Loops",
+    "title": "Sum a range",
+    "code": "def solve():\n    total = 0\n    for number in range(1, 6):\n        total += number\n    print(total)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "21",
+      "6",
+      "15",
+      "10"
+    ],
+    "answer": "15",
+    "explanation": "range(1, 6) produces 1, 2, 3, 4, 5."
+  },
+  {
+    "id": "py-011",
+    "division": 1,
+    "topic": "Loops",
+    "title": "Build a number",
+    "code": "def solve():\n    number = 0\n    for digit in [3, 2, 1]:\n        number = number * 10 + digit\n    print(number)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "3210",
+      "321",
+      "123",
+      "6"
+    ],
+    "answer": "321",
+    "explanation": "Each loop shifts the current number left one decimal place."
+  },
+  {
+    "id": "py-012",
+    "division": 1,
+    "topic": "Strings",
+    "title": "Formatted width",
+    "code": "def solve():\n    name = \"Ada\"\n    points = 6\n    print(f\"{name}:{points:02d}\")\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "Ada:06",
+    "explanation": "02d pads the integer to two digits with a leading zero."
+  },
+  {
+    "id": "py-013",
+    "division": 1,
+    "topic": "Assignment",
+    "title": "Swap values",
+    "code": "def solve():\n    left, right = 2, 5\n    left, right = right, left\n    print(left, right)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "2 5",
+      "5 5",
+      "2 2",
+      "5 2"
+    ],
+    "answer": "5 2",
+    "explanation": "Tuple unpacking evaluates the right side before assigning both names."
+  },
+  {
+    "id": "py-014",
+    "division": 1,
+    "topic": "Types",
+    "title": "Convert before adding",
+    "code": "def solve():\n    value = int(\"12\") + int(3.9)\n    print(value)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "16",
+      "123",
+      "15",
+      "15.9"
+    ],
+    "answer": "15",
+    "explanation": "int(3.9) truncates to 3, then 12 + 3 is 15."
+  },
+  {
+    "id": "py-015",
+    "division": 1,
+    "topic": "Strings",
+    "title": "Count a piece",
+    "code": "def solve():\n    text = \"banana\"\n    print(text.count(\"an\"))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "4",
+      "2",
+      "1",
+      "3"
+    ],
+    "answer": "2",
+    "explanation": "The non-overlapping substring an appears twice."
+  },
+  {
+    "id": "py-016",
+    "division": 1,
+    "topic": "Membership",
+    "title": "Inside or not",
+    "code": "def solve():\n    print(\"py\" in \"python\", 4 not in [1, 2, 3])\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "True True",
+    "explanation": "py is a substring, and 4 is absent from the list."
+  },
+  {
+    "id": "py-017",
+    "division": 1,
+    "topic": "Booleans",
+    "title": "Short-circuit values",
+    "code": "def solve():\n    first = \"\" or \"fallback\"\n    second = \"python\" and \"ready\"\n    print(first, second)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      " python",
+      "fallback python",
+      "False True",
+      "fallback ready"
+    ],
+    "answer": "fallback ready",
+    "explanation": "or returns the first truthy value; and returns its last truthy operand."
+  },
+  {
+    "id": "py-018",
+    "division": 1,
+    "topic": "Output",
+    "title": "Custom separator",
+    "code": "def solve():\n    print(\"a\", \"b\", \"c\", sep=\"-\")\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "abc",
+      "a, b, c",
+      "a-b-c",
+      "a b c"
+    ],
+    "answer": "a-b-c",
+    "explanation": "sep replaces the default space between printed arguments."
+  },
+  {
+    "id": "py-019",
+    "division": 1,
+    "topic": "Loops",
+    "title": "Continue past odds",
+    "code": "def solve():\n    result = []\n    for number in range(5):\n        if number % 2:\n            continue\n        result.append(number)\n    print(result)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[0, 1, 2, 3, 4]",
+      "[0, 2, 4]",
+      "[1, 3]",
+      "[2, 4]"
+    ],
+    "answer": "[0, 2, 4]",
+    "explanation": "continue skips odd values, so only the evens are appended."
+  },
+  {
+    "id": "py-020",
+    "division": 1,
+    "topic": "Control flow",
+    "title": "Nested decision",
+    "code": "def solve():\n    x = 8\n    if x > 5:\n        if x % 2 == 0:\n            print(\"A\")\n        else:\n            print(\"B\")\n    else:\n        print(\"C\")\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "A",
+    "explanation": "8 is greater than 5 and even."
+  },
+  {
+    "id": "py-021",
+    "division": 2,
+    "topic": "Lists",
+    "title": "Alias the same list",
+    "code": "def solve():\n    first = [1, 2]\n    second = first\n    second.append(3)\n    print(first)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[1, 2]",
+      "[3]",
+      "Error",
+      "[1, 2, 3]"
+    ],
+    "answer": "[1, 2, 3]",
+    "explanation": "Both names reference the same mutable list."
+  },
+  {
+    "id": "py-022",
+    "division": 2,
+    "topic": "Lists",
+    "title": "Replace a slice",
+    "code": "def solve():\n    values = [1, 2, 3, 4]\n    values[1:3] = [8, 9, 10]\n    print(values)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[8, 9, 10]",
+      "[1, 10, 4]",
+      "[1, 8, 9, 10, 4]",
+      "[1, 8, 9, 4]"
+    ],
+    "answer": "[1, 8, 9, 10, 4]",
+    "explanation": "Slice assignment can replace two items with three items."
+  },
+  {
+    "id": "py-023",
+    "division": 2,
+    "topic": "Lists",
+    "title": "Append versus extend",
+    "code": "def solve():\n    values = [1]\n    values.append([2, 3])\n    values.extend([4, 5])\n    print(values)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[1, 4, 5]",
+      "[1, [2, 3], 4, 5]",
+      "[1, 2, 3, 4, 5]",
+      "[1, [2, 3], [4, 5]]"
+    ],
+    "answer": "[1, [2, 3], 4, 5]",
+    "explanation": "append adds one list object; extend adds each item separately."
+  },
+  {
+    "id": "py-024",
+    "division": 2,
+    "topic": "Dictionaries",
+    "title": "Count with get",
+    "code": "def solve():\n    counts = {}\n    for letter in \"level\":\n        counts[letter] = counts.get(letter, 0) + 1\n    print(counts[\"l\"], counts[\"e\"], counts[\"v\"])\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "2 2 1",
+    "explanation": "l and e each occur twice; v occurs once."
+  },
+  {
+    "id": "py-025",
+    "division": 2,
+    "topic": "Dictionaries",
+    "title": "Update a mapping",
+    "code": "def solve():\n    data = {\"a\": 1, \"b\": 2}\n    data.update({\"b\": 7, \"c\": 3})\n    print(data[\"a\"] + data[\"b\"] + data[\"c\"])\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "6",
+      "13",
+      "10",
+      "11"
+    ],
+    "answer": "11",
+    "explanation": "update replaces b with 7 and adds c with 3."
+  },
+  {
+    "id": "py-026",
+    "division": 2,
+    "topic": "Sets",
+    "title": "Set arithmetic",
+    "code": "def solve():\n    left = {1, 2, 3}\n    right = {3, 4}\n    print(sorted(left ^ right))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[1, 2, 3, 4]",
+      "[1, 2]",
+      "[1, 2, 4]",
+      "[3]"
+    ],
+    "answer": "[1, 2, 4]",
+    "explanation": "Symmetric difference keeps values found in exactly one set."
+  },
+  {
+    "id": "py-027",
+    "division": 2,
+    "topic": "Unpacking",
+    "title": "Catch the middle",
+    "code": "def solve():\n    first, *middle, last = [1, 2, 3, 4, 5]\n    print(first, middle, last)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "1 2 5",
+      "1 [2, 3, 4] 5",
+      "1 [2, 3] 4",
+      "[1] [2, 3, 4] [5]"
+    ],
+    "answer": "1 [2, 3, 4] 5",
+    "explanation": "Starred unpacking collects all middle values into a list."
+  },
+  {
+    "id": "py-028",
+    "division": 2,
+    "topic": "Functions",
+    "title": "A persistent default",
+    "code": "def collect(value, bucket=[]):\n    bucket.append(value)\n    return bucket\n\ndef solve():\n    print(collect(1), collect(2))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "[1, 2] [1, 2]",
+    "explanation": "Both calls reuse one default list, and both print arguments reference it after the second mutation."
+  },
+  {
+    "id": "py-029",
+    "division": 2,
+    "topic": "Scope",
+    "title": "Local shadows global",
+    "code": "def change():\n    value = 9\n    return value\n\ndef solve():\n    value = 4\n    change()\n    print(value)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "9",
+      "None",
+      "Error",
+      "4"
+    ],
+    "answer": "4",
+    "explanation": "change creates its own local value and does not alter solve's local name."
+  },
+  {
+    "id": "py-030",
+    "division": 2,
+    "topic": "Functions",
+    "title": "Gather positional arguments",
+    "code": "def total(*numbers):\n    return sum(numbers) + len(numbers)\n\ndef solve():\n    print(total(2, 4, 6))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "9",
+      "18",
+      "15",
+      "12"
+    ],
+    "answer": "15",
+    "explanation": "The numbers sum to 12, and there are 3 arguments."
+  },
+  {
+    "id": "py-031",
+    "division": 2,
+    "topic": "Functions",
+    "title": "Gather keyword arguments",
+    "code": "def describe(**details):\n    return \"-\".join(str(details[key]) for key in sorted(details))\n\ndef solve():\n    print(describe(z=3, a=1, m=2))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "3-2-1",
+      "1-2-3",
+      "3-1-2",
+      "a-m-z"
+    ],
+    "answer": "1-2-3",
+    "explanation": "The keys sort as a, m, z, then their values are joined."
+  },
+  {
+    "id": "py-032",
+    "division": 2,
+    "topic": "Sorting",
+    "title": "Sort by a key",
+    "code": "def solve():\n    words = [\"pear\", \"fig\", \"apple\", \"kiwi\"]\n    words.sort(key=lambda word: (len(word), word))\n    print(words)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "['fig', 'kiwi', 'pear', 'apple']",
+    "explanation": "Words sort by length first, then alphabetically for ties."
+  },
+  {
+    "id": "py-033",
+    "division": 2,
+    "topic": "Iteration",
+    "title": "Enumerate positions",
+    "code": "def solve():\n    result = []\n    for index, letter in enumerate(\"code\", start=1):\n        if index % 2 == 0:\n            result.append(letter)\n    print(\"\".join(result))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "cd",
+      "od",
+      "ce",
+      "oe"
+    ],
+    "answer": "oe",
+    "explanation": "Even one-based positions are o at 2 and e at 4."
+  },
+  {
+    "id": "py-034",
+    "division": 2,
+    "topic": "Iteration",
+    "title": "Zip two lists",
+    "code": "def solve():\n    left = [1, 2, 3]\n    right = [10, 20]\n    print([a + b for a, b in zip(left, right)])\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[10, 40]",
+      "[1, 2]",
+      "[11, 22]",
+      "[11, 22, 3]"
+    ],
+    "answer": "[11, 22]",
+    "explanation": "zip stops when the shorter input is exhausted."
+  },
+  {
+    "id": "py-035",
+    "division": 2,
+    "topic": "Comprehensions",
+    "title": "Filter and square",
+    "code": "def solve():\n    values = [1, 2, 3, 4, 5]\n    result = [value * value for value in values if value % 2]\n    print(result)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[1, 3, 5]",
+      "[1, 9, 25]",
+      "[4, 16]",
+      "[1, 4, 9, 16, 25]"
+    ],
+    "answer": "[1, 9, 25]",
+    "explanation": "Only odd values pass the filter, and each is squared."
+  },
+  {
+    "id": "py-036",
+    "division": 2,
+    "topic": "Comprehensions",
+    "title": "Invert a mapping",
+    "code": "def solve():\n    data = {\"a\": 1, \"b\": 2, \"c\": 1}\n    result = {value: key for key, value in data.items()}\n    print(result[1], result[2])\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "c b",
+    "explanation": "The later c entry overwrites the earlier key stored for value 1."
+  },
+  {
+    "id": "py-037",
+    "division": 2,
+    "topic": "Lists",
+    "title": "A shallow outer copy",
+    "code": "def solve():\n    grid = [[0], [1]]\n    copy = grid[:]\n    copy[0].append(9)\n    print(grid)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[[0], [1]]",
+      "[[0], [1, 9]]",
+      "[[9], [1]]",
+      "[[0, 9], [1]]"
+    ],
+    "answer": "[[0, 9], [1]]",
+    "explanation": "The outer list is copied, but both lists still share the inner lists."
+  },
+  {
+    "id": "py-038",
+    "division": 2,
+    "topic": "Recursion",
+    "title": "Small factorial",
+    "code": "def factorial(number):\n    if number <= 1:\n        return 1\n    return number * factorial(number - 1)\n\ndef solve():\n    print(factorial(5))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "60",
+      "24",
+      "120",
+      "25"
+    ],
+    "answer": "120",
+    "explanation": "The recursive product is 5 × 4 × 3 × 2 × 1."
+  },
+  {
+    "id": "py-039",
+    "division": 2,
+    "topic": "Exceptions",
+    "title": "Finally changes return",
+    "code": "def choose():\n    try:\n        return \"try\"\n    finally:\n        return \"finally\"\n\ndef solve():\n    print(choose())\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "Error",
+      "finally",
+      "try",
+      "try finally"
+    ],
+    "answer": "finally",
+    "explanation": "A return in finally replaces the pending return from try."
+  },
+  {
+    "id": "py-040",
+    "division": 2,
+    "topic": "Booleans",
+    "title": "All and any",
+    "code": "def solve():\n    values = [0, 2, 4]\n    print(all(values), any(values))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "False True",
+    "explanation": "0 is falsy so all fails, while the nonzero items make any true."
+  },
+  {
+    "id": "py-041",
+    "division": 3,
+    "topic": "Slicing",
+    "title": "Reverse in steps",
+    "code": "def solve():\n    values = [0, 1, 2, 3, 4, 5, 6]\n    print(values[5:0:-2])\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[5, 3]",
+      "[6, 4, 2]",
+      "[5, 3, 1, 0]",
+      "[5, 3, 1]"
+    ],
+    "answer": "[5, 3, 1]",
+    "explanation": "The slice walks backward from index 5 and stops before index 0."
+  },
+  {
+    "id": "py-042",
+    "division": 3,
+    "topic": "Comprehensions",
+    "title": "Transpose a matrix",
+    "code": "def solve():\n    matrix = [[1, 2, 3], [4, 5, 6]]\n    result = [[row[column] for row in matrix] for column in range(3)]\n    print(result)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[[1, 3, 5], [2, 4, 6]]",
+      "[[4, 1], [5, 2], [6, 3]]",
+      "[[1, 4], [2, 5], [3, 6]]",
+      "[[1, 2, 3], [4, 5, 6]]"
+    ],
+    "answer": "[[1, 4], [2, 5], [3, 6]]",
+    "explanation": "Each new row takes one column from the original matrix."
+  },
+  {
+    "id": "py-043",
+    "division": 3,
+    "topic": "Generators",
+    "title": "Consume one value",
+    "code": "def numbers():\n    for value in range(4):\n        yield value * 2\n\ndef solve():\n    stream = numbers()\n    first = next(stream)\n    print(first, list(stream))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "0 [1, 2, 3]",
+      "0 [2, 4, 6]",
+      "0 [0, 2, 4, 6]",
+      "2 [4, 6]"
+    ],
+    "answer": "0 [2, 4, 6]",
+    "explanation": "next consumes the first yielded value, so list receives only the remainder."
+  },
+  {
+    "id": "py-044",
+    "division": 3,
+    "topic": "Functional",
+    "title": "Map then filter",
+    "code": "def solve():\n    values = [1, 2, 3, 4]\n    doubled = map(lambda value: value * 2, values)\n    result = list(filter(lambda value: value > 4, doubled))\n    print(result)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "[6, 8]",
+    "explanation": "The mapped values are 2, 4, 6, 8; only 6 and 8 exceed 4."
+  },
+  {
+    "id": "py-045",
+    "division": 3,
+    "topic": "Sorting",
+    "title": "Stable sorting",
+    "code": "def solve():\n    items = [(\"a\", 2), (\"b\", 1), (\"c\", 2), (\"d\", 1)]\n    items.sort(key=lambda item: item[1])\n    print(\"\".join(item[0] for item in items))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "dbca",
+      "abcd",
+      "badc",
+      "bdac"
+    ],
+    "answer": "bdac",
+    "explanation": "Equal keys preserve their original order: b before d, then a before c."
+  },
+  {
+    "id": "py-046",
+    "division": 3,
+    "topic": "Dictionaries",
+    "title": "Group by parity",
+    "code": "def solve():\n    groups = {0: [], 1: []}\n    for value in [3, 1, 4, 2, 5]:\n        groups[value % 2].append(value)\n    print(groups[0], groups[1])\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[2, 4] [1, 3, 5]",
+      "[4, 2] [1, 3, 5]",
+      "[4, 2] [3, 1, 5]",
+      "[3, 1, 5] [4, 2]"
+    ],
+    "answer": "[4, 2] [3, 1, 5]",
+    "explanation": "Remainder 0 groups evens; remainder 1 groups odds in input order."
+  },
+  {
+    "id": "py-047",
+    "division": 3,
+    "topic": "Recursion",
+    "title": "Fibonacci branch",
+    "code": "def fib(number):\n    if number < 2:\n        return number\n    return fib(number - 1) + fib(number - 2)\n\ndef solve():\n    print(fib(6))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "6",
+      "8",
+      "5",
+      "13"
+    ],
+    "answer": "8",
+    "explanation": "The sequence 0, 1, 1, 2, 3, 5, 8 gives fib(6) = 8."
+  },
+  {
+    "id": "py-048",
+    "division": 3,
+    "topic": "Search",
+    "title": "Binary search index",
+    "code": "def find(values, target):\n    low, high = 0, len(values) - 1\n    while low <= high:\n        middle = (low + high) // 2\n        if values[middle] == target:\n            return middle\n        if values[middle] < target:\n            low = middle + 1\n        else:\n            high = middle - 1\n    return -1\n\ndef solve():\n    print(find([2, 4, 7, 9, 12, 15], 9))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "3",
+    "explanation": "9 is found at zero-based index 3."
+  },
+  {
+    "id": "py-049",
+    "division": 3,
+    "topic": "Two pointers",
+    "title": "Pair from both ends",
+    "code": "def pair_sum(values, target):\n    left, right = 0, len(values) - 1\n    while left < right:\n        total = values[left] + values[right]\n        if total == target:\n            return values[left], values[right]\n        if total < target:\n            left += 1\n        else:\n            right -= 1\n\ndef solve():\n    print(pair_sum([1, 3, 4, 6, 8, 10], 14))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "(6, 8)",
+      "(3, 10)",
+      "None",
+      "(4, 10)"
+    ],
+    "answer": "(4, 10)",
+    "explanation": "The pointers first reach 4 and 10; the function returns immediately."
+  },
+  {
+    "id": "py-050",
+    "division": 3,
+    "topic": "Prefix sums",
+    "title": "Range total",
+    "code": "def range_sum(values, left, right):\n    prefix = [0]\n    for value in values:\n        prefix.append(prefix[-1] + value)\n    return prefix[right + 1] - prefix[left]\n\ndef solve():\n    print(range_sum([2, 5, 1, 4, 3], 1, 3))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "7",
+      "8",
+      "10",
+      "12"
+    ],
+    "answer": "10",
+    "explanation": "Indices 1 through 3 contain 5 + 1 + 4."
+  },
+  {
+    "id": "py-051",
+    "division": 3,
+    "topic": "Stacks",
+    "title": "Balanced brackets",
+    "code": "def balanced(text):\n    stack = []\n    pairs = {\")\": \"(\", \"]\": \"[\"}\n    for char in text:\n        if char in \"([\":\n            stack.append(char)\n        elif not stack or stack.pop() != pairs[char]:\n            return False\n    return not stack\n\ndef solve():\n    print(balanced(\"([()])\"), balanced(\"([)]\"))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "False True",
+      "True False",
+      "True True",
+      "False False"
+    ],
+    "answer": "True False",
+    "explanation": "The first nesting closes in reverse order; the second does not."
+  },
+  {
+    "id": "py-052",
+    "division": 3,
+    "topic": "Queues",
+    "title": "Process a queue",
+    "code": "def solve():\n    queue = [2, 4, 6]\n    result = []\n    while queue:\n        value = queue.pop(0)\n        result.append(value)\n        if value < 4:\n            queue.append(value + 1)\n    print(result)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "[2, 4, 6, 3, 4]",
+    "explanation": "2 adds 3, then 3 later adds 4; values 4 or greater add nothing."
+  },
+  {
+    "id": "py-053",
+    "division": 3,
+    "topic": "Arrays",
+    "title": "Rotate right",
+    "code": "def rotate(values, steps):\n    steps %= len(values)\n    return values[-steps:] + values[:-steps]\n\ndef solve():\n    print(rotate([1, 2, 3, 4, 5], 7))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[3, 4, 5, 1, 2]",
+      "[2, 3, 4, 5, 1]",
+      "[5, 1, 2, 3, 4]",
+      "[4, 5, 1, 2, 3]"
+    ],
+    "answer": "[4, 5, 1, 2, 3]",
+    "explanation": "Seven steps is equivalent to two steps for a five-item list."
+  },
+  {
+    "id": "py-054",
+    "division": 3,
+    "topic": "Merging",
+    "title": "Merge sorted lists",
+    "code": "def merge(left, right):\n    result = []\n    while left and right:\n        source = left if left[0] < right[0] else right\n        result.append(source.pop(0))\n    return result + left + right\n\ndef solve():\n    print(merge([1, 4, 7], [2, 3, 8]))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[2, 3, 8, 1, 4, 7]",
+      "[1, 2, 4, 3, 7, 8]",
+      "[1, 2, 3, 4, 7, 8]",
+      "[1, 4, 7, 2, 3, 8]"
+    ],
+    "answer": "[1, 2, 3, 4, 7, 8]",
+    "explanation": "The smaller front item is repeatedly removed into the result."
+  },
+  {
+    "id": "py-055",
+    "division": 3,
+    "topic": "Math",
+    "title": "Euclid's algorithm",
+    "code": "def gcd(left, right):\n    while right:\n        left, right = right, left % right\n    return left\n\ndef solve():\n    print(gcd(84, 30))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "14",
+      "6",
+      "3",
+      "12"
+    ],
+    "answer": "6",
+    "explanation": "Repeated remainders reduce the pair to 6 and 0."
+  },
+  {
+    "id": "py-056",
+    "division": 3,
+    "topic": "Strings",
+    "title": "Anagram check",
+    "code": "def signature(word):\n    counts = {}\n    for char in word:\n        counts[char] = counts.get(char, 0) + 1\n    return counts\n\ndef solve():\n    print(signature(\"silent\") == signature(\"listen\"))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "True",
+    "explanation": "Both words contain exactly the same character counts."
+  },
+  {
+    "id": "py-057",
+    "division": 3,
+    "topic": "Strings",
+    "title": "Expand a palindrome",
+    "code": "def expand(text, left, right):\n    while left >= 0 and right < len(text) and text[left] == text[right]:\n        left -= 1\n        right += 1\n    return text[left + 1:right]\n\ndef solve():\n    print(expand(\"racecar!\", 3, 3))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "aceca",
+      "racecar!",
+      "cec",
+      "racecar"
+    ],
+    "answer": "racecar",
+    "explanation": "Expanding around the middle c matches outward until ! breaks the match."
+  },
+  {
+    "id": "py-058",
+    "division": 3,
+    "topic": "Matrices",
+    "title": "Walk a spiral edge",
+    "code": "def solve():\n    matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\n    result = matrix[0] + [row[-1] for row in matrix[1:]]\n    result += matrix[-1][-2::-1]\n    result += [row[0] for row in matrix[-2:0:-1]]\n    print(result)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[1, 4, 7, 8, 9, 6, 3, 2]",
+      "[1, 2, 3, 4, 6, 7, 8, 9]",
+      "[1, 2, 3, 6, 9, 8, 7, 4]",
+      "[1, 2, 3, 6, 9, 8, 7, 4, 5]"
+    ],
+    "answer": "[1, 2, 3, 6, 9, 8, 7, 4]",
+    "explanation": "The code collects the top, right, bottom reversed, and left reversed edges."
+  },
+  {
+    "id": "py-059",
+    "division": 3,
+    "topic": "Partitioning",
+    "title": "One quicksort partition",
+    "code": "def partition(values):\n    pivot = values[-1]\n    smaller = [value for value in values[:-1] if value <= pivot]\n    larger = [value for value in values[:-1] if value > pivot]\n    return smaller + [pivot] + larger\n\ndef solve():\n    print(partition([5, 2, 7, 3, 4]))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[4, 2, 3, 5, 7]",
+      "[2, 3, 4, 5, 7]",
+      "[5, 2, 3, 4, 7]",
+      "[2, 3, 5, 7, 4]"
+    ],
+    "answer": "[2, 3, 4, 5, 7]",
+    "explanation": "Values at most 4 go left, 4 is the pivot, and larger values go right."
+  },
+  {
+    "id": "py-060",
+    "division": 3,
+    "topic": "Decorators",
+    "title": "Wrap a result",
+    "code": "def double_result(function):\n    def wrapped(value):\n        return function(value) * 2\n    return wrapped\n\n@double_result\ndef add_one(value):\n    return value + 1\n\ndef solve():\n    print(add_one(4))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "10",
+    "explanation": "add_one returns 5, then the wrapper doubles it."
+  },
+  {
+    "id": "py-061",
+    "division": 4,
+    "topic": "Closures",
+    "title": "Late-bound loop variable",
+    "code": "def make_functions():\n    functions = []\n    for value in range(3):\n        functions.append(lambda: value)\n    return functions\n\ndef solve():\n    print([function() for function in make_functions()])\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[0, 1, 2]",
+      "[0, 0, 0]",
+      "[3, 3, 3]",
+      "[2, 2, 2]"
+    ],
+    "answer": "[2, 2, 2]",
+    "explanation": "Each lambda looks up the same value after the loop has ended at 2."
+  },
+  {
+    "id": "py-062",
+    "division": 4,
+    "topic": "Closures",
+    "title": "Change nonlocal state",
+    "code": "def counter(start):\n    value = start\n    def step(amount=1):\n        nonlocal value\n        value += amount\n        return value\n    return step\n\ndef solve():\n    next_value = counter(5)\n    print(next_value(), next_value(3), next_value())\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "5 8 9",
+      "6 9 6",
+      "6 9 10",
+      "6 8 6"
+    ],
+    "answer": "6 9 10",
+    "explanation": "The closure preserves and updates value across calls."
+  },
+  {
+    "id": "py-063",
+    "division": 4,
+    "topic": "Generators",
+    "title": "Send into a generator",
+    "code": "def accumulator():\n    total = 0\n    while True:\n        value = yield total\n        total += value\n\ndef solve():\n    stream = accumulator()\n    print(next(stream), stream.send(4), stream.send(3))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "0 4 3",
+      "0 4 7",
+      "0 0 4",
+      "4 7 10"
+    ],
+    "answer": "0 4 7",
+    "explanation": "next primes the generator; each send adds its value before the next yield."
+  },
+  {
+    "id": "py-064",
+    "division": 4,
+    "topic": "Recursion",
+    "title": "Memoized paths",
+    "code": "def paths(row, column, memo={}):\n    if row == 0 or column == 0:\n        return 1\n    key = (row, column)\n    if key not in memo:\n        memo[key] = paths(row - 1, column) + paths(row, column - 1)\n    return memo[key]\n\ndef solve():\n    print(paths(3, 3))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "20",
+    "explanation": "A 3 by 3 move grid has C(6, 3) = 20 right/down paths."
+  },
+  {
+    "id": "py-065",
+    "division": 4,
+    "topic": "Sorting",
+    "title": "Recursive merge sort",
+    "code": "def merge_sort(values):\n    if len(values) < 2:\n        return values\n    middle = len(values) // 2\n    left = merge_sort(values[:middle])\n    right = merge_sort(values[middle:])\n    result = []\n    while left and right:\n        result.append((left if left[0] < right[0] else right).pop(0))\n    return result + left + right\n\ndef solve():\n    print(merge_sort([6, 1, 5, 2, 4, 3]))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[1, 5, 6, 2, 3, 4]",
+      "[6, 5, 4, 3, 2, 1]",
+      "[1, 2, 4, 3, 5, 6]",
+      "[1, 2, 3, 4, 5, 6]"
+    ],
+    "answer": "[1, 2, 3, 4, 5, 6]",
+    "explanation": "Each half is recursively sorted, then merged by its smallest front value."
+  },
+  {
+    "id": "py-066",
+    "division": 4,
+    "topic": "Graphs",
+    "title": "Breadth-first order",
+    "code": "def bfs(graph, start):\n    queue = [start]\n    seen = {start}\n    order = []\n    while queue:\n        node = queue.pop(0)\n        order.append(node)\n        for neighbor in graph[node]:\n            if neighbor not in seen:\n                seen.add(neighbor)\n                queue.append(neighbor)\n    return order\n\ndef solve():\n    graph = {\"A\": [\"B\", \"C\"], \"B\": [\"D\"], \"C\": [\"D\", \"E\"], \"D\": [], \"E\": []}\n    print(bfs(graph, \"A\"))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "['A', 'C', 'E', 'D', 'B']",
+      "['A', 'B', 'C', 'D', 'D', 'E']",
+      "['A', 'B', 'C', 'D', 'E']",
+      "['A', 'B', 'D', 'C', 'E']"
+    ],
+    "answer": "['A', 'B', 'C', 'D', 'E']",
+    "explanation": "BFS visits nodes level by level and marks them when enqueued."
+  },
+  {
+    "id": "py-067",
+    "division": 4,
+    "topic": "Graphs",
+    "title": "Depth-first order",
+    "code": "def dfs(graph, node, seen, order):\n    seen.add(node)\n    order.append(node)\n    for neighbor in graph[node]:\n        if neighbor not in seen:\n            dfs(graph, neighbor, seen, order)\n\ndef solve():\n    graph = {\"A\": [\"B\", \"C\"], \"B\": [\"D\"], \"C\": [\"E\"], \"D\": [\"C\"], \"E\": []}\n    order = []\n    dfs(graph, \"A\", set(), order)\n    print(order)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "['A', 'B', 'D', 'E', 'C']",
+      "['A', 'B', 'D', 'C', 'E']",
+      "['A', 'B', 'C', 'D', 'E']",
+      "['A', 'C', 'E', 'B', 'D']"
+    ],
+    "answer": "['A', 'B', 'D', 'C', 'E']",
+    "explanation": "DFS follows A→B→D→C→E before returning."
+  },
+  {
+    "id": "py-068",
+    "division": 4,
+    "topic": "Graphs",
+    "title": "Topological ordering",
+    "code": "def topo(graph):\n    indegree = {node: 0 for node in graph}\n    for neighbors in graph.values():\n        for neighbor in neighbors:\n            indegree[neighbor] += 1\n    queue = sorted(node for node in graph if indegree[node] == 0)\n    order = []\n    while queue:\n        node = queue.pop(0)\n        order.append(node)\n        for neighbor in graph[node]:\n            indegree[neighbor] -= 1\n            if indegree[neighbor] == 0:\n                queue.append(neighbor)\n                queue.sort()\n    return order\n\ndef solve():\n    print(topo({\"A\": [\"C\"], \"B\": [\"C\", \"D\"], \"C\": [\"D\"], \"D\": []}))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "['A', 'B', 'C', 'D']",
+    "explanation": "A and B start free; sorting chooses A, then B, then C, then D."
+  },
+  {
+    "id": "py-069",
+    "division": 4,
+    "topic": "Linked lists",
+    "title": "Reverse links",
+    "code": "def reverse(values, links):\n    previous = -1\n    current = 0\n    while current != -1:\n        following = links[current]\n        links[current] = previous\n        previous = current\n        current = following\n    result = []\n    while previous != -1:\n        result.append(values[previous])\n        previous = links[previous]\n    return result\n\ndef solve():\n    print(reverse([10, 20, 30, 40], [1, 2, 3, -1]))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[10, 20, 30, 40]",
+      "[40, 20, 30, 10]",
+      "[30, 20, 10]",
+      "[40, 30, 20, 10]"
+    ],
+    "answer": "[40, 30, 20, 10]",
+    "explanation": "Each next link is redirected to the previous node."
+  },
+  {
+    "id": "py-070",
+    "division": 4,
+    "topic": "Trees",
+    "title": "In-order traversal",
+    "code": "def inorder(tree):\n    if tree is None:\n        return []\n    value, left, right = tree\n    return inorder(left) + [value] + inorder(right)\n\ndef solve():\n    tree = (4, (2, (1, None, None), (3, None, None)), (6, (5, None, None), None))\n    print(inorder(tree))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[1, 3, 2, 5, 6, 4]",
+      "[1, 2, 3, 5, 6, 4]",
+      "[1, 2, 3, 4, 5, 6]",
+      "[4, 2, 1, 3, 6, 5]"
+    ],
+    "answer": "[1, 2, 3, 4, 5, 6]",
+    "explanation": "In-order visits left subtree, node, then right subtree."
+  },
+  {
+    "id": "py-071",
+    "division": 4,
+    "topic": "Dynamic programming",
+    "title": "Fewest coins",
+    "code": "def fewest_coins(coins, target):\n    best = [0] + [target + 1] * target\n    for amount in range(1, target + 1):\n        for coin in coins:\n            if coin <= amount:\n                best[amount] = min(best[amount], best[amount - coin] + 1)\n    return best[target]\n\ndef solve():\n    print(fewest_coins([1, 3, 4], 6))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "6"
+    ],
+    "answer": "2",
+    "explanation": "Two coins of value 3 beat 4+1+1."
+  },
+  {
+    "id": "py-072",
+    "division": 4,
+    "topic": "Dynamic programming",
+    "title": "Longest common subsequence",
+    "code": "def lcs(left, right):\n    table = [[0] * (len(right) + 1) for _ in range(len(left) + 1)]\n    for i, a in enumerate(left, 1):\n        for j, b in enumerate(right, 1):\n            if a == b:\n                table[i][j] = table[i - 1][j - 1] + 1\n            else:\n                table[i][j] = max(table[i - 1][j], table[i][j - 1])\n    return table[-1][-1]\n\ndef solve():\n    print(lcs(\"stone\", \"longest\"))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "3",
+    "explanation": "One longest common subsequence has length 3, such as one or ste."
+  },
+  {
+    "id": "py-073",
+    "division": 4,
+    "topic": "Dynamic programming",
+    "title": "Zero-one knapsack",
+    "code": "def knapsack(weights, values, capacity):\n    best = [0] * (capacity + 1)\n    for weight, value in zip(weights, values):\n        for space in range(capacity, weight - 1, -1):\n            best[space] = max(best[space], best[space - weight] + value)\n    return best[capacity]\n\ndef solve():\n    print(knapsack([2, 3, 4], [4, 5, 7], 5))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "7",
+      "11",
+      "12",
+      "9"
+    ],
+    "answer": "9",
+    "explanation": "Taking weights 2 and 3 fills capacity 5 for value 9."
+  },
+  {
+    "id": "py-074",
+    "division": 4,
+    "topic": "Graphs",
+    "title": "Shortest weighted path",
+    "code": "def shortest(graph, start):\n    distance = {node: float(\"inf\") for node in graph}\n    distance[start] = 0\n    unseen = set(graph)\n    while unseen:\n        node = min(unseen, key=lambda item: distance[item])\n        unseen.remove(node)\n        for neighbor, cost in graph[node]:\n            distance[neighbor] = min(distance[neighbor], distance[node] + cost)\n    return distance\n\ndef solve():\n    graph = {\"A\": [(\"B\", 4), (\"C\", 1)], \"B\": [(\"D\", 1)], \"C\": [(\"B\", 2), (\"D\", 5)], \"D\": []}\n    print(shortest(graph, \"A\")[\"D\"])\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "6",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": "4",
+    "explanation": "The cheapest route is A→C→B→D with cost 1+2+1."
+  },
+  {
+    "id": "py-075",
+    "division": 4,
+    "topic": "Disjoint sets",
+    "title": "Union and find",
+    "code": "def solve():\n    parent = list(range(6))\n\n    def find(node):\n        while node != parent[node]:\n            parent[node] = parent[parent[node]]\n            node = parent[node]\n        return node\n\n    def union(left, right):\n        parent[find(right)] = find(left)\n\n    union(0, 1)\n    union(2, 3)\n    union(1, 2)\n    print(find(0) == find(3), find(4) == find(5))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "False True",
+      "True False",
+      "True True",
+      "False False"
+    ],
+    "answer": "True False",
+    "explanation": "0–3 become one component; 4 and 5 remain separate."
+  },
+  {
+    "id": "py-076",
+    "division": 4,
+    "topic": "Iterators",
+    "title": "Custom iteration protocol",
+    "code": "def solve():\n    class Countdown:\n        def __init__(self, start):\n            self.value = start\n        def __iter__(self):\n            return self\n        def __next__(self):\n            if self.value == 0:\n                raise StopIteration\n            current = self.value\n            self.value -= 1\n            return current\n\n    print(list(Countdown(3)))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "[3, 2, 1]",
+    "explanation": "Iteration yields the current positive value, then decrements it."
+  },
+  {
+    "id": "py-077",
+    "division": 4,
+    "topic": "Data model",
+    "title": "Truth from length",
+    "code": "def solve():\n    class Box:\n        def __init__(self, items):\n            self.items = items\n        def __len__(self):\n            return len(self.items)\n\n    print(bool(Box([])), bool(Box([0])))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "True True",
+      "False False",
+      "True False",
+      "False True"
+    ],
+    "answer": "False True",
+    "explanation": "Without __bool__, Python uses __len__: zero is false and one is true."
+  },
+  {
+    "id": "py-078",
+    "division": 4,
+    "topic": "Descriptors",
+    "title": "Control attribute access",
+    "code": "def solve():\n    class Positive:\n        def __get__(self, instance, owner):\n            return instance._value\n        def __set__(self, instance, value):\n            instance._value = max(0, value)\n\n    class Score:\n        value = Positive()\n        def __init__(self, value):\n            self.value = value\n\n    score = Score(-4)\n    print(score.value)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "None",
+      "Error",
+      "0",
+      "-4"
+    ],
+    "answer": "0",
+    "explanation": "The descriptor's setter clamps the assigned value to zero."
+  },
+  {
+    "id": "py-079",
+    "division": 4,
+    "topic": "Inheritance",
+    "title": "Method resolution order",
+    "code": "def solve():\n    class A:\n        def name(self):\n            return \"A\"\n    class B(A):\n        def name(self):\n            return \"B\" + super().name()\n    class C(A):\n        def name(self):\n            return \"C\" + super().name()\n    class D(B, C):\n        pass\n\n    print(D().name())\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "CBA",
+      "BCA",
+      "BA",
+      "BACA"
+    ],
+    "answer": "BCA",
+    "explanation": "D's MRO is D, B, C, A, so the super chain produces BCA."
+  },
+  {
+    "id": "py-080",
+    "division": 4,
+    "topic": "Context managers",
+    "title": "Always exit",
+    "code": "def solve():\n    events = []\n    class Session:\n        def __enter__(self):\n            events.append(\"open\")\n            return 3\n        def __exit__(self, kind, value, trace):\n            events.append(\"close\")\n\n    with Session() as number:\n        events.append(number * 2)\n    print(events)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "['open', 6, 'close']",
+    "explanation": "__enter__ runs first, the body appends 6, and __exit__ runs last."
+  },
+  {
+    "id": "py-081",
+    "division": 5,
+    "topic": "Decorators",
+    "title": "Stack decorator order",
+    "code": "def tag(label):\n    def decorate(function):\n        def wrapped():\n            return label + function() + label\n        return wrapped\n    return decorate\n\n@tag(\"A\")\n@tag(\"B\")\ndef word():\n    return \"X\"\n\ndef solve():\n    print(word())\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "BAXAB",
+      "AXB",
+      "ABXAB",
+      "ABXBA"
+    ],
+    "answer": "ABXBA",
+    "explanation": "The B wrapper is applied first, then the A wrapper surrounds it."
+  },
+  {
+    "id": "py-082",
+    "division": 5,
+    "topic": "Generators",
+    "title": "Delegate with yield from",
+    "code": "def inner():\n    yield 2\n    yield 3\n    return 7\n\ndef outer():\n    result = yield from inner()\n    yield result\n\ndef solve():\n    print(list(outer()))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[7, 2, 3]",
+      "[2, 3, None]",
+      "[2, 3, 7]",
+      "[2, 3]"
+    ],
+    "answer": "[2, 3, 7]",
+    "explanation": "yield from forwards 2 and 3, then captures inner's return value 7."
+  },
+  {
+    "id": "py-083",
+    "division": 5,
+    "topic": "Closures",
+    "title": "Freeze loop values",
+    "code": "def make_functions():\n    return [lambda value=value: value * value for value in range(4)]\n\ndef solve():\n    print([function() for function in make_functions()])\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[1, 4, 9, 16]",
+      "[0, 1, 4, 9]",
+      "[9, 9, 9, 9]",
+      "[0, 1, 2, 3]"
+    ],
+    "answer": "[0, 1, 4, 9]",
+    "explanation": "Each default argument captures that iteration's value immediately."
+  },
+  {
+    "id": "py-084",
+    "division": 5,
+    "topic": "Mutation",
+    "title": "Nested mutable default",
+    "code": "def store(value, data={\"items\": []}):\n    data[\"items\"].append(value)\n    return len(data[\"items\"])\n\ndef solve():\n    print(store(\"a\"), store(\"b\"), store(\"c\", {\"items\": []}), store(\"d\"))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "1 2 1 3",
+    "explanation": "The explicit third dictionary is separate; the default resumes with two items."
+  },
+  {
+    "id": "py-085",
+    "division": 5,
+    "topic": "Copying",
+    "title": "Selective deep copy",
+    "code": "def clone(value):\n    if isinstance(value, list):\n        return [clone(item) for item in value]\n    return value\n\ndef solve():\n    original = [[1], [2, [3]]]\n    copied = clone(original)\n    copied[1][1].append(4)\n    print(original, copied)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[[1], [2, [3, 4]]] [[1], [2, [3, 4]]]",
+      "[[1], [2, [3]]] [[1], [2, [4]]]",
+      "[[1], [2, [3, 4]]] [[1], [2, [3]]]",
+      "[[1], [2, [3]]] [[1], [2, [3, 4]]]"
+    ],
+    "answer": "[[1], [2, [3]]] [[1], [2, [3, 4]]]",
+    "explanation": "The recursive clone creates a new list at every nesting level."
+  },
+  {
+    "id": "py-086",
+    "division": 5,
+    "topic": "Functions",
+    "title": "Positional-only and keyword-only",
+    "code": "def combine(left, /, middle=2, *, right=3):\n    return left * 100 + middle * 10 + right\n\ndef solve():\n    print(combine(1, right=7))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "172",
+      "17",
+      "127",
+      "123"
+    ],
+    "answer": "127",
+    "explanation": "left is 1, middle keeps 2, and the keyword-only right becomes 7."
+  },
+  {
+    "id": "py-087",
+    "division": 5,
+    "topic": "Backtracking",
+    "title": "Permutation order",
+    "code": "def permutations(items):\n    if not items:\n        return [[]]\n    result = []\n    for index, item in enumerate(items):\n        rest = items[:index] + items[index + 1:]\n        for tail in permutations(rest):\n            result.append([item] + tail)\n    return result\n\ndef solve():\n    print([\"\".join(item) for item in permutations(list(\"abc\"))][3])\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "cba",
+      "bca",
+      "bac",
+      "cab"
+    ],
+    "answer": "bca",
+    "explanation": "The generated order is abc, acb, bac, bca, cab, cba."
+  },
+  {
+    "id": "py-088",
+    "division": 5,
+    "topic": "Backtracking",
+    "title": "Count four queens",
+    "code": "def queens(row, columns, diagonals, reverse_diagonals):\n    if row == 4:\n        return 1\n    total = 0\n    for column in range(4):\n        if column in columns or row - column in diagonals or row + column in reverse_diagonals:\n            continue\n        total += queens(row + 1, columns | {column}, diagonals | {row - column}, reverse_diagonals | {row + column})\n    return total\n\ndef solve():\n    print(queens(0, set(), set(), set()))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "2",
+    "explanation": "A four-by-four board has exactly two valid queen placements."
+  },
+  {
+    "id": "py-089",
+    "division": 5,
+    "topic": "Tries",
+    "title": "Count prefix matches",
+    "code": "def build(words):\n    root = {}\n    for word in words:\n        node = root\n        for char in word:\n            node = node.setdefault(char, {})\n        node[\"#\"] = True\n    return root\n\ndef count_prefix(root, prefix):\n    node = root\n    for char in prefix:\n        node = node.get(char, {})\n    def count(node):\n        return (1 if \"#\" in node else 0) + sum(count(child) for key, child in node.items() if key != \"#\")\n    return count(node)\n\ndef solve():\n    print(count_prefix(build([\"car\", \"card\", \"care\", \"cat\", \"dog\"]), \"car\"))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "2",
+      "4",
+      "1",
+      "3"
+    ],
+    "answer": "3",
+    "explanation": "car, card, and care share the prefix car."
+  },
+  {
+    "id": "py-090",
+    "division": 5,
+    "topic": "String algorithms",
+    "title": "KMP prefix table",
+    "code": "def prefix_table(pattern):\n    table = [0] * len(pattern)\n    length = 0\n    index = 1\n    while index < len(pattern):\n        if pattern[index] == pattern[length]:\n            length += 1\n            table[index] = length\n            index += 1\n        elif length:\n            length = table[length - 1]\n        else:\n            index += 1\n    return table\n\ndef solve():\n    print(prefix_table(\"ababaca\"))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[0, 1, 2, 3, 0, 1, 0]",
+      "[0, 0, 1, 2, 0, 1, 2]",
+      "[0, 0, 1, 2, 3, 0, 1]",
+      "[0, 0, 1, 2, 3, 4, 5]"
+    ],
+    "answer": "[0, 0, 1, 2, 3, 0, 1]",
+    "explanation": "Each entry stores the longest proper prefix that is also a suffix."
+  },
+  {
+    "id": "py-091",
+    "division": 5,
+    "topic": "Heaps",
+    "title": "Build a min-heap",
+    "code": "def push(heap, value):\n    heap.append(value)\n    index = len(heap) - 1\n    while index:\n        parent = (index - 1) // 2\n        if heap[parent] <= heap[index]:\n            break\n        heap[parent], heap[index] = heap[index], heap[parent]\n        index = parent\n\ndef solve():\n    heap = []\n    for value in [7, 3, 5, 1, 4]:\n        push(heap, value)\n    print(heap)\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[7, 3, 5, 1, 4]",
+      "[1, 3, 5, 7, 4]",
+      "[1, 3, 4, 5, 7]",
+      "[1, 4, 3, 7, 5]"
+    ],
+    "answer": "[1, 3, 5, 7, 4]",
+    "explanation": "Each insertion bubbles upward only until the min-heap property holds."
+  },
+  {
+    "id": "py-092",
+    "division": 5,
+    "topic": "Range queries",
+    "title": "Segment tree query",
+    "code": "def build(values):\n    size = len(values)\n    tree = [0] * size + values\n    for index in range(size - 1, 0, -1):\n        tree[index] = tree[index * 2] + tree[index * 2 + 1]\n    return tree\n\ndef query(tree, left, right):\n    size = len(tree) // 2\n    left += size\n    right += size\n    total = 0\n    while left < right:\n        if left % 2:\n            total += tree[left]\n            left += 1\n        if right % 2:\n            right -= 1\n            total += tree[right]\n        left //= 2\n        right //= 2\n    return total\n\ndef solve():\n    print(query(build([2, 1, 5, 3, 4, 6]), 1, 5))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "13",
+    "explanation": "The half-open range [1, 5) sums 1 + 5 + 3 + 4."
+  },
+  {
+    "id": "py-093",
+    "division": 5,
+    "topic": "Range queries",
+    "title": "Fenwick prefix sum",
+    "code": "def add(tree, index, value):\n    index += 1\n    while index < len(tree):\n        tree[index] += value\n        index += index & -index\n\ndef prefix(tree, index):\n    total = 0\n    while index > 0:\n        total += tree[index]\n        index -= index & -index\n    return total\n\ndef solve():\n    values = [3, 2, 5, 1, 4]\n    tree = [0] * (len(values) + 1)\n    for index, value in enumerate(values):\n        add(tree, index, value)\n    print(prefix(tree, 4) - prefix(tree, 1))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "11",
+      "12",
+      "6",
+      "8"
+    ],
+    "answer": "8",
+    "explanation": "The difference selects original indices 1 through 3: 2 + 5 + 1."
+  },
+  {
+    "id": "py-094",
+    "division": 5,
+    "topic": "Graphs",
+    "title": "All-pairs shortest paths",
+    "code": "def solve():\n    infinity = 99\n    distance = [[0, 3, infinity], [2, 0, 4], [infinity, 1, 0]]\n    for middle in range(3):\n        for start in range(3):\n            for end in range(3):\n                distance[start][end] = min(distance[start][end], distance[start][middle] + distance[middle][end])\n    print(distance[2][0], distance[0][2])\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "3 4",
+      "2 7",
+      "3 7",
+      "99 99"
+    ],
+    "answer": "3 7",
+    "explanation": "2→1→0 costs 3, while 0→1→2 costs 7."
+  },
+  {
+    "id": "py-095",
+    "division": 5,
+    "topic": "Dynamic programming",
+    "title": "Edit distance",
+    "code": "def edit_distance(left, right):\n    previous = list(range(len(right) + 1))\n    for i, a in enumerate(left, 1):\n        current = [i]\n        for j, b in enumerate(right, 1):\n            current.append(min(current[-1] + 1, previous[j] + 1, previous[j - 1] + (a != b)))\n        previous = current\n    return previous[-1]\n\ndef solve():\n    print(edit_distance(\"kitten\", \"sitting\"))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "5",
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": "3",
+    "explanation": "Replace k, replace e, and insert g: three edits."
+  },
+  {
+    "id": "py-096",
+    "division": 5,
+    "topic": "Dynamic programming",
+    "title": "Longest increasing subsequence",
+    "code": "def lis(values):\n    best = [1] * len(values)\n    for right in range(len(values)):\n        for left in range(right):\n            if values[left] < values[right]:\n                best[right] = max(best[right], best[left] + 1)\n    return max(best)\n\ndef solve():\n    print(lis([10, 9, 2, 5, 3, 7, 101, 18]))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "4",
+    "explanation": "A longest increasing subsequence is 2, 3, 7, 18."
+  },
+  {
+    "id": "py-097",
+    "division": 5,
+    "topic": "Bitmasks",
+    "title": "Filter subsets",
+    "code": "def subsets(values):\n    result = []\n    for mask in range(1 << len(values)):\n        chosen = [values[index] for index in range(len(values)) if mask & (1 << index)]\n        if sum(chosen) == 5:\n            result.append(chosen)\n    return result\n\ndef solve():\n    print(subsets([1, 2, 3, 4]))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "[[1, 4], [2, 3]]",
+      "[[1, 2, 3], [1, 4]]",
+      "[[2, 3]]",
+      "[[2, 3], [1, 4]]"
+    ],
+    "answer": "[[2, 3], [1, 4]]",
+    "explanation": "Mask order reaches the pair 2+3 before the pair 1+4."
+  },
+  {
+    "id": "py-098",
+    "division": 5,
+    "topic": "Recursion",
+    "title": "Expression choices",
+    "code": "def ways(values, index, total, target):\n    if index == len(values):\n        return int(total == target)\n    return ways(values, index + 1, total + values[index], target) + ways(values, index + 1, total - values[index], target)\n\ndef solve():\n    print(ways([1, 1, 1, 1, 1], 0, 0, 3))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "4",
+      "10",
+      "5",
+      "3"
+    ],
+    "answer": "5",
+    "explanation": "Exactly five sign assignments produce a total of 3."
+  },
+  {
+    "id": "py-099",
+    "division": 5,
+    "topic": "Caches",
+    "title": "Evict least recently used",
+    "code": "def solve():\n    cache = {}\n    order = []\n\n    def use(key, value=None):\n        if key in order:\n            order.remove(key)\n        elif len(order) == 3:\n            removed = order.pop(0)\n            del cache[removed]\n        order.append(key)\n        if value is not None:\n            cache[key] = value\n        return cache.get(key)\n\n    use(\"a\", 1)\n    use(\"b\", 2)\n    use(\"c\", 3)\n    use(\"a\")\n    use(\"d\", 4)\n    print(order, sorted(cache))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "choice",
+    "options": [
+      "['c', 'a', 'd'] ['a', 'b', 'c', 'd']",
+      "['c', 'a', 'd'] ['a', 'c', 'd']",
+      "['a', 'c', 'd'] ['a', 'c', 'd']",
+      "['b', 'c', 'd'] ['b', 'c', 'd']"
+    ],
+    "answer": "['c', 'a', 'd'] ['a', 'c', 'd']",
+    "explanation": "Using a refreshes it, so b is the least recently used key and is evicted."
+  },
+  {
+    "id": "py-100",
+    "division": 5,
+    "topic": "Graphs",
+    "title": "Detect a directed cycle",
+    "code": "def has_cycle(graph):\n    state = {node: 0 for node in graph}\n    def visit(node):\n        if state[node] == 1:\n            return True\n        if state[node] == 2:\n            return False\n        state[node] = 1\n        if any(visit(neighbor) for neighbor in graph[node]):\n            return True\n        state[node] = 2\n        return False\n    return any(visit(node) for node in graph)\n\ndef solve():\n    graph = {\"A\": [\"B\"], \"B\": [\"C\"], \"C\": [\"A\"], \"D\": []}\n    print(has_cycle(graph))\n\nsolve()",
+    "input": "solve()",
+    "prompt": "What is printed by this code?",
+    "answerType": "text",
+    "options": [],
+    "answer": "True",
+    "explanation": "The active recursion path A→B→C reaches active A again."
+  }
+]
